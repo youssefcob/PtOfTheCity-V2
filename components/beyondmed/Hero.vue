@@ -172,7 +172,7 @@
             </template> -->
 
             <TermsCheckbox v-model="termsAccepted" :error="termsError" @update:modelValue="termsError = false" />
-            <button type="submit" class="btn cta">Book Your Session →</button>
+            <button type="submit" class="btn cta" :disabled="isLoading">Book Your Session →</button>
             <p class="card__footer card__footer--coverage">
               Have questions about other coverage sources? We can point you in the right direction.
               Contact us on <a href="tel:+7186480888">(718) 648-0888</a>
@@ -191,6 +191,7 @@
 </template>
 
 <script lang="ts" setup>
+import { formErrorMessage } from '~/utils/formError';
 import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue';
 useHead({
   link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fasthand&display=swap' }]
@@ -223,6 +224,8 @@ const termsAccepted = ref(false);
 const termsError = ref(false);
 
 async function submitForm() {
+  // ignore a second click while the first request is still being sent
+  if (isLoading.value) return;
   if (!termsAccepted.value) {
     termsError.value = true;
     toast.error({ title: 'Error!', message: 'Please agree to the Terms & Conditions and Privacy Policy' });
@@ -245,8 +248,8 @@ async function submitForm() {
     await $fetch(`${useUrl()}/beyondmed/book`, { method: 'POST', body: payload });
     submitted.value = true;
     toast.success({ title: 'Booked!', message: 'We received your request and will be in touch shortly.' });
-  } catch {
-    toast.error({ title: 'Error!', message: 'Something went wrong. Please try again.' });
+  } catch (e) {
+    toast.error({ title: 'Error!', message: formErrorMessage(e, 'Something went wrong. Please try again.') });
   } finally {
     isLoading.value = false;
   }

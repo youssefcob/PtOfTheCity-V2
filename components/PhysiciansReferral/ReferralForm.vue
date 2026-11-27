@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formErrorMessage } from '~/utils/formError';
 import { reactive, ref } from 'vue';
 import EditableText from '~/components/Admin/EditableText.vue';
 import InputField from '~/sharedComponents/InputField.vue';
@@ -33,6 +34,7 @@ const formErrors = reactive({
   physician_first_name: false,
   physician_last_name: false,
   physician_phone: false,
+  physician_email: false,
 });
 
 const files = ref<File[]>([]);
@@ -56,6 +58,7 @@ const formValidation = {
   physician_first_name: { rules: ['required', 'letters:only'], message: { required: 'Physician first name is required', letters: 'Name cannot contain numbers or special characters' } },
   physician_last_name: { rules: ['required', 'letters:only'], message: { required: 'Physician last name is required', letters: 'Name cannot contain numbers or special characters' } },
   physician_phone: { rules: ['required', 'min:14'], message: { required: 'Physician phone number is required' } },
+  physician_email: { rules: ['required', 'email'], message: { required: 'Physician email is required', email: 'Enter a valid email address' } },
 };
 
 const validate = (): boolean => {
@@ -88,12 +91,12 @@ const submit = async () => {
     body.append('role', 'physician');
     body.append('patient_first_name', form.patient_first_name);
     body.append('patient_last_name', form.patient_last_name);
-    body.append('patient_dob', form.patient_dob);
+    // the form collects MM-DD-YYYY, the API expects YYYY-MM-DD
+    body.append('patient_dob', form.patient_dob.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$1-$2'));
     body.append('patient_phone', form.patient_phone.replace(/\D/g, ''));
     body.append('preferred_language', form.preferred_language);
     body.append('preferred_time', form.preferred_time);
-    body.append('physician_first_name', form.physician_first_name);
-    body.append('physician_last_name', form.physician_last_name);
+    body.append('full_name', `${form.physician_first_name} ${form.physician_last_name}`.trim());
     body.append('physician_phone', form.physician_phone.replace(/\D/g, ''));
     body.append('physician_email', form.physician_email);
     body.append('organization', form.organization);
@@ -107,8 +110,8 @@ const submit = async () => {
       physician_phone: '', physician_email: '', organization: '',
     });
     files.value = [];
-  } catch {
-    toast.error({ message: 'Something went wrong. Please try again or call us directly.' });
+  } catch (e) {
+    toast.error({ message: formErrorMessage(e, 'Something went wrong. Please try again or call us directly.') });
   } finally {
     isLoading.value = false;
   }
@@ -154,8 +157,8 @@ const submit = async () => {
           @input="form.physician_last_name = $event" :error="formErrors.physician_last_name" />
         <InputField cta required label="Physician Phone Number" placeHolder="(212) 555-0100" mask="(###) ###-####"
           id="physicianPhone" @input="form.physician_phone = $event" :error="formErrors.physician_phone" />
-        <InputField cta label="Email Address" placeHolder="dr@ptofthecity.com" id="physicianEmail"
-          @input="form.physician_email = $event" />
+        <InputField cta required label="Email Address" placeHolder="dr@ptofthecity.com" id="physicianEmail"
+          @input="form.physician_email = $event" :error="formErrors.physician_email" />
         <InputField cta label="Organization Name" placeHolder="PT of the City" id="organization"
           @input="form.organization = $event" />
       </div>

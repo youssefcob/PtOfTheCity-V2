@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formErrorMessage } from '~/utils/formError';
 import { nextTick, onMounted, reactive, ref, watch, type Ref } from "vue";
 import DropDownInputField from "~/sharedComponents/DropDownInputField.vue";
 import InputField from "~/sharedComponents/InputField.vue";
@@ -417,7 +418,7 @@ const submit = async () => {
       console.error("Error data:", e.data);
       console.error("Error status:", e.status);
       console.error("Error message:", e.message);
-      toast.error({ title: "Error!", message: "Something went wrong." });
+      toast.error({ title: "Error!", message: formErrorMessage(e, "Something went wrong.") });
       isLoading.value = false;
     }
 
@@ -465,7 +466,7 @@ const modifyForm = () => {
     Anytime: "anytime",
   };
 
-  let date_in_unix = convertTotimeStamp(form.date, form.time || "00:00");
+  let date_in_unix = convertTotimeStamp(form.date);
   Object.assign(moddedform, {
     clinic_id: clinic_id(),
     first_name: form.firstName,
@@ -503,11 +504,13 @@ const modifyForm = () => {
   return moddedform;
 };
 
-const convertTotimeStamp = (date: string, time: string) => {
+// MM-DD-YYYY -> ms timestamp at noon New York time, so the calendar date
+// the API reads back is the one that was picked.
+const convertTotimeStamp = (date: string) => {
   const [month, day, year] = date.split("-").map((e) => parseInt(e));
-  const [hour, minute] = time.split(":").map((e) => parseInt(e));
+  // moment months are zero-based
   const nyDate = moment.tz(
-    { year, month, day, hour, minute },
+    { year, month: month - 1, day, hour: 12 },
     "America/New_York",
   );
   return nyDate.valueOf();

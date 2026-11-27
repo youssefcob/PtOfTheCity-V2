@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formErrorMessage } from '~/utils/formError';
 import { computed, inject, reactive, ref, type Ref } from 'vue';
 import EditableText from '~/components/Admin/EditableText.vue';
 import InputField from '~/sharedComponents/InputField.vue';
@@ -97,7 +98,8 @@ const submit = async () => {
     body.append('has_referral', String(hasReferral.value));
     body.append('patient_first_name', form.patient_first_name);
     body.append('patient_last_name', form.patient_last_name);
-    body.append('patient_dob', form.patient_dob);
+    // the form collects MM-DD-YYYY, the API expects YYYY-MM-DD
+    body.append('patient_dob', form.patient_dob.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$1-$2'));
     body.append('patient_phone', form.patient_phone.replace(/\D/g, ''));
     body.append('preferred_language', form.preferred_language);
     body.append('preferred_time', form.preferred_time);
@@ -112,8 +114,8 @@ const submit = async () => {
       preferred_language: '', preferred_time: '', insurance_provider: '',
     });
     files.value = [];
-  } catch {
-    toast.error({ message: 'Something went wrong. Please try again or call us directly.' });
+  } catch (e) {
+    toast.error({ message: formErrorMessage(e, 'Something went wrong. Please try again or call us directly.') });
   } finally {
     isLoading.value = false;
   }

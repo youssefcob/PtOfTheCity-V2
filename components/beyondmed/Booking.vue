@@ -214,7 +214,7 @@
         </fieldset>
 
         <TermsCheckbox v-model="termsAccepted" :error="termsError" @update:modelValue="termsError = false" />
-        <button type="submit" class="form-card__cta">Book My Session →</button>
+        <button type="submit" class="form-card__cta" :disabled="isLoading">Book My Session →</button>
 
         <p class="form-card__coverage-note">
           Have questions about other coverage sources? We can point you in the right direction.
@@ -251,6 +251,7 @@
 </template>
 
 <script lang="ts" setup>
+import { formErrorMessage } from '~/utils/formError';
 import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue';
 const trustItems = [
   'No payment required today',
@@ -294,6 +295,8 @@ const termsAccepted = ref(false);
 const termsError = ref(false);
 
 async function submitForm() {
+  // ignore a second click while the first request is still being sent
+  if (isLoading.value) return;
   if (!termsAccepted.value) {
     termsError.value = true;
     toast.error({ title: 'Error!', message: 'Please agree to the Terms & Conditions and Privacy Policy' });
@@ -318,8 +321,8 @@ async function submitForm() {
     await $fetch(`${useUrl()}/beyondmed/book`, { method: 'POST', body: payload });
     submitted.value = true;
     toast.success({ title: 'Booked!', message: 'We received your request and will be in touch shortly.' });
-  } catch {
-    toast.error({ title: 'Error!', message: 'Something went wrong. Please try again.' });
+  } catch (e) {
+    toast.error({ title: 'Error!', message: formErrorMessage(e, 'Something went wrong. Please try again.') });
   } finally {
     isLoading.value = false;
   }

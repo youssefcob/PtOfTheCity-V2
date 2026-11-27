@@ -91,6 +91,10 @@ const setResume = (file: File | undefined) => {
     toast.error({ title: 'Error!', message: 'Your CV must be a PDF file (.pdf).' });
     return;
   }
+  if (file.size > 10 * 1024 * 1024) {
+    toast.error({ title: 'Error!', message: 'Your CV must be 10 MB or smaller.' });
+    return;
+  }
   resume.value = file;
 };
 

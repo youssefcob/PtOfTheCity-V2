@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formErrorMessage } from '~/utils/formError';
 import { computed, inject, reactive, ref, type Ref } from 'vue';
 import Http from '~/mixins/Http';
 import validation from '~/mixins/Validation';
@@ -70,7 +71,8 @@ const modifyForm = () => {
   formData.append('insurance_provider', form.insurance);
   formData.append('member_id', form.memberId);
   formData.append('gender', form.gender);
-  formData.append('dob', form.dob);
+  // the form collects MM-DD-YYYY, the API expects YYYY-MM-DD
+  formData.append('dob', form.dob.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$1-$2'));
   if (form.medicareId) formData.append('medicare_id', form.medicareId);
   if (form.medicaidId) formData.append('medicaid_id', form.medicaidId);
   return formData;
@@ -96,7 +98,7 @@ const submit = async () => {
     if (error.response?.status === 413) {
       toast.error({ message: 'File Size Too Large' });
     } else {
-      toast.error({ message: error.message || 'Form Submission Failed' });
+      toast.error({ message: formErrorMessage(e, 'Form Submission Failed') });
     }
   } finally {
     isLoading.value = false;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formErrorMessage } from '~/utils/formError';
 import type { Clinic } from '~/types/types';
 import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue';
 
@@ -174,10 +175,10 @@ async function submitForm() {
         location: selectedClinic.value.name,
       },
     });
-  } catch {
+  } catch (e) {
     toast.error({
       title: 'Something went wrong',
-      message: 'Please try again or call (718) 648-0888.',
+      message: formErrorMessage(e, 'Please try again or call (718) 648-0888.'),
     });
   } finally {
     isLoading.value = false;

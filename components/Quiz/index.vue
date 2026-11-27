@@ -158,6 +158,7 @@
 </template>
 
 <script lang="ts" setup>
+import { formErrorMessage } from '~/utils/formError';
 import quizzes from '~/data/quizzes';
 import DropDownInputField from '~/sharedComponents/DropDownInputField.vue';
 import InputField from '~/sharedComponents/InputField.vue';
@@ -398,7 +399,7 @@ const handleFinalSubmit = async () => {
     showFinalForm.value = false;
     showResults.value = true;
   } catch (error) {
-    toast.error({ message: 'Failed to submit quiz' });
+    toast.error({ message: formErrorMessage(error, 'Failed to submit quiz') });
   } finally {
     isSubmitting.value = false;
   }

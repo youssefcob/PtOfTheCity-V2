@@ -211,6 +211,7 @@
 </template>
 
 <script setup>
+import { formErrorMessage } from '~/utils/formError';
 import { reactive, ref } from 'vue'
 import { useApi } from '@/composables/useApi'
 import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue'
@@ -340,7 +341,7 @@ async function handleSubmit() {
     })
     bookingSuccess.value = true
   } catch (error) {
-    const message = error.response?.data?.message || error.message || 'Failed to book session'
+    const message = formErrorMessage(error, 'Failed to book session')
     errorMessage.value = message
     emit('error', error)
   } finally {
