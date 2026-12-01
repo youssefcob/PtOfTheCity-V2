@@ -399,6 +399,8 @@ const submit = async () => {
       isLoading.value = true;
       // let response = await Http.post('reservation', moddedForm);
 
+      console.log("Submitting form data:", moddedForm);
+
       const data = await $fetch(`${useUrl()}/reservation`, {
         method: "POST",
         body: { ...moddedForm, terms_accepted: true },
