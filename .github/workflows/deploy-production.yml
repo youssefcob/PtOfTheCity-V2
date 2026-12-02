@@ -1,0 +1,57 @@
+# Deploy the website to PRODUCTION (www.ptofthecity.com: AWS Elastic Beanstalk, Docker, account
+# 122773994067) - no AWS keys. Runs on every push to `main` (and by hand from the Actions tab, branch
+# main). GitHub mints an OIDC token; AWS trusts it ONLY for this repo's `main` branch (role
+# ptofthecity-v2-web-github-actions, managed in AWS-Terraform-Structure/environments/production/
+# ptofthecity-v2.tf), so a run from another branch fails at "Configure AWS credentials" by design.
+#
+# Flow: build the arm64 image (tag = commit sha, immutable; a re-run reuses it) -> push to ECR
+# ptofthecity-v2/web -> rolling deploy to the web environment (one instance at a time, health check
+# /robots.txt). Rollback = `git revert` + push, or deploy the previous tag with deploy/eb-deploy.sh.
+name: Deploy to production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: production-deploy-ptc-v2-web
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  ROLE_ARN: ${{ vars.AWS_PRODUCTION_DEPLOY_ROLE_ARN || 'arn:aws:iam::122773994067:role/ptofthecity-v2-web-github-actions' }}
+  ECR_REPO_NAME: ptofthecity-v2/web
+  ECR_REPO: 122773994067.dkr.ecr.us-east-1.amazonaws.com/ptofthecity-v2/web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm # Graviton instances: build arm64 natively
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image (tag = commit SHA)
+        run: |
+          if aws ecr describe-images --repository-name "$ECR_REPO_NAME" \
+               --image-ids imageTag="$GITHUB_SHA" >/dev/null 2>&1; then
+            echo "Image $GITHUB_SHA already in ECR, skipping build."
+            exit 0
+          fi
+          docker build --platform linux/arm64 -t "$ECR_REPO:$GITHUB_SHA" .
+          docker push "$ECR_REPO:$GITHUB_SHA"
+
+      - name: Deploy
+        run: deploy/eb-deploy.sh "$GITHUB_SHA"
