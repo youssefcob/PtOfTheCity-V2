@@ -274,7 +274,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
 
 .service-card .service-title {
   @include type-button;
-  color: $primary-600;
+  color: $primary-400;
 }
 
 .service-card .service-description {
@@ -285,6 +285,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
 .service-card .service-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-end;
   gap: 0.6rem;
   @include type-caption;
   font-weight: 600;

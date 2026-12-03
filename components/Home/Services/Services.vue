@@ -359,6 +359,7 @@ const unhideService = (service: Service) => setMeta(service.id, 'hidden', 'false
     align-items: center;
     gap: 0.5rem;
     margin-top: auto;
+    align-self: flex-end;
     @include type-caption;
     font-weight: 600;
     color: $primary-400;
@@ -390,7 +391,7 @@ const unhideService = (service: Service) => setMeta(service.id, 'hidden', 'false
 
 .program-title {
     @include type-button;
-    color: $primary-700;
+    color: $primary-400;
 }
 
 .program-description {

@@ -164,6 +164,7 @@ const ck = (s: string) => `about.programs.${s}`;
   align-items: center;
   gap: 0.6rem;
   margin-top: auto;
+  align-self: flex-end;
   @include type-caption;
   font-weight: 600;
   color: $primary-400;
@@ -195,7 +196,7 @@ const ck = (s: string) => `about.programs.${s}`;
 
 .program-title {
   // global h2/h3/p rules in _classes.scss would otherwise set their own color
-  color: inherit;
+  color: $primary-400;
   @include type-button;
 }
 
