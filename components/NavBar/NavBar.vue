@@ -217,7 +217,7 @@ const { showTopStrap } = useTopStrap();
   }
 
   :deep(.cms-editable-image img) {
-    height: 4.75rem;
+    height: 5.7rem; // desktop: 20% larger than the original 4.75rem
     width: auto;
 
     // 20% larger on mobile (same breakpoint the mobile bar switches on)
