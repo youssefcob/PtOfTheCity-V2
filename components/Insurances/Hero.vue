@@ -233,8 +233,9 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    flex: 1;
-    min-height: 0;
+    flex: none;
+    // ~13.5 cards visible (card ≈ 3.5rem + 0.75rem gap); the rest scrolls
+    max-height: 57rem;
     overflow-y: auto;
     padding-right: 0.25rem;
   }
