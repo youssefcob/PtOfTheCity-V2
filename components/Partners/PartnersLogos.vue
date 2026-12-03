@@ -135,21 +135,22 @@ $mobile: 900px;
   }
 }
 
-// 18.1rem tiles with a cyan left rule; logos are shown white on the dark band
+// 22rem tiles with a cyan left rule; logos are shown white on the dark band
 .tile {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 0 18.1rem;
+  flex: 0 0 22rem;
   height: 13.2rem;
-  padding: 0 1.6rem;
+  padding: 1.6rem 2rem;
   border-left: 1px solid $primary-base;
 
+  // every logo fills the same box, scaled to fit without distortion
   img {
-    width: 12rem;
-    height: 13.2rem;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
     filter: brightness(0) invert(1);
   }
 }
@@ -226,8 +227,8 @@ $mobile: 900px;
   background-color: $surface-cream;
 
   img {
-    width: 11rem;
-    height: 6rem;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     filter: brightness(0);
     opacity: 0.8;
