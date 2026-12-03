@@ -1,7 +1,7 @@
 // Editable text is stored as plain text that may contain a little HTML. Only the
 // tags below are ever rendered; their attributes are dropped and everything else
 // is escaped, so stored content can't inject scripts or markup.
-const ALLOWED_TAG = /(<\/?(?:p|br|ul|ol|li)(?=[\s/>])[^<>]*>)/gi;
+const ALLOWED_TAG = /(<\/?(?:p|br|ul|ol|li|strong|b|em)(?=[\s/>])[^<>]*>)/gi;
 const BLOCK_TAG = /<(?:p|ul|ol|li)(?=[\s/>])/i;
 
 export const escapeHtml = (text: string) =>
