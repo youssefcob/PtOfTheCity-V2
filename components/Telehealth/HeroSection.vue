@@ -227,6 +227,7 @@ onBeforeUnmount(() => {
     padding-bottom: 0;
     gap: 0;
     background-image:
+      linear-gradient(to top, rgba(3, 41, 46, 0.85) 0%, rgba(3, 41, 46, 0) 70%),
       linear-gradient(90deg, rgba(238, 236, 237, 0.12) 0%, rgba(238, 236, 237, 0.08) 100%),
       url("/images/telehealth/telehealth-hero-mobile.png");
     background-position: center top;

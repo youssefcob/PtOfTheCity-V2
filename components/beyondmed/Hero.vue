@@ -298,6 +298,11 @@ async function submitForm() {
     position: absolute;
     inset: 0;
     background: linear-gradient(to right, rgba(30, 20, 35, 0.82) 40%, rgba(180, 120, 140, 0.55) 100%);
+
+    // mobile: dark at the bottom fading up
+    @media screen and (max-width: 1000px) {
+      background: linear-gradient(to top, rgba(3, 41, 46, 0.85) 0%, rgba(3, 41, 46, 0) 70%);
+    }
   }
 }
 

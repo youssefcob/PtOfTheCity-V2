@@ -115,6 +115,12 @@ $bc-text-muted: #b0b0b0;
     #2E6B3E80
   );
   z-index: 1;
+
+  // mobile: dark at the bottom fading up, instead of the diagonal wash
+  @media screen and (max-width: 900px) {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(3, 41, 46, 0.85) 0%, rgba(3, 41, 46, 0) 70%);
+  }
 }
 
 .hero-inner {

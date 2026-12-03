@@ -110,13 +110,16 @@ const heroSrcset = [640, 1024].map((width) => `${useImg(HERO_IMAGE, width)} ${wi
   }
 
   @media screen and (max-width: 800px) {
-    position: static;
+    position: relative;
     width: 100%;
     aspect-ratio: 390 / 310;
     max-height: 420px;
 
+    // mobile: dark at the bottom fading up
     &::after {
-      display: none;
+      inset: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(3, 41, 46, 0.85) 0%, rgba(3, 41, 46, 0) 70%);
     }
   }
 }

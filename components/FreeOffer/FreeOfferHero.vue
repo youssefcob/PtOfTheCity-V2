@@ -111,6 +111,12 @@ const NETWORK_LOGO =
   background-color: $primary-600;
   opacity: 0.75;
   pointer-events: none;
+
+  // mobile: dark at the bottom fading up (text stays readable across the image)
+  @media screen and (max-width: 720px) {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(3, 41, 46, 0.92) 0%, rgba(3, 41, 46, 0.55) 100%);
+  }
 }
 
 .inner {

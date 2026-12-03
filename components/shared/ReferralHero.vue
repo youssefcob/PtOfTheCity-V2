@@ -91,7 +91,7 @@ const heroImg = (width: number) => useImg('careers', width);
     justify-content: flex-end;
     gap: 1.25rem;
     padding: 2.5rem 1.5rem;
-    background: linear-gradient(180deg, rgba(3, 41, 46, 0) 30%, rgba(3, 41, 46, 0.75) 100%);
+    background: linear-gradient(to top, rgba(3, 41, 46, 0.95) 0%, rgba(3, 41, 46, 0.75) 40%, rgba(3, 41, 46, 0.2) 100%);
   }
 
   .eyebrow {
