@@ -182,6 +182,12 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
   @media screen and (max-width: 900px) {
     flex-direction: column;
   }
+
+  // desktop: banner on top, insurance finder full-width below it
+  @media screen and (min-width: 901px) {
+    flex-direction: column;
+    gap: 3rem;
+  }
 }
 
 .insurance-finder {
@@ -196,6 +202,13 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     width: 100%;
   padding-right:0;
 
+  }
+
+  @media screen and (min-width: 901px) {
+    width: 100%;
+    padding-right: 0;
+    @include pagePadding();
+    padding-bottom: 4rem;
   }
 
   @media screen and (max-width: 900px) {
@@ -238,6 +251,20 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     max-height: 57rem;
     overflow-y: auto;
     padding-right: 0.25rem;
+
+    // desktop: three equal columns, no inner scrolling
+    @media screen and (min-width: 901px) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+
+      .empty {
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   .empty {
@@ -257,6 +284,10 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
     flex-shrink: 0;
 
+    @media screen and (min-width: 901px) {
+      padding: 1.2rem 1.6rem;
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -266,6 +297,12 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
       .logo {
         width: 1.75rem;
         height: 1.75rem;
+
+        @media screen and (min-width: 901px) {
+          width: 4rem;
+          height: 4rem;
+        }
+
         flex-shrink: 0;
         border-radius: 0.5rem;
         background-color: $surface-teal-pale;
