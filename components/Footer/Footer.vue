@@ -31,6 +31,15 @@ const companyLinks = [
   { label: 'Contact Us', to: '/contact' },
 ];
 
+// Same profiles the previous site's footer linked to.
+const socialLinks = [
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/PTofTheCity' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/pt_city/' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/pt-of-the-city/' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@PTofTheCity' },
+  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@ptofthecity' },
+];
+
 // Stable content key derived from the link's own destination rather than its
 // position in the array - so reordering/adding links later doesn't silently
 // reassign which saved edit belongs to which link.
@@ -62,6 +71,32 @@ async function subscribe() {
           default-alt="PT of the City" :width="132" :height="64" default-object-fit="contain" />
         <EditableText tag="p" class="brand-copy" content-key="global.footer.brand_copy"
           default="Move Better. Live Fully. Clinical excellence and physical therapy solutions across New York City." />
+        <ul class="social-links">
+          <li v-for="social in socialLinks" :key="social.icon">
+            <a :href="social.href" target="_blank" rel="noopener noreferrer" :aria-label="`PT of the City on ${social.label}`">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path v-if="social.icon === 'facebook'" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                <template v-else-if="social.icon === 'instagram'">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </template>
+                <template v-else-if="social.icon === 'linkedin'">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </template>
+                <template v-else-if="social.icon === 'youtube'">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </template>
+                <path v-else-if="social.icon === 'tiktok'"
+                  d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="newsletter">
@@ -213,6 +248,40 @@ async function subscribe() {
   letter-spacing: 0.005em;
   color: $surface-cream;
   opacity: 0.8;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // global _classes.scss gives every <li> a 20px left margin and h4 line-height
+  li {
+    margin: 0;
+    line-height: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: $surface-cream;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+  }
 }
 
 .newsletter {
