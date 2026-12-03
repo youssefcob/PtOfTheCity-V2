@@ -43,7 +43,7 @@ const heroImg = (width: number) => useImg('careers', width);
         </div>
 
         <div class="hero-image">
-            <EditableImage content-key="home.hero.image" :default-src="heroImg(900)" loading="eager"
+            <EditableImage content-key="home.hero.image" :default-src="heroImg(900)" loading="eager" fetchpriority="high"
                 default-alt="A PT of the City physical therapist caring for a patient" />
             <div class="hero-image-fade" aria-hidden="true"></div>
         </div>

@@ -13,6 +13,8 @@ const props = withDefaults(defineProps<{
   width?: number;
   height?: number;
   loading?: 'eager' | 'lazy';
+  // Opt-in: set to 'high' only on the page's LCP image.
+  fetchpriority?: 'high' | 'low' | 'auto';
 }>(), {
   width: 800,
   height: 600,
@@ -143,7 +145,7 @@ const onFileChange = async (e: Event) => {
     :class="{ 'cms-is-editable': canEdit, 'cms-is-active': isThisFieldActive }"
     @click="onClick"
   >
-    <img :src="src" :alt="alt" :loading="loading" :style="imgStyle" />
+    <img :src="src" :alt="alt" :loading="loading" :fetchpriority="fetchpriority" :style="imgStyle" />
     <div v-if="canEdit" class="cms-image-overlay">
       <span class="cms-image-status">{{ uploading ? 'Uploading…' : 'Edit Image' }}</span>
     </div>
