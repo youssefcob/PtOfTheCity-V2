@@ -109,6 +109,11 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
   @media screen and (max-width: 1100px) {
     padding-top: calc($navbarHeight + 2rem);
   }
+
+  // mobile navbar is 1.5rem shorter, so the desktop gap reads too tall here
+  @media screen and (max-width: 900px) {
+    padding-top: $navbarHeight;
+  }
 }
 
 // Copy on the left, image on the right, both inside the page padding
@@ -161,14 +166,20 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     align-items: center;
     gap: 0.5rem;
     width: fit-content;
-    padding: 0.5rem 1rem 0.5rem 0;
+    padding: 0.875rem 1.5rem;
     margin-top: 0.5rem;
+    background-color: $white;
+    border: 1px solid rgba(3, 41, 46, 0.25);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     color: $primary-700;
     @include type-button;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
       color: $primary-400;
-      text-decoration: underline;
+      border-color: $primary-400;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
   }
 }
