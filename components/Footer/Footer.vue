@@ -15,16 +15,13 @@ const serviceLinks = [
   { label: 'Hand Therapy', to: '/service/hand-therapy' },
 ];
 
-// "Partnerships" and "Contact Us" below point at pages that don't exist yet -
-// they're separate frames in the PTOC-2026 Figma file, queued to be built
-// next. Linked now at their expected slugs so this footer doesn't need
-// editing again once those pages land.
 const patientLinks = [
   { label: 'New Patients Guide', to: '/new-patients-guide' },
   { label: 'Existing Patients', to: '/existing-patients-guide' },
   { label: 'Insurance & Eligibility', to: '/insurances' },
   { label: 'Patient Referrals', to: '/patients-referral' },
-  { label: 'Book Appointment', to: '/booking' },
+  { label: 'Referring Physicians', to: '/physicians-referral' },
+  { label: 'Articles', to: '/blogs' },
 ];
 
 const companyLinks = [
@@ -32,17 +29,6 @@ const companyLinks = [
   { label: 'Careers', to: '/careers' },
   { label: 'Partnerships', to: '/partnerships' },
   { label: 'Contact Us', to: '/contact' },
-  { label: 'Referring Physicians', to: '/physicians-referral' },
-];
-
-// The Figma "Knowledge Hub" page (and its "Back & Spine" article, recovery
-// tips, and guides content) isn't built yet either - routed to the existing
-// blog for now since that's the closest live equivalent.
-const resourceLinks = [
-  { label: 'Knowledge Hub', to: '/blogs' },
-  { label: 'Back & Spine', to: '/blogs' },
-  { label: 'Recovery Tips', to: '/blogs' },
-  { label: 'Free Guides', to: '/blogs' },
 ];
 
 // Stable content key derived from the link's own destination rather than its
@@ -125,13 +111,10 @@ async function subscribe() {
           </NuxtLink>
         </div>
       </div>
-      <div class="links-col">
-        <EditableText tag="p" class="links-heading" content-key="global.footer.heading.resources" default="Resources" />
-        <div class="links-list">
-          <NuxtLink v-for="link in resourceLinks" :key="link.label" :to="link.to" >
-            <EditableText tag="span" :content-key="linkKey('resources', link.to)" class="links-item" :default="link.label" />
-          </NuxtLink>
-        </div>
+      <div class="links-col cta-col">
+        <NuxtLink to="/booking" class="book-btn" aria-label="Book an appointment">
+          <EditableText tag="span" content-key="global.footer.patients.booking" default="Book Appointment" />
+        </NuxtLink>
       </div>
     </div>
 
@@ -307,7 +290,7 @@ async function subscribe() {
 
 .links-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 13.75rem));
+  grid-template-columns: repeat(3, minmax(0, 13.75rem)) auto;
   justify-content: space-between;
   column-gap: 1rem;
   row-gap: 2rem;
@@ -334,6 +317,42 @@ async function subscribe() {
 
   @media screen and (max-width: 900px) {
     gap: 0.625rem;
+  }
+}
+
+// Fourth column: just the booking button, pushed to the far right.
+.cta-col {
+  justify-self: end;
+  align-items: flex-end;
+
+  @media screen and (max-width: 900px) {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    align-items: stretch;
+  }
+}
+
+.book-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  background-color: $primary-400;
+  white-space: nowrap;
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: $primary-300;
+  }
+
+  // same global `span { color }` override as .links-item below
+  :deep(span) {
+    font-family: $font-poppins;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+    color: #ffffff !important;
   }
 }
 
