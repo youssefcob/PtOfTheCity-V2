@@ -174,6 +174,11 @@ import EditableImage from '~/components/Admin/EditableImage.vue';
     padding: 0.875rem;
     background-color: $primary-400;
     color: #ffffff;
+
+    // beat any inline CMS text-style color on the label
+    :deep(span) {
+      color: #ffffff !important;
+    }
   }
 }
 
