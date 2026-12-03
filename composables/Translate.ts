@@ -34,6 +34,26 @@ const phrase: PhraseDictionary = {
     ES: 'Proveedores',
     AR: 'مقدمو الخدمة'
   },
+  aboutUs: {
+    EN: 'About Us',
+    ES: 'Sobre Nosotros',
+    AR: 'من نحن'
+  },
+  patientsInfo: {
+    EN: 'Patients Info',
+    ES: 'Información para Pacientes',
+    AR: 'معلومات المرضى'
+  },
+  teletherapy: {
+    EN: 'Teletherapy',
+    ES: 'Teleterapia',
+    AR: 'العلاج عن بعد'
+  },
+  referringPhysicians: {
+    EN: 'Referring Physicians',
+    ES: 'Médicos que Refieren',
+    AR: 'الأطباء المحيلون'
+  },
   insurance: {
     EN: 'Insurance',
     ES: 'Seguro',

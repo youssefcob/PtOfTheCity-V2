@@ -26,6 +26,24 @@ const createSlug = (text: string | any) =>
   text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 
 const clinicsOpen = ref(false);
+
+const aboutLinks = [
+  { label: 'Who We Are', to: '/about' },
+  { label: 'Our Partners', to: '/partnerships' },
+  { label: 'Join Our Team', to: '/careers' },
+  { label: 'Contact Us', to: '/contact' },
+];
+const patientInfoLinks = [
+  { label: 'New Patient', to: '/new-patients-guide' },
+  { label: 'Existing Patient', to: '/existing-patients-guide' },
+  { label: 'Patient Referrals', to: '/patients-referral' },
+  { label: 'Articles', to: '/blogs' },
+  { label: 'FAQs', to: '/FAQs' },
+];
+const openMenu = ref<'about' | 'patientInfo' | null>(null);
+const toggleMenu = (menu: 'about' | 'patientInfo') => {
+  openMenu.value = openMenu.value === menu ? null : menu;
+};
 const openBorough = ref<string | null>(null);
 
 const toggleBorough = (borough: string) => {
@@ -121,35 +139,45 @@ const boroughColor = (borough: string) =>
         <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/#Services">{{
           $translate('serviceAndPrograms') }}</NuxtLink>
       </li>
-      <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/about">{{
-          $translate('about') }}</NuxtLink>
+      <li class="has-sub">
+        <div class="accordion-trigger" role="button" tabindex="0" :aria-expanded="openMenu === 'about'"
+          @click="toggleMenu('about')" @keydown.enter="toggleMenu('about')">
+          {{ $translate('aboutUs') }}
+          <svg class="chevron" :class="{ rotated: openMenu === 'about' }" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+        <div v-if="openMenu === 'about'" class="sub-list">
+          <NuxtLink v-for="link in aboutLinks" :key="link.label" :to="link.to" class="sub-link"
+            @click="toggleDropDown">{{ link.label }}</NuxtLink>
+        </div>
+      </li>
+      <li class="has-sub">
+        <div class="accordion-trigger" role="button" tabindex="0" :aria-expanded="openMenu === 'patientInfo'"
+          @click="toggleMenu('patientInfo')" @keydown.enter="toggleMenu('patientInfo')">
+          {{ $translate('patientsInfo') }}
+          <svg class="chevron" :class="{ rotated: openMenu === 'patientInfo' }" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+        <div v-if="openMenu === 'patientInfo'" class="sub-list">
+          <NuxtLink v-for="link in patientInfoLinks" :key="link.label" :to="link.to" class="sub-link"
+            @click="toggleDropDown">{{ link.label }}</NuxtLink>
+        </div>
       </li>
       <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/insurances">{{
-          $translate('patientInfo') }}</NuxtLink>
-      </li>
-      <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/#OurStaff">{{
-          $translate('providers') }}</NuxtLink>
+        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/teletherapy">{{
+          $translate('teletherapy') }}</NuxtLink>
       </li>
       <li>
         <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/insurances">{{
           $translate('insurance') }}</NuxtLink>
       </li>
       <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/careers">{{
-          $translate('careers') }}</NuxtLink>
-      </li>
-      <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/FAQs">{{ $translate('faqs')
-          }}</NuxtLink>
-      </li>
-      <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/blogs">Blog</NuxtLink>
-      </li>
-      <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/teletherapy">Teletherapy</NuxtLink>
+        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/physicians-referral">{{
+          $translate('referringPhysicians') }}</NuxtLink>
       </li>
     </ul>
   </div>
@@ -192,7 +220,26 @@ ul {
   color: $white;
   font-size: 1.7rem;
   user-select: none;
+  padding-bottom: 0;
+}
+
+li.has-sub {
   padding-bottom: 2rem;
+}
+
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 1.2rem 0 0 0.5rem;
+  padding-left: 1.2rem;
+  border-left: 2px solid rgba(43, 192, 212, 0.6);
+}
+
+ul .sub-list a.sub-link {
+  font-size: 1.45rem;
+  padding: 0.8rem 0;
+  opacity: 0.9;
 }
 
 .chevron {

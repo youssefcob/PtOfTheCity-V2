@@ -50,7 +50,7 @@ const toItems = (items: NavServiceItem[]) =>
 
 // One flat list (featured first), split into columns so a long list doesn't
 // run off the screen. The columns have no headings.
-const SERVICE_COLUMN_SIZE = 8;
+const SERVICE_COLUMN_SIZE = 9;
 const serviceColumns = computed(() => {
     const items = toItems(featuredFirst(props.serviceItems));
     const columns: ReturnType<typeof toItems>[] = [];
@@ -58,25 +58,21 @@ const serviceColumns = computed(() => {
     return columns;
 });
 
-type DropdownKey = 'clinics' | 'services' | 'about' | 'patientInfo' | 'providers';
+type DropdownKey = 'clinics' | 'services' | 'about' | 'patientInfo';
 
 const aboutLinks = [
-    { label: 'Partnerships', to: '/partnerships' },
+    { label: 'Who We Are', to: '/about' },
+    { label: 'Our Partners', to: '/partnerships' },
+    { label: 'Join Our Team', to: '/careers' },
     { label: 'Contact Us', to: '/contact' },
-    { label: 'Blog', to: '/blogs' },
 ];
 
 const patientInfoLinks = [
-    { label: 'New Patients', to: '/new-patients-guide' },
-    { label: 'Existing Patients', to: '/existing-patients-guide' },
-    { label: 'Insurance', to: '/insurances' },
-    { label: 'Teletherapy', to: '/teletherapy' },
+    { label: 'New Patient', to: '/new-patients-guide' },
+    { label: 'Existing Patient', to: '/existing-patients-guide' },
+    { label: 'Patient Referrals', to: '/patients-referral' },
+    { label: 'Articles', to: '/blogs' },
     { label: 'FAQs', to: '/FAQs' },
-];
-
-const providersLinks = [
-    { label: 'Careers', to: '/careers' },
-    { label: 'Referring Physicians', to: '/physicians-referral' },
 ];
 
 // Dropdown states
@@ -85,14 +81,12 @@ const dropdownOpen = reactive<Record<DropdownKey, boolean>>({
     services: false,
     about: false,
     patientInfo: false,
-    providers: false,
 });
 const dropdownStyle = reactive<Record<DropdownKey, Record<string, string>>>({
     clinics: {},
     services: {},
     about: {},
     patientInfo: {},
-    providers: {},
 });
 
 const closeTimeouts: Partial<Record<DropdownKey, number>> = {};
@@ -204,7 +198,7 @@ function cancelClose(type: DropdownKey) {
             <NuxtLink class="list-item dropbtn" to="/about" role="menuitem" aria-haspopup="true"
                 :aria-expanded="dropdownOpen.about" aria-label="About - learn more about us"
                 @mouseenter="(e: any) => openDropdown('about', e)" @mouseleave="() => closeDropdown('about')">
-                {{ $translate('about') }}
+                {{ $translate('aboutUs') }}
                 <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
                     <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -225,9 +219,9 @@ function cancelClose(type: DropdownKey) {
         <!-- Patient Info Dropdown -->
         <li class="dropdown" role="none">
             <NuxtLink class="list-item dropbtn" to="/new-patients-guide" role="menuitem" aria-haspopup="true"
-                :aria-expanded="dropdownOpen.patientInfo" aria-label="Patient Info - new patients, existing patients, FAQs"
+                :aria-expanded="dropdownOpen.patientInfo" aria-label="Patients Info - new patients, existing patients, referrals, articles, FAQs"
                 @mouseenter="(e: any) => openDropdown('patientInfo', e)" @mouseleave="() => closeDropdown('patientInfo')">
-                {{ $translate('patientInfo') }}
+                {{ $translate('patientsInfo') }}
                 <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
                     <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -245,34 +239,27 @@ function cancelClose(type: DropdownKey) {
             </div>
         </teleport>
 
-        <!-- Providers Dropdown -->
-        <li class="dropdown" role="none">
-            <NuxtLink class="list-item dropbtn" to="/physicians-referral" role="menuitem" aria-haspopup="true"
-                :aria-expanded="dropdownOpen.providers" aria-label="Providers - careers, referring physicians"
-                @mouseenter="(e: any) => openDropdown('providers', e)" @mouseleave="() => closeDropdown('providers')">
-                {{ $translate('providers') }}
-                <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+        <!-- Teletherapy -->
+        <li role="none">
+            <NuxtLink class="list-item" active-class="navbar-link" to="/teletherapy" role="menuitem"
+                aria-label="Teletherapy - virtual physical therapy">
+                {{ $translate('teletherapy') }}
             </NuxtLink>
         </li>
-
-        <teleport to="body">
-            <div v-if="dropdownOpen.providers" class="dropdown-content" :style="dropdownStyle.providers" role="menu"
-                aria-label="Providers"
-                @mouseenter="() => cancelClose('providers')" @mouseleave="() => closeDropdown('providers')">
-                <NuxtLink class="dropdown-item" v-for="link in providersLinks" :key="link.label"
-                    :to="link.to" role="menuitem">
-                    {{ link.label }}
-                </NuxtLink>
-            </div>
-        </teleport>
 
         <!-- Insurance -->
         <li role="none">
             <NuxtLink class="list-item" active-class="navbar-link" to="/insurances" role="menuitem"
                 aria-label="View accepted insurance plans">
                 {{ $translate('insurance') }}
+            </NuxtLink>
+        </li>
+
+        <!-- Referring Physicians -->
+        <li role="none">
+            <NuxtLink class="list-item" active-class="navbar-link" to="/physicians-referral" role="menuitem"
+                aria-label="Information for referring physicians">
+                {{ $translate('referringPhysicians') }}
             </NuxtLink>
         </li>
 
