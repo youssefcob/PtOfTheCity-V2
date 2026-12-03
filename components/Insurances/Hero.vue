@@ -83,12 +83,11 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
               <div v-else class="logo initials" aria-hidden="true">{{ initials(insurance.title) }}</div>
               <span class="name">{{ insurance.title }}</span>
             </div>
-            <span class="badge">
+            <span class="badge" role="img" aria-label="In-Network" title="In-Network">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              In-Network
             </span>
           </div>
           <p v-if="!filteredInsurances.length" class="empty">No matching insurance found.</p>
@@ -305,7 +304,7 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
 
         flex-shrink: 0;
         border-radius: 0.5rem;
-        background-color: $surface-teal-pale;
+        background-color: transparent;
         background-position: center;
         background-size: contain;
         background-repeat: no-repeat;
@@ -333,10 +332,11 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
     .badge {
       display: flex;
       align-items: center;
-      gap: 0.375rem;
+      justify-content: center;
       flex-shrink: 0;
-      padding: 0.375rem 0.625rem;
-      border-radius: 999px;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
       background-color: #10b981;
       color: $white;
       font-size: 0.85rem;
