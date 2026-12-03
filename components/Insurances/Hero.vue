@@ -31,11 +31,6 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
         default="Understanding your insurance shouldn't be stressful. We'll verify your benefits, explain your coverage, and help you know exactly what to expect before your first visit." />
       <NuxtLink to="#eligibility" class="cta-link" aria-label="Check your insurance eligibility">
         <EditableText tag="span" content-key="insurances.hero.cta_label" default="Check Eligibility" />
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="7" y1="17" x2="17" y2="7" />
-          <polyline points="7 7 17 7 17 17" />
-        </svg>
       </NuxtLink>
     </div>
 
@@ -164,22 +159,23 @@ const initials = (title: string) => title.trim().slice(0, 2).toUpperCase();
   .cta-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     width: fit-content;
-    padding: 0.875rem 1.5rem;
+    padding: 1rem 2rem;
     margin-top: 0.5rem;
-    background-color: $white;
-    border: 1px solid rgba(3, 41, 46, 0.25);
     border-radius: 0.75rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    color: $primary-700;
+    background-color: $primary-400;
+    color: $white;
     @include type-button;
-    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease;
+
+    // matches the site's primary CTAs (e.g. NewPatientsGuide/ReadyToBegin .cta-btn);
+    // the global bare `span` color rule would otherwise win over the link's
+    :deep(span) {
+      color: inherit;
+    }
 
     &:hover {
-      color: $primary-400;
-      border-color: $primary-400;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background-color: darken(#15707c, 8%);
     }
   }
 }
