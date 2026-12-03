@@ -32,7 +32,7 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
         tag="p"
         class="body"
         :content-key="ck('body')"
-        default="Explore our network of clinics across Manhattan, Brooklyn, Queens, New Jersey, Long Island, Westchester, Staten Island, and Connecticut."
+        default="Explore PT of The City's network of 33 locations across Manhattan, Brooklyn, Queens, and the Bronx, bringing quality rehabilitation care closer to the communities we serve."
       />
       <NuxtLink :to="to" class="link">
         <EditableText
