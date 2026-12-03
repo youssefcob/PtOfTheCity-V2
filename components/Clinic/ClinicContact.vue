@@ -17,7 +17,7 @@ const referralEmail = computed(
 const languages = computed(() =>
   props.clinic.languages_spoken?.length
     ? props.clinic.languages_spoken
-    : ['English', 'Arabic', 'Filipino'],
+    : ['English', 'Arabic'],
 );
 
 const rows = computed(() => [
