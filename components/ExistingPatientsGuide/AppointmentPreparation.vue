@@ -213,7 +213,7 @@ const img = (width: number) => useImg('careers', width);
 
 .row-bottom {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   align-items: stretch;
 
   @media screen and (max-width: 1100px) {
@@ -221,9 +221,9 @@ const img = (width: number) => useImg('careers', width);
   }
 
   .item {
-    width: 20rem;
+    width: 24rem;
     flex-shrink: 0;
-    justify-content: center;
+    justify-content: flex-start;
 
     @media screen and (max-width: 1100px) {
       width: 100%;
@@ -237,7 +237,7 @@ const img = (width: number) => useImg('careers', width);
 }
 
 .reschedule-card {
-  width: 22rem;
+  width: max(22rem, 300px);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -254,7 +254,9 @@ const img = (width: number) => useImg('careers', width);
     @include type-h3;
     color: $white;
     text-transform: uppercase;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     margin: 0;
   }
 
@@ -271,6 +273,12 @@ const img = (width: number) => useImg('careers', width);
     width: fit-content;
     color: $white;
     @include type-button;
+
+    :deep(span),
+    :deep(.cms-editable-text) {
+      color: inherit;
+      font: inherit;
+    }
 
     &:hover {
       color: $primary-base;
