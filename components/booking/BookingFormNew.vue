@@ -111,8 +111,15 @@ const { data, pending, error } = await useFetch<BookingData>(
 const servicesData = computed(() => data.value?.services || []);
 const insurancesData = computed(() => data.value?.insurances || []);
 
+// Services (by title, case-insensitive) that must not appear in the dropdown.
+const EXCLUDED_SERVICES = ["telehealth"];
+
 // One flat list, featured services first.
-const servicesList = computed(() => featuredFirst(servicesData.value).map((s) => s.title));
+const servicesList = computed(() =>
+  featuredFirst(servicesData.value)
+    .map((s) => s.title)
+    .filter((title) => !EXCLUDED_SERVICES.includes(title.trim().toLowerCase())),
+);
 
 const insurancesList = computed(() => {
   return insurancesData.value.map((insurance) => insurance.title) || [];
