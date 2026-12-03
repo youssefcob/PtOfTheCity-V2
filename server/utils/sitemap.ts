@@ -54,6 +54,9 @@ const DEFAULT_EXCLUDED = new Set([
   '/beyondmed/booking',
   '/teletherapy/booking',
   '/teletherapy/success',
+  // drafts, not linked anywhere until their wording is approved
+  '/terms-of-service',
+  '/accessibility',
 ]);
 
 const KEY_PAGES = new Set([

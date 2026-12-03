@@ -160,12 +160,16 @@ async function subscribe() {
         <NuxtLink to="/privacy-policy">
           <EditableText tag="span" content-key="global.footer.legal.privacy_policy" class="links-item" default="Privacy Policy" />
         </NuxtLink>
-        <NuxtLink to="/terms-of-service">
+        <!-- Same target as the forms' "Terms & Conditions" link (sharedComponents/TermsCheckbox.vue).
+             pages/terms-of-service.vue exists but isn't linked until its wording is approved. -->
+        <NuxtLink to="/privacy-policy#terms">
           <EditableText tag="span" content-key="global.footer.legal.terms_of_service" class="links-item" default="Terms of Service" />
         </NuxtLink>
+        <!-- Hidden until pages/accessibility.vue is approved:
         <NuxtLink to="/accessibility">
           <EditableText tag="span" content-key="global.footer.legal.accessibility" class="links-item" default="Accessibility" />
         </NuxtLink>
+        -->
         <!-- not in the Figma legal row, but it's the site's only link to this
              federally-required disclosure page - dropping it would orphan it -->
         <NuxtLink to="/no-surprises-act-disclosure">
