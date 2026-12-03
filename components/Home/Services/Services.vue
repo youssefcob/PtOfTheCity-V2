@@ -106,23 +106,6 @@ const setFeatured = async (service: Service, featured: boolean) => {
 const hideService = (service: Service) => setMeta(service.id, 'hidden', 'true');
 const unhideService = (service: Service) => setMeta(service.id, 'hidden', 'false');
 
-const cardIcons = [
-    '/images/home/icon-badge-1.svg',
-    '/images/home/icon-badge-2.svg',
-    '/images/home/icon-badge-3.svg',
-    '/images/home/icon-badge-4.svg',
-    '/images/home/icon-badge-5.svg',
-    '/images/home/icon-clipboard.svg',
-];
-
-const cardAccentColors = [
-    '#255bf0',
-    '#cb38e8',
-    '#7f26ec',
-    '#912ec3',
-    '#2b7ad4',
-    '#0E899A',
-];
 </script>
 
 <template>
@@ -153,15 +136,23 @@ const cardAccentColors = [
                         class="program-card"
                     >
                         <div class="program-card-body">
-                            <img class="program-icon" :src="cardIcons[index % cardIcons.length]" alt="" aria-hidden="true" />
                             <div class="program-copy">
                                 <EditableText tag="p" class="program-title" :content-key="`service.${service.id}.title`"
                                     :default="service.title" />
                                 <EditableText tag="p" class="program-description"
                                     :content-key="`service.${service.id}.description`" :default="service.description" />
                             </div>
+                            <span class="program-link" aria-hidden="true">
+                                Learn more
+                                <span class="arrow-circle">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </span>
+                            </span>
                         </div>
-                        <div class="accent-strip" :style="{ backgroundColor: cardAccentColors[index % cardAccentColors.length] }"></div>
 
                         <div v-if="canManageServices" class="admin-controls" @click.stop.prevent>
                             <button type="button" class="admin-btn" :disabled="index === 0"
@@ -309,23 +300,42 @@ const cardAccentColors = [
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: #ffffff;
+    // soft brand-teal glow in the top-right corner
+    background:
+        radial-gradient(circle at 100% 0%, rgba($primary-base, 0.12) 0, rgba($primary-base, 0) 10rem),
+        $white;
+    border: 1px solid rgba(3, 41, 46, 0.08);
     border-radius: 0.75rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     overflow: hidden;
-    transition: transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out,
+        background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
     min-height:10rem;
 
     &:hover {
         transform: translateY(-2px);
+        border-color: $primary-400;
+        background-color: $surface-mint;
+        background-image: radial-gradient(circle at 100% 0%, rgba($primary-base, 0.18) 0, rgba($primary-base, 0) 12rem);
+        box-shadow: 0 8px 24px rgba(21, 112, 124, 0.10);
+
+        :deep(.program-title) {
+            color: $primary-400;
+        }
+
+        .arrow-circle {
+            background-color: $primary-400;
+            color: $white;
+
+            svg {
+                transform: translate(1px, -1px);
+            }
+        }
     }
 
-    // mobile: horizontal icon+text row with a colored left border instead of
-    // the desktop's icon-on-top card with a bottom accent strip
     @media screen and (max-width: 900px) {
-        flex-direction: row;
         flex-wrap: wrap;
-        align-items: center;
+        min-height: unset;
         background-color: $surface-cream;
         box-shadow: none;
     }
@@ -335,22 +345,40 @@ const cardAccentColors = [
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    flex: 1;
     padding: 1.5rem 1.5rem 1.25rem;
 
     @media screen and (max-width: 900px) {
-        flex-direction: row;
-        align-items: center;
         gap: 0.75rem;
-        padding: 1rem 1rem 1rem 1.25rem;
+        padding: 1.25rem;
     }
 }
 
-.program-icon {
-    width: 3rem;
-    height: 3rem;
+.program-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    @include type-caption;
+    font-weight: 600;
+    color: $primary-400;
+}
 
-    @media screen and (max-width: 900px) {
-        flex-shrink: 0;
+.arrow-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 50%;
+    background-color: rgba($primary-base, 0.14);
+    color: $primary-400;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+    svg {
+        transition: transform 0.2s ease-in-out;
     }
 }
 
@@ -372,19 +400,6 @@ const cardAccentColors = [
     @media screen and (max-width: 900px) {
         @include type-body;
         opacity: 0.7;
-    }
-}
-
-.accent-strip {
-    height: 3px;
-    width: 100%;
-
-    // becomes the card's left border on mobile instead of a bottom strip
-    @media screen and (max-width: 900px) {
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 4px;
-        height: 100%;
     }
 }
 

@@ -6,17 +6,6 @@ const props = defineProps<{
   services: Service[];
 }>();
 
-// Same icon + accent cycle as the homepage featured cards.
-const cardIcons = [
-  '/images/home/icon-badge-1.svg',
-  '/images/home/icon-badge-2.svg',
-  '/images/home/icon-badge-3.svg',
-  '/images/home/icon-badge-4.svg',
-  '/images/home/icon-badge-5.svg',
-  '/images/home/icon-clipboard.svg',
-];
-const cardAccentColors = ['#255bf0', '#cb38e8', '#7f26ec', '#912ec3', '#2b7ad4', '#0e899a'];
-
 // "Initial check-up" is a booking type, not a page worth cross-linking
 // (the homepage hides it for the same reason).
 const items = computed(() =>
@@ -77,25 +66,24 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
     </div>
 
     <ul ref="track" class="track" @scroll.passive="updateEdges">
-      <li v-for="(service, index) in items" :key="service.id" class="slide">
+      <li v-for="service in items" :key="service.id" class="slide">
         <NuxtLink :to="servicePath(service)" class="service-card">
           <div class="service-card-body">
-            <img class="service-icon" :src="cardIcons[index % cardIcons.length]" width="40" height="40" alt=""
-              aria-hidden="true" />
             <div class="service-copy">
               <span class="service-title">{{ service.title }}</span>
               <span v-if="service.description" class="service-description">{{ service.description }}</span>
             </div>
             <span class="service-link">
               Learn more
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
+              <span class="arrow-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
             </span>
           </div>
-          <div class="accent-strip" :style="{ backgroundColor: cardAccentColors[index % cardAccentColors.length] }" />
         </NuxtLink>
       </li>
     </ul>
@@ -229,19 +217,37 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  background: $white;
+  // soft brand-teal glow in the top-right corner
+  background:
+    radial-gradient(circle at 100% 0%, rgba($primary-base, 0.12) 0, rgba($primary-base, 0) 12rem),
+    $white;
+  border: 1px solid rgba(3, 41, 46, 0.08);
   border-radius: 1.2rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   color: $primary-700;
   text-decoration: none;
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 
   &:hover {
     transform: translateY(-2px);
+    border-color: $primary-400;
+    background-color: $surface-mint;
+    background-image: radial-gradient(circle at 100% 0%, rgba($primary-base, 0.18) 0, rgba($primary-base, 0) 14rem);
+    box-shadow: 0 8px 24px rgba(21, 112, 124, 0.10);
 
-    .service-link svg {
-      transform: translate(2px, -2px);
+    .service-title {
+      color: $primary-400;
+    }
+
+    .arrow-circle {
+      background-color: $primary-400;
+      color: $white;
+
+      svg {
+        transform: translate(1px, -1px);
+      }
     }
   }
 
@@ -257,11 +263,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
   gap: 1.6rem;
   flex: 1;
   padding: 2.4rem 2.4rem 2rem;
-}
-
-.service-icon {
-  width: 4rem;
-  height: 4rem;
 }
 
 .service-copy {
@@ -288,14 +289,23 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateEdges));
   @include type-caption;
   font-weight: 600;
   color: $primary-400;
+}
+
+.arrow-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  background-color: rgba($primary-base, 0.14);
+  color: $primary-400;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 
   svg {
     transition: transform 0.2s ease-in-out;
   }
-}
-
-.accent-strip {
-  height: 3px;
-  width: 100%;
 }
 </style>
