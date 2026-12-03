@@ -29,26 +29,27 @@ const onCarouselChange = (payload: { index: number; total: number }) => {
             <div class="intro">
                 <EditableText tag="p" class="overline" content-key="home.staff.overline" default="Meet Us" />
                 <EditableText tag="h2" class="heading" content-key="home.staff.heading" default="Experience You Can Trust" />
-                <EditableText tag="p" class="body" content-key="home.staff.body"
-                    default="Not sure if your insurance covers physical therapy? We'll verify your coverage and explain your options." />
+                <!-- <EditableText tag="p" class="body" content-key="home.staff.body"
+                    default="Not sure if your insurance covers physical therapy? We'll verify your coverage and explain your options." /> -->
             </div>
 
-            <div class="controls" v-if="carouselTotal > 1">
-                <button class="nav-btn" type="button" aria-label="Previous staff member" @click="carouselRef?.scroll(-1)">
-                    <img src="/images/home/icon-caret-prev.svg" alt="" aria-hidden="true" />
-                </button>
-                <div class="dots">
-                    <span v-for="n in carouselTotal" :key="n" class="dot" :class="{ active: n - 1 === carouselIndex }"></span>
-                </div>
-                <button class="nav-btn active" type="button" aria-label="Next staff member" @click="carouselRef?.scroll(1)">
-                    <img src="/images/home/icon-caret-next.svg" alt="" aria-hidden="true" />
-                </button>
-            </div>
         </div>
 
         <Carousel ref="carouselRef" NoIndicator NoButtons class="staffMembers" @change="onCarouselChange">
             <StaffMember v-for="staffMember in staff" :key="staffMember.id" :staffMember="staffMember" />
         </Carousel>
+
+        <div class="controls" v-if="carouselTotal > 1">
+            <button class="nav-btn" type="button" aria-label="Previous staff member" @click="carouselRef?.scroll(-1)">
+                <img src="/images/home/icon-caret-prev.svg" alt="" aria-hidden="true" />
+            </button>
+            <div class="dots">
+                <span v-for="n in carouselTotal" :key="n" class="dot" :class="{ active: n - 1 === carouselIndex }"></span>
+            </div>
+            <button class="nav-btn active" type="button" aria-label="Next staff member" @click="carouselRef?.scroll(1)">
+                <img src="/images/home/icon-caret-next.svg" alt="" aria-hidden="true" />
+            </button>
+        </div>
     </div>
 </template>
 
@@ -71,9 +72,6 @@ const onCarouselChange = (payload: { index: number; total: number }) => {
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    .controls{
-        align-self: flex-end;
-    }
 }
 
 .intro {
@@ -87,6 +85,7 @@ const onCarouselChange = (payload: { index: number; total: number }) => {
 .controls {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 1rem;
     flex-shrink: 0;
 
