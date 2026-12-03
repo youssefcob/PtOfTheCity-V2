@@ -318,6 +318,8 @@ function setHidden(value: boolean) {
   cursor: pointer;
   text-align: left;
   @include type-body;
+  // semi-bold so the question stands apart from its (regular-weight) answer
+  font-weight: 600;
   color: $primary-700;
 
   // the question's EditableText root is a <span>, which the global `span`

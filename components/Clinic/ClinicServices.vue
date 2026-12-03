@@ -19,8 +19,8 @@ const services = computed<Service[]>(() => props.clinic.services ?? []);
     />
     <ul class="grid">
       <li v-for="service in services" :key="service.id">
-        <NuxtLink v-if="service.slug" :to="servicePath(service)">{{ service.title }}</NuxtLink>
-        <span v-else>{{ service.title }}</span>
+        <NuxtLink v-if="service.slug" :to="servicePath(service)" class="chip">{{ service.title }}</NuxtLink>
+        <span v-else class="chip">{{ service.title }}</span>
       </li>
     </ul>
   </section>
@@ -44,26 +44,37 @@ const services = computed<Service[]>(() => props.clinic.services ?? []);
   list-style: none;
   margin: 0;
   padding: 0;
-  // Each service sits on its own line and takes exactly its text width; items
-  // wrap into as many columns as fit. A rigid grid split long names across
-  // two lines.
+  // Same chips as "More Services Provided" on the home page.
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem 3.5rem;
+  gap: 0.5rem;
+
+  @media screen and (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
   li {
-    @include type-large;
-    color: $primary-700;
-    white-space: nowrap;
+    margin: 0;
   }
+}
 
-  a {
-    color: inherit;
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid $primary-400;
+  border-radius: 1.2rem;
+  background: $white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+  @include type-body;
+  color: $primary-700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease-in-out;
+}
 
-    &:hover {
-      color: $primary-400;
-      text-decoration: underline;
-    }
-  }
+a.chip:hover {
+  background-color: $surface-mint;
 }
 </style>

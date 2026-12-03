@@ -106,7 +106,7 @@ const panelId = (i: number) => `${props.id}-panel-${i}`;
 
 .question-text.question-text {
   @include type-large;
-  font-weight: 500;
+  font-weight: 600;
   color: $primary-600;
 }
 
