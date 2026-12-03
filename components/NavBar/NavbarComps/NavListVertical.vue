@@ -30,7 +30,6 @@ const clinicsOpen = ref(false);
 const aboutLinks = [
   { label: 'Who We Are', to: '/about' },
   { label: 'Our Partners', to: '/partnerships' },
-  { label: 'Join Our Team', to: '/careers' },
   { label: 'Contact Us', to: '/contact' },
 ];
 const patientInfoLinks = [

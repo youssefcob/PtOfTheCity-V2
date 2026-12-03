@@ -63,7 +63,6 @@ type DropdownKey = 'clinics' | 'services' | 'about' | 'patientInfo';
 const aboutLinks = [
     { label: 'Who We Are', to: '/about' },
     { label: 'Our Partners', to: '/partnerships' },
-    { label: 'Join Our Team', to: '/careers' },
     { label: 'Contact Us', to: '/contact' },
 ];
 
