@@ -27,8 +27,10 @@ onBeforeUnmount(() => {
     <div :class="['hero-card', { 'mobile-end': isMobile }]">
       <h1>Teletherapy Services</h1>
       <p>
-        PT of the city connects you with the best physical and occupational
-        therapists online,
+        PT&nbsp;of&nbsp;The&nbsp;City offers virtual physical and occupational
+        therapy in NYC, providing personalized treatment, guided exercises, and
+        progress monitoring through live video sessions from the comfort of
+        your home.
       </p>
 
       <div class="hero-actions">

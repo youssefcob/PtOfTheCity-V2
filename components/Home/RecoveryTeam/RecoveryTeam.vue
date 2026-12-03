@@ -205,7 +205,7 @@ import { bodyParts, bodyPartPath } from '~/mixins/Conditions';
   flex-direction: column;
   gap: 1rem;
   padding-bottom: 1rem;
-  margin-bottom: 14rem;
+  margin-bottom: 8rem;
   border-bottom: 1px solid $primary-300;
 
   &:last-child {
@@ -214,6 +214,26 @@ import { bodyParts, bodyPartPath } from '~/mixins/Conditions';
 
   @media screen and (max-width: 900px) {
     margin-bottom: 2.5rem;
+  }
+}
+
+// "Where Does It Hurt?" takes over part of the space between the two blocks
+// so it doesn't read as compressed (desktop only; mobile keeps its spacing).
+@media screen and (min-width: 901px) {
+  .block:last-child {
+    gap: 1.75rem;
+
+    .chip-grid {
+      gap: 1rem;
+    }
+
+    .chip {
+      height: 5.25rem;
+    }
+
+    .text-link {
+      margin-top: 0.75rem;
+    }
   }
 }
 

@@ -22,8 +22,8 @@ const ck = (s: string) => `about.leadership.${s}`;
       <EditableText v-reveal="'rise'" tag="p" class="role" :content-key="ck('role')" default="CEO & Co-Founder" />
       <EditableText v-reveal="'rise'" tag="p" class="bio" :content-key="ck('bio')"
         default="Dr. Mahmoud Shalaby co-founded PT of the City with a vision to make exceptional physical therapy more accessible across New York. Through patient-centered care, clinical excellence, and a commitment to community, he continues to lead a team focused on helping people move with confidence and live healthier lives." />
-      <NuxtLink to="/blogs" class="articles-link">
-        <EditableText tag="span" :content-key="ck('link_label')" default="Read Articles by Dr. Shalaby" />
+      <NuxtLink to="/staff/dr-mahmoud-shalaby" class="articles-link">
+        <EditableText tag="span" :content-key="ck('link_label')" default="Learn more" />
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="7" y1="17" x2="17" y2="7" />
