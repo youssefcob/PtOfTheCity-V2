@@ -16,12 +16,18 @@ export const escapeSource = (text: string) =>
 
 export const hasBlockHtml = (text: string) => BLOCK_TAG.test(text);
 
+// The brand name must never wrap across two lines ("PT of / The City"): join its
+// words with non-breaking spaces. Display only - the stored text keeps normal spaces.
+const BRAND_NAME = /\bPT\s+of\s+the\s+City\b/gi;
+export const keepBrandTogether = (text: string) =>
+  text.replace(BRAND_NAME, (match) => match.replace(/\s+/g, ' '));
+
 export const renderRichText = (text: string) =>
   text
     // split() with a capture group puts the matched tags at the odd indexes
     .split(ALLOWED_TAG)
     .map((part, i) => {
-      if (i % 2 === 0) return escapeHtml(part);
+      if (i % 2 === 0) return keepBrandTogether(escapeHtml(part));
       const [, slash, name] = part.match(/^<(\/?)([a-z]+)/i)!;
       return `<${slash}${name!.toLowerCase()}>`;
     })
