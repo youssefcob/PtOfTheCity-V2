@@ -14,7 +14,7 @@
       <div class="info-wrapper">
         <Phone />
         <!-- <span class="u">{{ clinic.phone }}</span> -->
-        <a class="u" :href="`tel:${clinic.phone}`">{{ clinic.phone }}</a>
+        <a class="u" :href="phoneHref(clinic.phone)">{{ formatPhone(clinic.phone) }}</a>
       </div>
       <!-- <div class="info-wrapper"><span class="u">info@ptofthecity.com</span></div> -->
       <div class="info-wrapper">

@@ -74,7 +74,7 @@ const addressLine2 = computed(() =>
         <address class="value">
           <!-- <span>{{ addressLine1 }}</span> -->
           <span>{{ addressLine2 }}</span>
-          <span>{{ clinic.phone }}</span>
+          <span>{{ formatPhone(clinic.phone) }}</span>
         </address>
       </div>
 

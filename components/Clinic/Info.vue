@@ -49,7 +49,7 @@
       <!-- <p class="contact-eyebrow">Get in Touch</p> -->
       <h2 class="section-title" style="color:white">Contact Information</h2>
       <div class="contact-grid">
-        <a :href="`tel:${clinic.phone}`" class="contact-card">
+        <a :href="phoneHref(clinic.phone)" class="contact-card">
           <div class="contact-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -58,7 +58,7 @@
             </svg>
           </div>
           <p class="contact-label">Main Phone</p>
-          <p class="contact-value">{{ clinic.phone }}</p>
+          <p class="contact-value">{{ formatPhone(clinic.phone) }}</p>
           <p class="contact-desc">Tap to call</p>
         </a>
 

@@ -8,8 +8,8 @@ const props = defineProps<{ clinic: Clinic }>();
 const ck = (s: string) => `clinic.${props.clinic.slug}.contact.${s}`;
 
 // Placeholder values from the mockup, shown until an admin fills the real ones.
-const phone = computed(() => props.clinic.phone || '(212) 555-0100');
-const fax = computed(() => props.clinic.fax || '(212) 555-0100');
+const phone = computed(() => formatPhone(props.clinic.phone) || '(212) 555-0100');
+const fax = computed(() => formatPhone(props.clinic.fax) || '(212) 555-0100');
 const email = computed(() => props.clinic.email || 'contact@therapyofnewyork.com');
 const referralEmail = computed(
   () => props.clinic.referral_email || 'contact@therapyofnewyork.com',
@@ -21,7 +21,7 @@ const languages = computed(() =>
 );
 
 const rows = computed(() => [
-  { key: 'phone', label: 'Phone', value: phone.value, href: `tel:${phone.value}`, icon: 'phone' },
+  { key: 'phone', label: 'Phone', value: phone.value, href: phoneHref(phone.value), icon: 'phone' },
   { key: 'fax', label: 'Fax', value: fax.value, href: null, icon: 'fax' },
   { key: 'email', label: 'Email', value: email.value, href: `mailto:${email.value}`, icon: 'mail' },
   {

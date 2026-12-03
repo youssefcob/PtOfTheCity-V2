@@ -38,3 +38,23 @@ export const stripHtml = (html: string | null | undefined): string => {
         .replace(/\s+/g, ' ')
         .trim();
 };
+
+/**
+ * Formats a US phone number as "(718) 648-0888", whatever format it arrives in
+ * ("+1 718-648-0888", "17186480888", "718.648.0888"...). Anything that isn't a
+ * 10-digit US number (optionally prefixed with 1) is returned unchanged.
+ */
+export const formatPhone = (phone: string | null | undefined): string => {
+    if (!phone) return '';
+    let digits = phone.replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+    if (digits.length !== 10) return phone;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+};
+
+/** tel: href for a phone number in any format: "tel:+17186480888". */
+export const phoneHref = (phone: string | null | undefined): string => {
+    let digits = (phone || '').replace(/\D/g, '');
+    if (digits.length === 10) digits = `1${digits}`;
+    return digits ? `tel:+${digits}` : '';
+};
