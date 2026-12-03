@@ -405,6 +405,11 @@ const submit = async () => {
   cursor: pointer;
   transition: background-color 0.2s ease;
 
+  // the global bare `span` color rule would otherwise win over the button's
+  span {
+    color: inherit;
+  }
+
   &:hover {
     background-color: darken(#15707c, 8%);
   }

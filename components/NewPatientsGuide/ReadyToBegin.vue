@@ -87,6 +87,11 @@ const img = (width: number) => useImg('careers', width);
     color: $white;
     @include type-button;
 
+    // the global bare `span` color rule would otherwise win over the link's
+    :deep(span) {
+      color: inherit;
+    }
+
     &:hover {
       background-color: darken(#15707c, 8%);
     }

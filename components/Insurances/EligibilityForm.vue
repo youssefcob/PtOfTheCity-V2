@@ -203,6 +203,13 @@ const submit = async () => {
   flex-direction: column;
   gap: 1.5rem;
 
+  // terms line sits on the dark section: make it (and its links) white
+  :deep(.terms-checkbox),
+  :deep(.terms-checkbox span),
+  :deep(.terms-checkbox a) {
+    color: $white;
+  }
+
   .fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
