@@ -36,7 +36,7 @@ const socialLinks = [
   { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/PTofTheCity' },
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/pt_city/' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/pt-of-the-city/' },
-  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@PTofTheCity' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@PTOfTheCity-r2q' },
   { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@ptofthecity' },
 ];
 
