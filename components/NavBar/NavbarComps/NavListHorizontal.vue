@@ -292,8 +292,16 @@ ul {
         height: 100%;
         position: relative;
         border-radius: 0.5rem;
-        font-size: 1.2rem;
+        // root font-size is 0.7vw (min 10px), so a bare rem reads tiny on
+        // ~1100-1500px screens - floor it in px
+        font-size: max(14px, 1.35rem);
         font-weight: 500;
+
+        // just above the 1100px desktop breakpoint 14px pushes the last
+        // item into the CTA button
+        @media screen and (max-width: 1200px) {
+            font-size: 13px;
+        }
         color: #1F2937;
         white-space: nowrap;
         transition: color 0.2s ease-in-out;
@@ -330,7 +338,7 @@ ul {
         padding: 0.5rem;
         border-radius: $border-radius;
         color: #374151;
-        font-size: 1rem;
+        font-size: max(14px, 1.15rem);
 
         &:hover {
             background-color: #F3F4F6;
@@ -369,7 +377,7 @@ ul {
         .borough-heading {
             padding: 0.5rem;
             color: #6A7282;
-            font-size: 0.9rem;
+            font-size: max(12px, 1rem);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -383,7 +391,7 @@ ul {
             margin-top: 0.5rem;
             padding: 0.75rem 0.5rem 0;
             border-top: 1px solid #F3F4F6;
-            font-size: 1rem;
+            font-size: max(13px, 1.1rem);
             color: #6A7282;
         }
     }
