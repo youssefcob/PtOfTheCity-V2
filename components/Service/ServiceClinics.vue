@@ -24,6 +24,25 @@ const addressLines = (clinic: Clinic) => {
   return [parts[0], parts.slice(1).join(', ')];
 };
 
+// Above this many clinics they are grouped by city into accordions;
+// at or below it they show as one flat grid.
+const GROUPING_THRESHOLD = 8;
+const grouped = computed(() => props.clinics.length > GROUPING_THRESHOLD);
+
+// Group clinics by city, keeping the order they arrive in. Clinics without a
+// city fall into a trailing "Other locations" group.
+const groups = computed(() => {
+  if (!grouped.value) return [{ city: '', items: props.clinics }];
+  const map = new Map<string, Clinic[]>();
+  for (const clinic of props.clinics) {
+    const city = clinic.city?.trim() || 'Other locations';
+    if (!map.has(city)) map.set(city, []);
+    map.get(city)!.push(clinic);
+  }
+  const list = [...map.entries()].map(([city, items]) => ({ city, items }));
+  return list.sort((a, b) => Number(a.city === 'Other locations') - Number(b.city === 'Other locations'));
+});
+
 const bookingTarget = (clinic: Clinic) => ({
   path: '/booking',
   query: { clinic: clinic.name, service: props.serviceName },
@@ -37,8 +56,20 @@ const bookingTarget = (clinic: Clinic) => ({
       <h2 class="heading">Book now at your nearest clinic</h2>
     </div>
 
-    <ul class="clinic-grid">
-      <li v-for="clinic in props.clinics" :key="clinic.id">
+    <div class="city-groups">
+      <component :is="grouped ? 'details' : 'div'" v-for="(group, gi) in groups" :key="group.city"
+        :class="{ 'city-group': grouped }" :open="grouped && gi === 0 ? true : undefined">
+        <summary v-if="grouped" class="city-summary">
+          <span class="city-name">{{ group.city }}</span>
+          <span class="city-count">{{ group.items.length }}</span>
+          <svg class="city-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </summary>
+
+        <ul class="clinic-grid">
+      <li v-for="clinic in group.items" :key="clinic.id">
         <NuxtLink :to="bookingTarget(clinic)" class="clinic-card"
           :aria-label="`Request a ${serviceName} appointment at ${clinic.name}`">
           <div class="clinic-copy">
@@ -57,7 +88,9 @@ const bookingTarget = (clinic: Clinic) => ({
           </span>
         </NuxtLink>
       </li>
-    </ul>
+        </ul>
+      </component>
+    </div>
   </section>
 </template>
 
@@ -88,6 +121,69 @@ const bookingTarget = (clinic: Clinic) => ({
   text-transform: uppercase;
   color: $primary-600;
   margin: 0;
+}
+
+.city-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.service-clinics .city-group .clinic-grid {
+  padding: 0 2.4rem 2.4rem;
+}
+
+.city-group {
+  border: 1px solid $border-gray;
+  border-radius: 1.2rem;
+  background: $white;
+  overflow: hidden;
+
+  &[open] .city-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.city-group .city-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.6rem 2.4rem;
+  cursor: pointer;
+  list-style: none;
+  color: $primary-600;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-400;
+    outline-offset: -2px;
+  }
+}
+
+.city-summary .city-name {
+  @include type-button;
+  text-transform: uppercase;
+  color: $primary-600;
+  flex: 1;
+}
+
+.city-summary .city-count {
+  @include type-caption;
+  font-weight: 600;
+  min-width: 2.4rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  text-align: center;
+  background: $surface-mint;
+  color: $primary-700;
+}
+
+.city-summary .city-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease-in-out;
 }
 
 .service-clinics .clinic-grid {
