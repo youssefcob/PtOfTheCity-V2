@@ -11,7 +11,7 @@ const boroughs = [
 
 <template>
   <section class="boroughs">
-    <EditableText tag="p" class="count" content-key="contact.boroughs.label" default="32 Clinics Across NYC" />
+    <EditableText tag="p" class="count" content-key="contact.boroughs.label" default="33 Clinics Across NYC" />
 
     <nav class="pills" aria-label="Clinics by borough">
       <NuxtLink v-for="borough in boroughs" :key="borough.to" :to="borough.to" class="pill">

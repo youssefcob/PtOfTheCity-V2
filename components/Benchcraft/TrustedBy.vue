@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const stats = [
   {
-    value: '32',
+    value: '33',
     label: 'NYC CLINICS',
   },
   {

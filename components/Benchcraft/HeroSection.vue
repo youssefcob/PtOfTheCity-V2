@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const infoCards = [
   { title: 'Golf Member', subtitle: 'Exclusive Benefits' },
-  { title: '32 Clinics', subtitle: 'Across NYC' },
+  { title: '33 Clinics', subtitle: 'Across NYC' },
   { title: 'Self-Pay Recovery', subtitle: '& Performance Options' },
   { title: 'All Major Insurance', subtitle: 'Accepted' },
   { title: 'Sports Injury', subtitle: '& Performance Specialists' },

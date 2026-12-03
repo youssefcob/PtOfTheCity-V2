@@ -29,7 +29,7 @@ const { data: clinicsByBorough } = await useFetch<Record<string, Clinic[]>>(`${u
 
 // Falls back to the network size in the design copy if the clinics request fails.
 const clinicCount = computed(
-  () => Object.values(clinicsByBorough.value ?? {}).reduce((sum, clinics) => sum + clinics.length, 0) || 32,
+  () => Object.values(clinicsByBorough.value ?? {}).reduce((sum, clinics) => sum + clinics.length, 0) || 33,
 );
 </script>
 

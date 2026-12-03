@@ -14,7 +14,7 @@ const clinics = [
       <div class="clinics-header">
         <span class="clinics-label">OUR CLINICS</span>
         <h2 class="clinics-title">
-          32 LOCATIONS ACROSS<br />
+          33 LOCATIONS ACROSS<br />
           NEW YORK CITY
         </h2>
         <p class="clinics-description">

@@ -4,7 +4,7 @@ import { vReveal } from '~/composables/useScrollReveal';
 import AboutValueCard, { type AboutValueCardData } from '~/components/About/AboutValueCard.vue';
 
 const stats = [
-  { id: 'clinics', value: '32', label: 'Clinics Across NYC' },
+  { id: 'clinics', value: '33', label: 'Clinics Across NYC' },
   { id: 'clinicians', value: '100+', label: 'Licensed Clinicians' },
   { id: 'patients', value: '9999+', label: 'Patients Helped' },
 ];

@@ -33,7 +33,7 @@
 <script lang="ts" setup>
 const stats = [
   { value: '40K+',  label: 'Patients Served' },
-  { value: '32',    label: 'Locations' },
+  { value: '33',    label: 'Locations' },
   { value: '4.7',   label: 'Average Rating' },
   { value: '5+ Yrs', label: 'Clinical Experience' },
 ];

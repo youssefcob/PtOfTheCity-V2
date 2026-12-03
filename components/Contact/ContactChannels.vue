@@ -44,7 +44,7 @@ const ck = (s: string) => `contact.channels.${s}`;
           <img class="desktop-only" src="/images/contact/map-pin.svg" width="24" height="24" alt="" aria-hidden="true" />
           <img class="mobile-only" src="/images/contact/m-map-pin.svg" width="24" height="24" alt="" aria-hidden="true" />
           <EditableText tag="p" class="card-eyebrow" :content-key="ck('visit.eyebrow')" default="Visit" />
-          <EditableText tag="p" class="card-title" :content-key="ck('visit.title')" default="32+ Locations" />
+          <EditableText tag="p" class="card-title" :content-key="ck('visit.title')" default="33 Locations" />
           <EditableText tag="p" class="card-caption" :content-key="ck('visit.caption')"
             default="Clinics spanning across every borough in New York City." />
         </NuxtLink>
@@ -276,7 +276,7 @@ $mobile: 900px;
   word-break: break-word;
 }
 
-// mobile: the email address and "32+ Locations" become Switzer headings
+// mobile: the email address and "33 Locations" become Switzer headings
 .card--light > .card-title,
 .card--dark > .card-title {
   @media screen and (max-width: $mobile) {
