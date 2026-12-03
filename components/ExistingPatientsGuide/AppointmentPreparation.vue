@@ -271,13 +271,21 @@ const img = (width: number) => useImg('careers', width);
     align-items: center;
     gap: 0.5rem;
     width: fit-content;
+    align-self: center;
+    margin-top: auto;
     color: $white;
     @include type-button;
+    font-weight: 600;
 
     :deep(span),
     :deep(.cms-editable-text) {
       color: inherit;
       font: inherit;
+    }
+
+    // The CMS text style saves an inline font-weight: 400; only !important beats it.
+    :deep(.cms-editable-text) {
+      font-weight: 600 !important;
     }
 
     &:hover {
