@@ -185,7 +185,7 @@ function cancelClose(type: DropdownKey) {
                 </div>
                 <div class="clinics-footer">
                     Can't find a location near you?
-                    <NuxtLink class="dropdown-item" to="/clinics/all" role="menuitem">
+                    <NuxtLink class="dropdown-item view-all-link" to="/clinics/all" role="menuitem">
                         View all clinics on map >
                     </NuxtLink>
                 </div>
@@ -376,7 +376,7 @@ ul {
 
         .borough-heading {
             padding: 0.5rem;
-            color: #6A7282;
+            color: $primary-400;
             font-size: max(12px, 1rem);
             font-weight: 600;
             text-transform: uppercase;
@@ -393,6 +393,16 @@ ul {
             border-top: 1px solid #F3F4F6;
             font-size: max(13px, 1.1rem);
             color: #6A7282;
+
+            // same teal as the borough headings
+            .view-all-link {
+                color: $primary-400;
+                font-weight: 600;
+
+                &:hover {
+                    color: $primary-400;
+                }
+            }
         }
     }
 }
