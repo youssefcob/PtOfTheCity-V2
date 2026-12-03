@@ -115,7 +115,7 @@ const heroImg = (width: number) => useImg('careers', width);
   }
 
   .description {
-    @include type-large;
+    @include type-body;
     color: $primary-700;
     margin: 0;
 
