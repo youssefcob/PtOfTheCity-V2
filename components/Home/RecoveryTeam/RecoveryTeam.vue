@@ -12,9 +12,6 @@ import { bodyParts, bodyPartPath } from '~/mixins/Conditions';
           default-src="/images/home/recovery-team-bg.webp" default-alt="" />
       </div>
       <div class="panel-copy">
-        <EditableImage content-key="home.recovery.panel_logo" class="panel-logo"
-          default-src="/images/logo-white.webp" default-alt="PT of the City" />
-        <!-- <img class="panel-logo" src="/images/logo-white.webp" alt="PT of the City" /> -->
         <EditableText tag="h1" class="panel-title" content-key="home.recovery.title"
           default="Your Recovery Team Starts Here." />
         <EditableText tag="p" class="panel-subtitle" content-key="home.recovery.subtitle"
@@ -169,12 +166,6 @@ import { bodyParts, bodyPartPath } from '~/mixins/Conditions';
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-
-.panel-logo {
-  align-self: flex-start;
-  height: 6.25rem;
-  width: auto;
 }
 
 .panel-title {
