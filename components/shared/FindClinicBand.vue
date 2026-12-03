@@ -40,7 +40,7 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
           :content-key="ck('link_label')"
           default="View All clinics"
         />
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="7" y1="17" x2="17" y2="7" />
           <polyline points="7 7 17 7 17 17" />
@@ -119,14 +119,18 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   @include type-button;
+  // a step up from the 18px button text so the CTA reads clearly on the dark band
+  font-size: 22px;
+  line-height: 28px;
   color: #ffffff;
 
   // the label is a classless EditableText <span>; a global `span` rule would
   // otherwise darken it to near-invisible on this dark band.
   :deep(.cms-editable-text) {
     color: inherit;
+    font: inherit;
   }
 
   &:hover {
