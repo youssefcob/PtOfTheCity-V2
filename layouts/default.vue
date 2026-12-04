@@ -31,7 +31,7 @@ useHead({
   ],
 });
 
-const hideNavbarRoutes = ["/bench-craft-golf"];
+const hideNavbarRoutes = ["/bench-craft-golf", "/insurance-transition"];
 const hideNavbarPrefixes = ["/campaign/"];
 
 const hideNavbar = computed(
