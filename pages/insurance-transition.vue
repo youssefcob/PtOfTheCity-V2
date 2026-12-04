@@ -83,7 +83,6 @@ const form = reactive({
   insurance: null as number | null, // selected insurance id, sent to the API on submit
   callTime: '',
   language: '',
-  consent: false,
 });
 
 type FieldKey = 'firstName' | 'lastName' | 'phone' | 'insurance' | 'callTime' | 'language' | 'consent';
@@ -137,7 +136,6 @@ function validate() {
   if (!form.lastName.trim()) errors.lastName = 'Please enter your last name.';
   if (form.phone.replace(/\D/g, '').length !== 10) errors.phone = 'Please enter a valid 10-digit phone number.';
   if (form.insurance === null) errors.insurance = 'Please select an insurance company.';
-  if (!form.consent) errors.consent = 'Please confirm your consent to continue.';
   return Object.keys(errors).length === 0;
 }
 
@@ -152,7 +150,9 @@ async function onSubmit() {
     insurance_id: form.insurance,
     preferred_call_time: form.callTime || null,
     preferred_language: form.language || null,
-    consent: form.consent,
+    // No checkbox: the notice above the button states that submitting the form
+    // is consent, so every submission is sent as consented.
+    consent: true,
     ...trackingFields(),
   };
 
@@ -300,16 +300,12 @@ useSeoMeta({
             </div>
 
             <div class="consent">
-              <input id="is-consent" v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" />
-              <div>
-                <label for="is-consent" class="consent-label">Consent to share your details *</label>
-                <p class="consent-text">
-                  By submitting this form, I acknowledge and agree that my information may be shared with the
-                  insurance company I select for the purpose of contacting me regarding available insurance
-                  options.
-                </p>
-                <span v-if="errors.consent" class="error">{{ errors.consent }}</span>
-              </div>
+              <p class="consent-text">
+                By submitting this form, I acknowledge and agree that my information may be shared with the
+                insurance company I select for the purpose of contacting me regarding available insurance
+                options.
+              </p>
+              <span v-if="errors.consent" class="error">{{ errors.consent }}</span>
             </div>
 
             <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
@@ -702,57 +698,8 @@ select {
 
 .consent {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
-
-  input[type='checkbox'] {
-    appearance: none;
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    border: 1.5px solid $teal;
-    border-radius: 5px;
-    background: #fff;
-    cursor: pointer;
-    display: grid;
-    place-content: center;
-
-    &::before {
-      content: '';
-      width: 10px;
-      height: 6px;
-      border-left: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-      transform: rotate(-45deg) translate(1px, -1px);
-      opacity: 0;
-    }
-
-    &:checked {
-      background: $teal;
-
-      &::before {
-        opacity: 1;
-      }
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 3px rgba(21, 112, 124, 0.25);
-    }
-
-    &[aria-invalid='true'] {
-      border-color: #dc2626;
-    }
-  }
-}
-
-.consent-label {
-  display: block;
-  font-size: 15px;
-  font-weight: 500;
-  color: $teal;
-  cursor: pointer;
-  margin-bottom: 6px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .consent-text {
