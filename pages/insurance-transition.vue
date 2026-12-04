@@ -10,26 +10,26 @@ const logoUrl = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/L
 
 const heroImage = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796389198/ptofthecity/oymcdqutfmpuchxnkk5r.webp';
 
-// Insurance companies for the "Select a new Insurance company" dropdown, from the
-// same lightweight endpoint the campaign form uses. The plans PT of The City is
-// leaving are filtered out by id (titles in the API are inconsistent/misspelled).
+// Insurance companies for the "Select a new Insurance company" dropdown. Only
+// the plans listed here are offered, in this order, with these labels; the ids
+// come from /images/insurance/names and are what gets submitted. A plan only
+// shows if its id is still returned by that endpoint.
 type InsuranceOption = { id: number; title: string };
 
-const EXCLUDED_INSURANCE_IDS = new Set<number>([
-  17, // "Bluecorss Blue shield (BCBS)"
-  27, // "Emblemhealth"
-]);
+const ALLOWED_INSURANCES: InsuranceOption[] = [
+  { id: 28, title: 'Fidelis Care' }, // API title: "Fidelis Care"
+  { id: 11, title: 'Affinity by Molina' }, // API title: "Affinity by Molina healthcare"
+];
 
 const { data: insuranceData, status: insuranceStatus } = useFetch<InsuranceOption[]>(
   `${useUrl()}/images/insurance/names`,
   { key: 'insurance-transition-insurances', lazy: true, default: () => [] },
 );
 
-const insuranceCompanies = computed(() =>
-  (insuranceData.value || [])
-    .filter((i) => !EXCLUDED_INSURANCE_IDS.has(i.id))
-    .sort((a, b) => a.title.trim().localeCompare(b.title.trim())),
-);
+const insuranceCompanies = computed(() => {
+  const available = new Set((insuranceData.value || []).map((i) => i.id));
+  return ALLOWED_INSURANCES.filter((i) => available.has(i.id));
+});
 
 // Values must be one of the API's accepted preferred_call_time values.
 const callTimes = [
@@ -39,7 +39,20 @@ const callTimes = [
   { label: 'Evening (4pm – 7pm)', value: 'evening' },
 ];
 
-const languages = ['English', 'Arabic', 'Spanish'];
+const languages = [
+  'English',
+  'Arabic',
+  'Spanish',
+  'Russian',
+  'Mandarin',
+  'Cantonese',
+  'Bengali',
+  'Urdu',
+  'Hindi',
+  'Haitian Creole',
+  'Korean',
+  'French',
+];
 
 const steps = [
   { title: 'Choose an insurance company', body: 'Tell us who you’d like to hear from.' },
@@ -201,8 +214,7 @@ useSeoMeta({
             <div class="hero-shade" aria-hidden="true" />
             <div class="hero-copy">
               <h1 class="hero-title">Your care<br />comes first.</h1>
-              <p class="hero-sub">PT of The City will no longer participate with :</p>
-              <p class="hero-plans">Emblem Medicaid &amp; Blue Cross Blue Shield.</p>
+              <p class="hero-plans">Your insurance coverage is changing with us</p>
             </div>
           </div>
           <div class="notice-card">
@@ -531,12 +543,6 @@ dd {
   line-height: 0.95;
   letter-spacing: -0.03em;
   margin-bottom: 28px;
-}
-
-.hero-sub {
-  font-size: fluid(16, 22);
-  font-weight: 400;
-  margin-bottom: 4px;
 }
 
 .hero-plans {
