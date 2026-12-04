@@ -39,17 +39,7 @@ const callTimes = [
   { label: 'Evening (4pm – 7pm)', value: 'evening' },
 ];
 
-const languages = [
-  'English',
-  'Spanish',
-  'Russian',
-  'Chinese (Mandarin)',
-  'Chinese (Cantonese)',
-  'Haitian Creole',
-  'Bengali',
-  'Arabic',
-  'Other',
-];
+const languages = ['English', 'Arabic', 'Spanish'];
 
 const steps = [
   { title: 'Choose an insurance company', body: 'Tell us who you’d like to hear from.' },
