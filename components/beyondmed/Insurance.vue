@@ -58,7 +58,6 @@
 
 <script lang="ts" setup>
 const providers = [
-  'Blue Cross Blue Shield',
   'Aetna',
   'UnitedHealth',
   'Cigna',

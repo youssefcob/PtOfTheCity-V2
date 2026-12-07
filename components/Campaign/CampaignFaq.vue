@@ -3,7 +3,7 @@ const openIndex = ref<number | null>(0);
 
 const faqs = [
   { q: "Do I need a doctor's referral to start physical therapy?", a: 'In New York, you can start treatment directly with us under Direct Access — no referral required for most cases. If your insurance requires one, our front desk will help coordinate it.' },
-  { q: 'Is physical therapy covered by my insurance?', a: 'Most major plans, including Aetna, Cigna, UnitedHealthcare, Blue Cross Blue Shield, Medicare, and Humana, cover physical therapy. We verify your benefits before your first visit at no charge, so you know your costs upfront.' },
+  { q: 'Is physical therapy covered by my insurance?', a: 'Most major plans, including Aetna, Cigna, UnitedHealthcare, Medicare, and Humana, cover physical therapy. We verify your benefits before your first visit at no charge, so you know your costs upfront.' },
   { q: 'How much pain should I expect during treatment?', a: 'Some mild discomfort during specific exercises is normal, but treatment should never leave you in significant pain. Your therapist continuously adjusts intensity based on your feedback at every session.' },
   { q: 'How soon can I get an appointment?', a: 'Most new patients are seen the same day or next business day. Submit the form above or call us directly, and our team will confirm a time within one hour.' },
   { q: 'What should I bring to my first visit?', a: 'Bring a photo ID, your insurance card, and any relevant imaging or physician notes if you have them. Wear comfortable clothing that allows movement around the area being treated.' },

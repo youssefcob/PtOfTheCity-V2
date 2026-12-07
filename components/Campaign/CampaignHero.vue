@@ -37,7 +37,7 @@ const { displayPhone, telLink, clinic, title } = useCampaign();
 const rating = computed(() => clinic.value?.rating);
 const reviewCount = computed(() => clinic.value?.user_ratings_total);
 
-const insurers = ['Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross Blue Shield', 'Medicare', 'Humana', '+ more'];
+const insurers = ['Aetna', 'Cigna', 'UnitedHealthcare', 'Medicare', 'Humana', '+ more'];
 </script>
 
 

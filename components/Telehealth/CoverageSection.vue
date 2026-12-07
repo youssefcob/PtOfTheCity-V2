@@ -4,7 +4,6 @@
   const insurancePlans = [
   "Medicare",
   "Medicaid",
-  "Emblem Health",
   "Zaya Care IPA",
   "Molina",
   "Aetna",

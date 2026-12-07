@@ -31,7 +31,7 @@ const conditions = [
 
 // Booking form for this campaign: first name, last name, phone, email,
 // insurance, preferred time — everything else hidden
-const allowedInsurances= ['Self-Pay', 'Medicare' ,'Bluecorss Blue shield (BCBS)', 'All Automobile _ No Fault Insurances', 'All Workers Compensation Insuranes', 'United healthcare Oxford ']
+const allowedInsurances= ['Self-Pay', 'Medicare', 'All Automobile _ No Fault Insurances', 'All Workers Compensation Insuranes', 'United healthcare Oxford ']
 const formProps = {
   hideServices: true,
   hideLocation: true,
