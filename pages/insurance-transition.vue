@@ -10,26 +10,10 @@ const logoUrl = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/L
 
 const heroImage = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796389198/ptofthecity/oymcdqutfmpuchxnkk5r.webp';
 
-// Insurance companies for the "Select a new Insurance company" dropdown. Only
-// the plans listed here are offered, in this order, with these labels; the ids
-// come from /images/insurance/names and are what gets submitted. A plan only
-// shows if its id is still returned by that endpoint.
-type InsuranceOption = { id: number; title: string };
-
-const ALLOWED_INSURANCES: InsuranceOption[] = [
-  { id: 28, title: 'Fidelis Care' }, // API title: "Fidelis Care"
-  { id: 11, title: 'Affinity by Molina' }, // API title: "Affinity by Molina healthcare"
-];
-
-const { data: insuranceData, status: insuranceStatus } = useFetch<InsuranceOption[]>(
-  `${useUrl()}/images/insurance/names`,
-  { key: 'insurance-transition-insurances', lazy: true, default: () => [] },
-);
-
-const insuranceCompanies = computed(() => {
-  const available = new Set((insuranceData.value || []).map((i) => i.id));
-  return ALLOWED_INSURANCES.filter((i) => available.has(i.id));
-});
+// Insurance companies for the "Select a new Insurance company" dropdown. The
+// page owns this list (no API call); each name is shown as-is and sent as
+// insurance_company_name, which the backend saves exactly as sent.
+const INSURANCE_COMPANIES = ['Fidelis Care', 'Affinity by Molina'];
 
 // Values must be one of the API's accepted preferred_call_time values.
 const callTimes = [
@@ -80,7 +64,7 @@ const form = reactive({
   firstName: '',
   lastName: '',
   phone: '',
-  insurance: null as number | null, // selected insurance id, sent to the API on submit
+  insurance: '', // selected company name, sent as insurance_company_name
   callTime: '',
   language: '',
 });
@@ -96,7 +80,7 @@ const API_FIELD_MAP: Record<string, FieldKey> = {
   first_name: 'firstName',
   last_name: 'lastName',
   phone: 'phone',
-  insurance_id: 'insurance',
+  insurance_company_name: 'insurance',
   preferred_call_time: 'callTime',
   preferred_language: 'language',
   consent: 'consent',
@@ -135,19 +119,18 @@ function validate() {
   if (!form.firstName.trim()) errors.firstName = 'Please enter your first name.';
   if (!form.lastName.trim()) errors.lastName = 'Please enter your last name.';
   if (form.phone.replace(/\D/g, '').length !== 10) errors.phone = 'Please enter a valid 10-digit phone number.';
-  if (form.insurance === null) errors.insurance = 'Please select an insurance company.';
+  if (!form.insurance) errors.insurance = 'Please select an insurance company.';
   return Object.keys(errors).length === 0;
 }
 
 async function onSubmit() {
   if (submitting.value || !validate()) return;
 
-  // Company name is not sent: the backend resolves it from insurance_id.
   const payload = {
     first_name: form.firstName.trim(),
     last_name: form.lastName.trim(),
     phone: form.phone,
-    insurance_id: form.insurance,
+    insurance_company_name: form.insurance || null,
     preferred_call_time: form.callTime || null,
     preferred_language: form.language || null,
     // No checkbox: the notice above the button states that submitting the form
@@ -265,12 +248,10 @@ useSeoMeta({
             <div class="field">
               <label for="is-insurance">Select a new Insurance company *</label>
               <div class="select-wrap">
-                <select id="is-insurance" v-model="form.insurance" :class="{ empty: form.insurance === null }"
+                <select id="is-insurance" v-model="form.insurance" :class="{ empty: !form.insurance }"
                   :aria-invalid="!!errors.insurance">
-                  <option :value="null" disabled>
-                    {{ insuranceStatus === 'pending' ? 'Loading insurance companies…' : 'Select a new Insurance company' }}
-                  </option>
-                  <option v-for="c in insuranceCompanies" :key="c.id" :value="c.id">{{ c.title.trim() }}</option>
+                  <option value="" disabled>Select a new Insurance company</option>
+                  <option v-for="name in INSURANCE_COMPANIES" :key="name" :value="name">{{ name }}</option>
                 </select>
               </div>
               <span v-if="errors.insurance" class="error">{{ errors.insurance }}</span>
