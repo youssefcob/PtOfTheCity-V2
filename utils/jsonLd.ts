@@ -2,7 +2,7 @@
 
 // Every page's built-in JSON-LD <script> uses this unhead `key`. When an
 // editor ticks "replace the built-in schema", useRouteMeta pushes its own
-// script under the same key at higher priority, so unhead drops the built-in one.
+// script under the same key at low priority, so its content overwrites the built-in one.
 export const PAGE_SCHEMA_KEY = 'page-schema';
 
 /** Parsed JSON-LD (object or array), or null when the text isn't valid. */

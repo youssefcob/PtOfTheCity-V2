@@ -7,8 +7,8 @@ import type { PageMeta } from '~/types/content';
 // Precedence, lowest to highest:
 //   1. the page's own SEO (assets/seoMetaTags/* or page code)
 //   2. legacy per-page-type CMS meta applied by usePageSeo (e.g. "home")
-//   3. this per-URL meta, pushed with tagPriority "critical" so it wins no
-//      matter which component registered its tags first.
+//   3. this per-URL meta, pushed with tagPriority "critical" (schemas: "low",
+//      see below) so it wins no matter which component registered first.
 // Fields left empty fall through to the layers below.
 
 /** "/clinic/foo/" → "/clinic/foo"; "" → "/". No query or hash. */
@@ -51,6 +51,23 @@ export const useRouteMeta = async () => {
         ? meta.canonical.startsWith('http') ? meta.canonical : `${baseUrl}${meta.canonical}`
         : null;
 
+      return {
+        ...(meta.title ? { title: meta.title } : {}),
+        meta: tags,
+        link: canonical ? [{ rel: 'canonical', href: canonical }] : [],
+      };
+    },
+    { tagPriority: 'critical' },
+  );
+
+  // Schemas need the opposite priority. For two tags with the same key, unhead
+  // merges them and the one sorted LAST supplies the content, so "critical"
+  // would let the built-in schema overwrite the editor's.
+  useHead(
+    () => {
+      const meta = current.value;
+      if (!meta) return {};
+
       // Editor JSON-LD. Invalid JSON is skipped rather than shipped. In
       // replace mode everything goes into one script under the built-in
       // schema's key, which removes the built-in one. Otherwise each schema
@@ -74,17 +91,12 @@ export const useRouteMeta = async () => {
             innerHTML: serializeJsonLd(s.value),
           }));
 
-      return {
-        ...(meta.title ? { title: meta.title } : {}),
-        meta: tags,
-        link: canonical ? [{ rel: 'canonical', href: canonical }] : [],
-        script,
-      };
+      return { script };
     },
-    { tagPriority: 'critical' },
+    { tagPriority: 'low' },
   );
 
-  // Awaited last: useHead above has to register before this await, because
+  // Awaited last: the useHead calls above have to register before this await, because
   // after it the component context is gone and useHead can't find the head.
   // Runs during SSR and again whenever the path changes on the client. The
   // store is useState, so SSR results reach the client in the payload.
