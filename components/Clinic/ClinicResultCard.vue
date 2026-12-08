@@ -72,7 +72,7 @@ const bookingTarget = computed(() => ({
       <div class="text">
         <NuxtLink :to="`/clinic/${clinic.slug}`" class="name">{{ clinic.name }}</NuxtLink>
         <address class="address">
-          <span v-for="(line, i) in addressLines" :key="i">{{ line }}</span>
+          <span>{{ clinic.street_address }}</span>
         </address>
       </div>
 
