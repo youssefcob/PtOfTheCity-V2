@@ -4,7 +4,7 @@
 // Tags load only if the visitor accepted the consent banner AND this is false.
 // true = banner still works, but nothing loads even after Accept.
 // Baked in at build time, so changing it requires a rebuild/redeploy.
-const ANALYTICS_PAUSED = true
+const ANALYTICS_PAUSED = false
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
   devtools: { enabled: true },
