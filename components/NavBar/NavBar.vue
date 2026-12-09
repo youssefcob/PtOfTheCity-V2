@@ -12,6 +12,9 @@ import DropDownButton from "./ResponsiveDropDown/DropDownButton.vue";
 import User from "./NavbarComps/UserButton.vue";
 import EditableImage from "~/components/Admin/EditableImage.vue";
 
+// Desktop bar uses the SVG logo; the mobile bar keeps the raster one (it is
+// recolored to white there).
+const desktopLogoUrl = '/images/logo-desktop.svg';
 const logoUrl = useImg('https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/LogoPt_ildwod.webp', 226);
 
 let menuState = ref(false);
@@ -81,8 +84,8 @@ const { showTopStrap } = useTopStrap();
     <div class="logo">
       <NuxtLink to="/" aria-label="PT of the City home">
         <EditableImage
-          content-key="global.nav.logo"
-          :default-src="logoUrl"
+          content-key="global.nav.logo_desktop"
+          :default-src="desktopLogoUrl"
           default-alt="PT of the City Logo"
           class="nav-logo"
         />

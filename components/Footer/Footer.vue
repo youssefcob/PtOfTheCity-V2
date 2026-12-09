@@ -4,7 +4,6 @@ import EditableImage from '~/components/Admin/EditableImage.vue';
 
 const toast = useToast();
 const { openSettings } = useConsent();
-const logoUrl = useImg('https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/LogoPt_ildwod.webp', 264);
 
 const serviceLinks = [
   { label: 'Sports Rehabilitation', to: '/service/sports-rehabilitation' },
@@ -73,7 +72,7 @@ async function subscribe() {
   <footer class="site-footer">
     <div class="top-row">
       <div class="brand-info">
-        <EditableImage class="logo" content-key="global.footer.logo" :default-src="logoUrl"
+        <EditableImage class="logo" content-key="global.footer.logo_svg" default-src="/images/logo-desktop.svg"
           default-alt="PT of the City" :width="132" :height="64" default-object-fit="contain" />
         <EditableText tag="p" class="brand-copy" content-key="global.footer.brand_copy"
           default="Move Better. Live Fully. Clinical excellence and physical therapy solutions across New York City." />
