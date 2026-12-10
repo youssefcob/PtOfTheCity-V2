@@ -687,9 +687,14 @@ a {
     align-items: start;
   }
 
+  // Must also cover .split-even: its two-column rule is more specific than
+  // a plain .split rule, so it would otherwise stay two columns on phones.
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    &,
+    &.split-even {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
   }
 }
 
@@ -708,6 +713,7 @@ a {
 }
 
 .section-title {
+  overflow-wrap: break-word; // long words never spill out of a narrow column
   font-weight: 600;
   font-size: fluid(28, 42);
   line-height: 1.2;
