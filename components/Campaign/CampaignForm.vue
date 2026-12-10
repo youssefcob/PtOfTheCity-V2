@@ -167,7 +167,7 @@ const handleSubmit = async () => {
         paymentType: isSelfPay ? 'self_pay' : 'insurance',
         insurance: isSelfPay ? undefined : form.insurance,
         services: form.services,
-        preferredLocation: isMultiClinic.value ? clinic.value?.name : form.preferredLocation,
+        preferredLocation: clinic.value?.name || form.preferredLocation,
         preferredDate: form.preferredDate,
         preferredTime: form.preferredTime,
         whatBrings: form.whatBrings,
@@ -273,7 +273,7 @@ const handleSubmit = async () => {
       </div>
 
       <!-- Preferred Location -->
-      <div v-if="!hideLocation && !isMultiClinic" class="field">
+      <div v-if="!hideLocation && !isMultiClinic && !clinic" class="field">
         <label for="f-location">Preferred Location</label>
         <select
           id="f-location"

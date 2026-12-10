@@ -37,7 +37,8 @@ export const useCampaign = () => {
   });
 
   const clinics = computed<any[]>(() => page.value?.clinics || []);
-  const isMultiClinic = computed(() => clinics.value.length > 0);
+  // A clinic picked in the admin (page.clinic) wins: no visitor picker then.
+  const isMultiClinic = computed(() => clinics.value.length > 0 && !page.value?.clinic);
 
   // Single-clinic campaigns use page.clinic; multi-clinic ones use the picked
   // clinic (null until the visitor picks one, which hides clinic sections).
