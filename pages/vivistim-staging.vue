@@ -2,6 +2,29 @@
 // Standalone Vivistim therapy landing page (no site navbar/footer; see
 // hideNavbarRoutes in layouts/default.vue). The booking form
 // POSTs to /web/vivistim-booking (public, no auth).
+//
+// Page copy and images are editable through the CMS editor under the
+// "vivistim" page key (not "vivistim-staging"), so edits made while this
+// page is served at /vivistim-staging carry over when it moves. The
+// strings and image URLs below are the defaults shown until something is
+// edited. List items are keyed by position (e.g. vivistim.how.item_3).
+// Form labels and messages stay in code: they're tied to the API.
+import EditableText from '~/components/Admin/EditableText.vue';
+import EditableImage from '~/components/Admin/EditableImage.vue';
+import vivistimSeo from '~/assets/seoMetaTags/vivistim';
+
+const PAGE_KEY = 'vivistim';
+const k = (key: string) => `${PAGE_KEY}.${key}`;
+
+const {
+  contentMap: pageContentMap,
+  isContentEditor: pageIsContentEditor,
+  textStyles: pageTextStyles,
+  pageMeta: pageMetaData,
+} = await usePageContent(PAGE_KEY);
+providePageContent(PAGE_KEY, pageContentMap, pageIsContentEditor, pageTextStyles, pageMetaData);
+
+usePageSeo(vivistimSeo, pageMetaData);
 
 const PHONE_DISPLAY = '(718) 648-0888';
 const PHONE_HREF = 'tel:+17186480888';
@@ -9,7 +32,6 @@ const SAFETY_URL = 'https://vivistim.com/safety';
 
 const ptLogoUrl = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/LogoPt_ildwod.webp';
 
-// An empty value renders a placeholder box instead of the image.
 const vivistimLogoUrl = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796914384/ptofthecity/z9zfuzcgbudjbmok9p4s.webp';
 const heroImage = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796914350/ptofthecity/ogotvrocygwqzbgz5vst.webp';
 const illustrationImage = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796914298/ptofthecity/hdxbzlhkp5hyvl5amzrm.webp';
@@ -191,11 +213,6 @@ async function onSubmit() {
   }
 }
 
-useHead({ title: 'Vivistim® Therapy in NYC | PT of The City' });
-useSeoMeta({
-  description:
-    'PT of The City offers specialized Vivistim® therapy in NYC: physical and occupational therapy for people who already have a Vivistim® system, focused on arm and hand rehabilitation after a stroke.',
-});
 </script>
 
 <template>
@@ -204,44 +221,54 @@ useSeoMeta({
     <section class="section hero">
       <div class="container">
         <header class="brand-row">
-          <NuxtLink to="/" aria-label="PT of The City home">
-            <img :src="ptLogoUrl" alt="PT of The City Physical Therapy" class="logo-pt" />
+          <NuxtLink to="/" aria-label="PT of The City home" class="logo-link">
+            <EditableImage class="logo-pt" :content-key="k('logo.pt')" :default-src="ptLogoUrl"
+              default-alt="PT of The City Physical Therapy" default-object-fit="contain" :width="226" :height="113"
+              loading="eager" />
           </NuxtLink>
-          <img v-if="vivistimLogoUrl" :src="vivistimLogoUrl" alt="Vivistim by MicroTransponder Inc." class="logo-viv" />
-          <span v-else class="logo-viv placeholder">Vivistim logo</span>
+          <EditableImage class="logo-viv" :content-key="k('logo.vivistim')" :default-src="vivistimLogoUrl"
+            default-alt="Vivistim by MicroTransponder Inc." default-object-fit="contain" :width="212" :height="60"
+            loading="eager" />
         </header>
 
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Physical &amp; Occupational Therapy</p>
-            <h1 class="hero-title">Vivistim® Therapy in NYC</h1>
-            <h2 class="hero-sub">Specialized Stroke Rehabilitation at PT of The City</h2>
-            <p class="body-lg">
-              PT of The City offers specialized Vivistim therapy in NYC, providing physical and occupational therapy for
-              people who already have a Vivistim® system.
-            </p>
-            <p class="body-lg">
-              Our therapists work with Vivistim users through targeted rehabilitation exercises and functional activities
-              designed to improve arm and hand movement after a stroke.
-            </p>
+            <EditableText tag="p" class="eyebrow" :content-key="k('hero.eyebrow')"
+              default="Physical &amp; Occupational Therapy" />
+            <EditableText tag="h1" class="hero-title" :content-key="k('hero.title')" default="Vivistim® Therapy in NYC" />
+            <EditableText tag="h2" class="hero-sub" :content-key="k('hero.subtitle')"
+              default="Specialized Stroke Rehabilitation at PT of The City" />
+            <EditableText tag="p" class="body-lg" :content-key="k('hero.body_1')"
+              default="PT of The City offers specialized Vivistim therapy in NYC, providing physical and occupational therapy for people who already have a Vivistim® system." />
+            <EditableText tag="p" class="body-lg" :content-key="k('hero.body_2')"
+              default="Our therapists work with Vivistim users through targeted rehabilitation exercises and functional activities designed to improve arm and hand movement after a stroke." />
             <div class="hero-actions">
-              <a href="#book" class="btn btn-primary">Book Your Appointment</a>
-              <a href="#about" class="btn btn-outline">About Vivistim Therapy</a>
+              <a href="#book" class="btn btn-primary">
+                <EditableText tag="span" :content-key="k('hero.cta_book')" default="Book Your Appointment" />
+              </a>
+              <a href="#about" class="btn btn-outline">
+                <EditableText tag="span" :content-key="k('hero.cta_about')" default="About Vivistim Therapy" />
+              </a>
             </div>
           </div>
 
           <figure class="hero-card">
-            <img v-if="heroImage" :src="heroImage" alt="A therapist guiding a patient through an arm exercise" />
-            <div v-else class="img-placeholder hero-ph">Hero image</div>
+            <EditableImage class="hero-img" :content-key="k('hero.image')" :default-src="heroImage"
+              default-alt="A therapist guiding a patient through an arm exercise" :width="1248" :height="1060"
+              loading="eager" fetchpriority="high" />
             <figcaption>
-              <strong>Arm and hand rehabilitation</strong>
-              <span>Physical and occupational therapy in NYC.</span>
+              <EditableText tag="span" class="cap-title" :content-key="k('hero.caption_title')"
+                default="Arm and hand rehabilitation" />
+              <EditableText tag="span" class="cap-sub" :content-key="k('hero.caption_body')"
+                default="Physical and occupational therapy in NYC." />
             </figcaption>
           </figure>
         </div>
 
         <ul class="hero-tags">
-          <li v-for="tag in heroTags" :key="tag">{{ tag }}</li>
+          <li v-for="(tag, i) in heroTags" :key="tag">
+            <EditableText tag="span" :content-key="k(`hero.tag_${i + 1}`)" :default="tag" />
+          </li>
         </ul>
       </div>
     </section>
@@ -250,22 +277,19 @@ useSeoMeta({
     <section id="about" class="section white">
       <div class="container split">
         <div>
-          <p class="eyebrow">Understanding Vivistim</p>
-          <h2 class="section-title">What Is Vivistim® Paired VNS™ Therapy?</h2>
-          <p class="body">
-            Vivistim paired vagus nerve stimulation (VNS) is a treatment that combines vagus nerve stimulation with
-            physical or occupational therapy. During rehabilitation, stimulation is paired with specific movements and
-            exercises to support the brain's ability to relearn motor skills after a stroke.
-          </p>
-          <p class="body">
-            The Vivistim device is designed to support upper-extremity motor rehabilitation in adults with chronic
-            ischemic stroke and moderate-to-severe arm impairment.
-          </p>
+          <EditableText tag="p" class="eyebrow" :content-key="k('about.eyebrow')" default="Understanding Vivistim" />
+          <EditableText tag="h2" class="section-title" :content-key="k('about.title')"
+            default="What Is Vivistim® Paired VNS™ Therapy?" />
+          <EditableText tag="p" class="body" :content-key="k('about.body_1')"
+            default="Vivistim paired vagus nerve stimulation (VNS) is a treatment that combines vagus nerve stimulation with physical or occupational therapy. During rehabilitation, stimulation is paired with specific movements and exercises to support the brain's ability to relearn motor skills after a stroke." />
+          <EditableText tag="p" class="body" :content-key="k('about.body_2')"
+            default="The Vivistim device is designed to support upper-extremity motor rehabilitation in adults with chronic ischemic stroke and moderate-to-severe arm impairment." />
         </div>
         <figure class="illustration-card">
-          <img v-if="illustrationImage" :src="illustrationImage" alt="A therapist working with a patient using the Vivistim system" />
-          <div v-else class="img-placeholder illus-ph">Illustration</div>
-          <figcaption>Stimulation paired with purposeful movement.</figcaption>
+          <EditableImage class="illus-img" :content-key="k('about.image')" :default-src="illustrationImage"
+            default-alt="A therapist working with a patient using the Vivistim system" :width="856" :height="520" />
+          <EditableText tag="p" class="illus-caption" :content-key="k('about.caption')"
+            default="Stimulation paired with purposeful movement." />
         </figure>
       </div>
     </section>
@@ -273,17 +297,18 @@ useSeoMeta({
     <!-- How it works -->
     <section class="section light">
       <div class="container">
-        <p class="eyebrow">Guided movement. Purposeful practice.</p>
-        <h2 class="section-title">How Does Vivistim Work During Rehabilitation?</h2>
-        <p class="body">
-          Vivistim therapy pairs stimulation with therapist-guided movements. As the patient performs specific exercises,
-          stimulation is delivered to support the brain's response to rehabilitation.
-        </p>
-        <h3 class="list-title">Therapy activities may focus on:</h3>
+        <EditableText tag="p" class="eyebrow" :content-key="k('how.eyebrow')"
+          default="Guided movement. Purposeful practice." />
+        <EditableText tag="h2" class="section-title" :content-key="k('how.title')"
+          default="How Does Vivistim Work During Rehabilitation?" />
+        <EditableText tag="p" class="body" :content-key="k('how.body')"
+          default="Vivistim therapy pairs stimulation with therapist-guided movements. As the patient performs specific exercises, stimulation is delivered to support the brain's response to rehabilitation." />
+        <EditableText tag="h3" class="list-title" :content-key="k('how.list_title')"
+          default="Therapy activities may focus on:" />
         <ol class="activity-grid">
           <li v-for="(item, i) in activities" :key="item" class="activity-card">
             <span class="num">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span>{{ item }}</span>
+            <EditableText tag="span" :content-key="k(`how.item_${i + 1}`)" :default="item" />
           </li>
         </ol>
       </div>
@@ -292,23 +317,21 @@ useSeoMeta({
     <!-- Rehab at PT of The City -->
     <section class="section white">
       <div class="container">
-        <p class="eyebrow">Personalized Rehabilitation</p>
-        <h2 class="section-title">Vivistim Rehabilitation at PT of The City</h2>
-        <p class="body">
-          At PT of The City, physical and occupational therapy sessions focus on the movement and functional goals that
-          matter to each patient.
-        </p>
-        <h3 class="list-title">Our rehabilitation approach may include:</h3>
+        <EditableText tag="p" class="eyebrow" :content-key="k('approach.eyebrow')" default="Personalized Rehabilitation" />
+        <EditableText tag="h2" class="section-title" :content-key="k('approach.title')"
+          default="Vivistim Rehabilitation at PT of The City" />
+        <EditableText tag="p" class="body" :content-key="k('approach.body')"
+          default="At PT of The City, physical and occupational therapy sessions focus on the movement and functional goals that matter to each patient." />
+        <EditableText tag="h3" class="list-title" :content-key="k('approach.list_title')"
+          default="Our rehabilitation approach may include:" />
         <ol class="approach-grid">
           <li v-for="(item, i) in approach" :key="item" class="approach-item">
             <span class="num-sm">{{ String(i + 1).padStart(2, '0') }}</span>
-            <p>{{ item }}</p>
+            <EditableText tag="p" :content-key="k(`approach.item_${i + 1}`)" :default="item" />
           </li>
         </ol>
-        <p class="body">
-          Your therapist will develop a treatment approach based on your movement abilities, needs, and rehabilitation
-          goals.
-        </p>
+        <EditableText tag="p" class="body" :content-key="k('approach.footnote')"
+          default="Your therapist will develop a treatment approach based on your movement abilities, needs, and rehabilitation goals." />
       </div>
     </section>
 
@@ -316,19 +339,16 @@ useSeoMeta({
     <section class="section mint">
       <div class="container split split-even">
         <div>
-          <p class="eyebrow">For people with a Vivistim system</p>
-          <h2 class="section-title">Who Can Benefit from Vivistim Rehabilitation?</h2>
+          <EditableText tag="p" class="eyebrow" :content-key="k('benefit.eyebrow')"
+            default="For people with a Vivistim system" />
+          <EditableText tag="h2" class="section-title" :content-key="k('benefit.title')"
+            default="Who Can Benefit from Vivistim Rehabilitation?" />
         </div>
         <div class="benefit-copy">
-          <p class="body-lg">
-            Vivistim is FDA-approved for adults with chronic ischemic stroke who have moderate-to-severe arm impairment.
-            People who already have the Vivistim system may continue their rehabilitation with specialized physical and
-            occupational therapy.
-          </p>
-          <p class="body-lg">
-            At PT of The City, therapy focuses on improving upper-limb movement and practicing functional activities as
-            part of the patient's ongoing stroke rehabilitation.
-          </p>
+          <EditableText tag="p" class="body-lg" :content-key="k('benefit.body_1')"
+            default="Vivistim is FDA-approved for adults with chronic ischemic stroke who have moderate-to-severe arm impairment. People who already have the Vivistim system may continue their rehabilitation with specialized physical and occupational therapy." />
+          <EditableText tag="p" class="body-lg" :content-key="k('benefit.body_2')"
+            default="At PT of The City, therapy focuses on improving upper-limb movement and practicing functional activities as part of the patient's ongoing stroke rehabilitation." />
         </div>
       </div>
     </section>
@@ -336,32 +356,27 @@ useSeoMeta({
     <!-- Results -->
     <section class="section white">
       <div class="container">
-        <p class="eyebrow">Clinical evidence &amp; expectations</p>
-        <h2 class="section-title">What Results Can You Expect from Vivistim Therapy?</h2>
+        <EditableText tag="p" class="eyebrow" :content-key="k('results.eyebrow')"
+          default="Clinical evidence &amp; expectations" />
+        <EditableText tag="h2" class="section-title" :content-key="k('results.title')"
+          default="What Results Can You Expect from Vivistim Therapy?" />
         <div class="results-grid">
           <div class="stat-card">
-            <p class="stat-eyebrow">VNS-REHAB clinical trial</p>
-            <p class="stat-value">2–3×</p>
-            <p class="stat-title">Approximately two to three times greater improvement in upper-limb motor function</p>
-            <p class="stat-note">
-              Paired VNS and rehabilitation compared with intensive rehabilitation alone. Individual results may vary.
-            </p>
+            <EditableText tag="p" class="stat-eyebrow" :content-key="k('results.stat_eyebrow')"
+              default="VNS-REHAB clinical trial" />
+            <EditableText tag="p" class="stat-value" :content-key="k('results.stat_value')" default="2–3×" />
+            <EditableText tag="p" class="stat-title" :content-key="k('results.stat_title')"
+              default="Approximately two to three times greater improvement in upper-limb motor function" />
+            <EditableText tag="p" class="stat-note" :content-key="k('results.stat_note')"
+              default="Paired VNS and rehabilitation compared with intensive rehabilitation alone. Individual results may vary." />
           </div>
           <div>
-            <p class="body">
-              Progress varies from one person to another. In the VNS-REHAB clinical trial, participants who received
-              paired VNS and rehabilitation experienced approximately two to three times greater improvement in
-              upper-limb motor function compared with those who received intensive rehabilitation alone.
-            </p>
-            <p class="body">
-              These findings highlight the potential of combining stimulation with structured, repetitive
-              rehabilitation. Individual results may vary.
-            </p>
-            <p class="citation">
-              Study reference: Dawson J, et al. Vagus nerve stimulation paired with rehabilitation for upper limb motor
-              function after ischaemic stroke (VNS-REHAB): a randomised, blinded, pivotal, device trial. The Lancet.
-              2021;397(10284):1545–1553.
-            </p>
+            <EditableText tag="p" class="body" :content-key="k('results.body_1')"
+              default="Progress varies from one person to another. In the VNS-REHAB clinical trial, participants who received paired VNS and rehabilitation experienced approximately two to three times greater improvement in upper-limb motor function compared with those who received intensive rehabilitation alone." />
+            <EditableText tag="p" class="body" :content-key="k('results.body_2')"
+              default="These findings highlight the potential of combining stimulation with structured, repetitive rehabilitation. Individual results may vary." />
+            <EditableText tag="p" class="citation" :content-key="k('results.citation')"
+              default="Study reference: Dawson J, et al. Vagus nerve stimulation paired with rehabilitation for upper limb motor function after ischaemic stroke (VNS-REHAB): a randomised, blinded, pivotal, device trial. The Lancet. 2021;397(10284):1545–1553." />
           </div>
         </div>
       </div>
@@ -370,52 +385,48 @@ useSeoMeta({
     <!-- Comparison -->
     <section class="section light">
       <div class="container">
-        <p class="eyebrow">Understanding your rehabilitation</p>
-        <h2 class="section-title">Vivistim Therapy vs. Traditional Stroke Rehabilitation</h2>
+        <EditableText tag="p" class="eyebrow" :content-key="k('compare.eyebrow')"
+          default="Understanding your rehabilitation" />
+        <EditableText tag="h2" class="section-title" :content-key="k('compare.title')"
+          default="Vivistim Therapy vs. Traditional Stroke Rehabilitation" />
         <div class="compare-grid">
           <div class="compare-card">
-            <h3>Traditional stroke rehabilitation</h3>
-            <p>
-              Traditional stroke rehabilitation uses structured exercises and functional activities to improve movement
-              after a stroke.
-            </p>
+            <EditableText tag="h3" :content-key="k('compare.traditional_title')"
+              default="Traditional stroke rehabilitation" />
+            <EditableText tag="p" :content-key="k('compare.traditional_body')"
+              default="Traditional stroke rehabilitation uses structured exercises and functional activities to improve movement after a stroke." />
           </div>
           <div class="compare-card highlight">
-            <h3>Vivistim paired VNS therapy</h3>
-            <p>
-              Vivistim paired VNS therapy adds vagus nerve stimulation during selected rehabilitation activities. The
-              stimulation is paired with specific movements as part of the therapy session.
-            </p>
+            <EditableText tag="h3" :content-key="k('compare.vivistim_title')" default="Vivistim paired VNS therapy" />
+            <EditableText tag="p" :content-key="k('compare.vivistim_body')"
+              default="Vivistim paired VNS therapy adds vagus nerve stimulation during selected rehabilitation activities. The stimulation is paired with specific movements as part of the therapy session." />
           </div>
         </div>
-        <p class="body">
-          Both approaches involve guided rehabilitation, with the Vivistim system adding another component to the
-          treatment process.
-        </p>
+        <EditableText tag="p" class="body" :content-key="k('compare.footnote')"
+          default="Both approaches involve guided rehabilitation, with the Vivistim system adding another component to the treatment process." />
       </div>
     </section>
 
     <!-- Find in NYC -->
     <section class="section white">
       <div class="container">
-        <p class="eyebrow">Specialized care across New York City</p>
-        <h2 class="section-title">Find Vivistim Therapy in NYC</h2>
-        <p class="body">
-          If you already have a Vivistim system and are looking for specialized rehabilitation, PT of The City offers
-          physical and occupational therapy across New York City.
-        </p>
-        <p class="body">
-          Our team provides stroke rehabilitation in NYC, with a focus on arm and hand movement, coordination, and
-          everyday functional activities.
-        </p>
+        <EditableText tag="p" class="eyebrow" :content-key="k('find.eyebrow')"
+          default="Specialized care across New York City" />
+        <EditableText tag="h2" class="section-title" :content-key="k('find.title')" default="Find Vivistim Therapy in NYC" />
+        <EditableText tag="p" class="body" :content-key="k('find.body_1')"
+          default="If you already have a Vivistim system and are looking for specialized rehabilitation, PT of The City offers physical and occupational therapy across New York City." />
+        <EditableText tag="p" class="body" :content-key="k('find.body_2')"
+          default="Our team provides stroke rehabilitation in NYC, with a focus on arm and hand movement, coordination, and everyday functional activities." />
         <ul class="borough-grid">
-          <li v-for="b in boroughs" :key="b">{{ b }}</li>
+          <li v-for="(b, i) in boroughs" :key="b">
+            <EditableText tag="span" :content-key="k(`find.borough_${i + 1}`)" :default="b" />
+          </li>
         </ul>
-        <p class="body">
-          Contact PT of The City to ask about Vivistim therapy in Brooklyn, Manhattan, the Bronx, and Queens, and confirm
-          service availability.
-        </p>
-        <a href="#book" class="btn btn-primary btn-wide">Book Your Appointment</a>
+        <EditableText tag="p" class="body" :content-key="k('find.footnote')"
+          default="Contact PT of The City to ask about Vivistim therapy in Brooklyn, Manhattan, the Bronx, and Queens, and confirm service availability." />
+        <a href="#book" class="btn btn-primary btn-wide">
+          <EditableText tag="span" :content-key="k('find.cta')" default="Book Your Appointment" />
+        </a>
       </div>
     </section>
 
@@ -423,19 +434,21 @@ useSeoMeta({
     <section class="section white faq-section">
       <div class="container faq-grid">
         <div>
-          <p class="eyebrow">Vivistim rehabilitation in NYC</p>
-          <h2 class="section-title">Frequently Asked Questions</h2>
+          <EditableText tag="p" class="eyebrow" :content-key="k('faq.eyebrow')" default="Vivistim rehabilitation in NYC" />
+          <EditableText tag="h2" class="section-title" :content-key="k('faq.title')" default="Frequently Asked Questions" />
         </div>
         <div class="faq-list">
           <div v-for="(item, i) in faqs" :key="item.q" class="faq-item">
             <h3>
               <button type="button" class="faq-q" :aria-expanded="openFaqs.has(i)" :aria-controls="`faq-a-${i}`"
                 @click="toggleFaq(i)">
-                <span>{{ item.q }}</span>
+                <EditableText tag="span" :content-key="k(`faq.q_${i + 1}`)" :default="item.q" />
                 <span class="faq-icon" aria-hidden="true">{{ openFaqs.has(i) ? '–' : '+' }}</span>
               </button>
             </h3>
-            <p v-show="openFaqs.has(i)" :id="`faq-a-${i}`" class="faq-a">{{ item.a }}</p>
+            <div v-show="openFaqs.has(i)" :id="`faq-a-${i}`" class="faq-a">
+              <EditableText tag="p" :content-key="k(`faq.a_${i + 1}`)" :default="item.a" />
+            </div>
           </div>
         </div>
       </div>
@@ -445,13 +458,14 @@ useSeoMeta({
     <section id="book" class="section navy">
       <div class="container booking-grid">
         <div class="booking-intro">
-          <p class="eyebrow eyebrow-light">Specialized Vivistim therapy in NYC</p>
-          <h2 class="section-title">Continue Your Stroke Rehabilitation with PT of The City</h2>
-          <p class="body-lg">
-            Whether you already have a Vivistim device or don’t have one yet, contact PT of The City to discuss your
-            rehabilitation needs and ask about next steps.
-          </p>
-          <p class="speak-label">Prefer to speak with us?</p>
+          <EditableText tag="p" class="eyebrow eyebrow-light" :content-key="k('booking.eyebrow')"
+            default="Specialized Vivistim therapy in NYC" />
+          <EditableText tag="h2" class="section-title" :content-key="k('booking.title')"
+            default="Continue Your Stroke Rehabilitation with PT of The City" />
+          <EditableText tag="p" class="body-lg" :content-key="k('booking.body')"
+            default="Whether you already have a Vivistim device or don’t have one yet, contact PT of The City to discuss your rehabilitation needs and ask about next steps." />
+          <EditableText tag="p" class="speak-label" :content-key="k('booking.speak_label')"
+            default="Prefer to speak with us?" />
           <a :href="PHONE_HREF" class="speak-phone">{{ PHONE_DISPLAY }}</a>
           <NuxtLink to="/" class="speak-site">www.ptofthecity.com</NuxtLink>
         </div>
@@ -464,8 +478,10 @@ useSeoMeta({
           </div>
 
           <form v-else novalidate @submit.prevent="onSubmit">
-            <h3 class="form-title">Book Your Appointment</h3>
-            <p class="form-intro">Share your contact details and preferred location.</p>
+            <EditableText tag="h3" class="form-title" :content-key="k('booking.form_title')"
+              default="Book Your Appointment" />
+            <EditableText tag="p" class="form-intro" :content-key="k('booking.form_intro')"
+              default="Share your contact details and preferred location." />
             <p class="form-hint">* Required fields</p>
 
             <fieldset class="field">
@@ -544,32 +560,32 @@ useSeoMeta({
     <!-- Safety + footer -->
     <section class="section light safety">
       <div class="container">
-        <h2 class="safety-title">Important Safety Information</h2>
+        <EditableText tag="h2" class="safety-title" :content-key="k('safety.title')"
+          default="Important Safety Information" />
         <div class="safety-copy">
-          <p>
-            The Vivistim® Paired VNS™ System is intended to be used to stimulate the vagus nerve during rehabilitation
-            therapy in order to reduce upper extremity motor deficits and improve motor function in chronic ischemic
-            stroke patients with moderate to severe arm impairment.
-          </p>
-          <p>Do not use if you have had a bilateral or left cervical vagotomy.</p>
-          <p>
-            Risks may include, but are not limited to, pain after surgery, hoarseness, bruising, swelling, coughing and
-            throat irritation. While not observed with Vivistim, infection is a risk associated with surgery.
-          </p>
-          <p>Rx only. For full safety information, please see vivistim.com/safety.</p>
+          <EditableText tag="p" :content-key="k('safety.body_1')"
+            default="The Vivistim® Paired VNS™ System is intended to be used to stimulate the vagus nerve during rehabilitation therapy in order to reduce upper extremity motor deficits and improve motor function in chronic ischemic stroke patients with moderate to severe arm impairment." />
+          <EditableText tag="p" :content-key="k('safety.body_2')"
+            default="Do not use if you have had a bilateral or left cervical vagotomy." />
+          <EditableText tag="p" :content-key="k('safety.body_3')"
+            default="Risks may include, but are not limited to, pain after surgery, hoarseness, bruising, swelling, coughing and throat irritation. While not observed with Vivistim, infection is a risk associated with surgery." />
+          <EditableText tag="p" :content-key="k('safety.body_4')"
+            default="Rx only. For full safety information, please see vivistim.com/safety." />
         </div>
 
         <footer class="page-footer">
           <div class="footer-brand">
             <div class="footer-logos">
-              <img :src="ptLogoUrl" alt="PT of The City Physical Therapy" class="logo-pt" />
-              <img v-if="vivistimLogoUrl" :src="vivistimLogoUrl" alt="Vivistim by MicroTransponder Inc." class="logo-viv" />
-              <span v-else class="logo-viv placeholder">Vivistim logo</span>
+              <EditableImage class="logo-pt" :content-key="k('logo.pt')" :default-src="ptLogoUrl"
+                default-alt="PT of The City Physical Therapy" default-object-fit="contain" :width="226" :height="113" />
+              <EditableImage class="logo-viv" :content-key="k('logo.vivistim')" :default-src="vivistimLogoUrl"
+                default-alt="Vivistim by MicroTransponder Inc." default-object-fit="contain" :width="212" :height="60" />
             </div>
-            <p>Specialized Stroke Rehabilitation at PT of The City</p>
+            <EditableText tag="p" :content-key="k('footer.tagline')"
+              default="Specialized Stroke Rehabilitation at PT of The City" />
           </div>
           <div class="footer-contact">
-            <h3>Contact PT of The City</h3>
+            <EditableText tag="h3" :content-key="k('footer.contact_title')" default="Contact PT of The City" />
             <p>Phone: <a :href="PHONE_HREF">{{ PHONE_DISPLAY }}</a></p>
             <p>Website: <NuxtLink to="/">www.ptofthecity.com</NuxtLink></p>
           </div>
@@ -587,7 +603,8 @@ useSeoMeta({
             <span class="footer-small">vivistim.com/safety</span>
           </div>
         </footer>
-        <p class="copyright">© 2026 PT of the City. Vivistim® and Paired VNS™ are trademarks of their respective owners.</p>
+        <EditableText tag="p" class="copyright" :content-key="k('footer.copyright')"
+          default="© 2026 PT of the City. Vivistim® and Paired VNS™ are trademarks of their respective owners." />
       </div>
     </section>
   </div>
@@ -797,19 +814,6 @@ a {
   width: 100%;
 }
 
-// ---------- Placeholders ----------
-.placeholder,
-.img-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: repeating-linear-gradient(45deg, #e3e9ef, #e3e9ef 10px, #edf1f5 10px, #edf1f5 20px);
-  color: #8a96a3;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 6px;
-}
-
 // ---------- Hero ----------
 .hero {
   background: $bg-light;
@@ -824,20 +828,21 @@ a {
   margin-bottom: 40px;
 }
 
-.logo-pt {
+// EditableImage renders a wrapper div (width/height 100%) around the <img>,
+// so the logos and photos are sized on that wrapper. Doubled class selectors
+// outrank EditableImage's own .cms-editable-image sizing.
+.logo-link {
   display: block;
-  height: 56px;
-  width: auto;
 }
 
-.logo-viv {
-  display: block;
-  height: 48px;
-  width: auto;
+.logo-pt.logo-pt {
+  width: 112px;
+  height: 56px;
+}
 
-  &.placeholder {
-    width: 170px;
-  }
+.logo-viv.logo-viv {
+  width: 170px;
+  height: 48px;
 }
 
 .hero-grid {
@@ -885,13 +890,9 @@ a {
   border-radius: 16px;
   overflow: hidden;
 
-  img,
-  .hero-ph {
-    display: block;
-    width: 100%;
+  .hero-img.hero-img {
+    height: auto;
     aspect-ratio: 624 / 530;
-    object-fit: cover;
-    border-radius: 0;
   }
 
   figcaption {
@@ -899,16 +900,16 @@ a {
     flex-direction: column;
     gap: 6px;
     padding: 16px 20px 18px;
+  }
 
-    strong {
-      font-weight: 600;
-      font-size: 17px;
-      color: $navy;
-    }
+  .cap-title {
+    font-weight: 600;
+    font-size: 17px;
+    color: $navy;
+  }
 
-    span {
-      font-size: 14px;
-    }
+  .cap-sub {
+    font-size: 14px;
   }
 }
 
@@ -933,15 +934,12 @@ a {
   border-radius: 16px;
   padding: 24px 24px 22px;
 
-  img,
-  .illus-ph {
-    display: block;
-    width: 100%;
+  .illus-img.illus-img {
+    height: auto;
     aspect-ratio: 428 / 260;
-    object-fit: cover;
   }
 
-  figcaption {
+  .illus-caption {
     margin-top: 20px;
     font-weight: 600;
     font-size: 15px;
