@@ -104,17 +104,106 @@ const deviceOptions = [
 
 const MESSAGE_MAX = 1000;
 
+// Coverage works the same way as the main /booking form: Insurance (default)
+// asks for provider + member ID, Self Pay keeps those visible but disabled,
+// Workers Compensation swaps them for the accident/case/lawyer fields.
+const coverageOptions = [
+  { value: 'insurance', label: 'Insurance' },
+  { value: 'self_pay', label: 'Self Pay' },
+  { value: 'workers_compensation', label: 'Workers Compensation' },
+] as const;
+type Coverage = (typeof coverageOptions)[number]['value'];
+
+// Same data as /booking: its insurance providers, and its clinics.
+type BookingClinic = { id: number; name: string; city?: string | null };
+const { data: bookingData, status: bookingDataStatus } = useFetch<{
+  insurances: { id: number; title: string }[];
+  services: { clinics?: BookingClinic[] }[];
+}>(`${useUrl()}/web/booking`, { key: 'vivistim-booking-data', lazy: true, pick: ['insurances', 'services'] });
+const insuranceStatus = bookingDataStatus;
+const insuranceProviders = computed(() => (bookingData.value?.insurances || []).map((i) => i.title.trim()));
+
+// Every clinic offered by any service, grouped by borough (the /booking
+// clinic dropdown groups the same way), boroughs and clinics A-Z.
+const allClinics = computed(() => {
+  const byId = new Map<number, BookingClinic>();
+  for (const service of bookingData.value?.services || []) {
+    for (const clinic of service.clinics || []) byId.set(clinic.id, clinic);
+  }
+  return [...byId.values()];
+});
+const clinicGroups = computed(() => {
+  const groups = new Map<string, BookingClinic[]>();
+  for (const clinic of allClinics.value) {
+    const city = clinic.city || 'Other';
+    if (!groups.has(city)) groups.set(city, []);
+    groups.get(city)!.push(clinic);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([city, clinics]) => ({ city, clinics: clinics.sort((a, b) => a.name.localeCompare(b.name)) }));
+});
+const selectedClinic = computed(() => allClinics.value.find((c) => c.id === form.clinicId) || null);
+
+// Same appointment time options and API values as /booking.
+const appointmentTimes = [
+  { value: 'anytime', label: 'Anytime' },
+  { value: 'morning', label: 'Morning (7:00 AM – 12:00 PM)' },
+  { value: 'afternoon', label: 'Afternoon (12:00 PM – 4:00 PM)' },
+  { value: 'evening', label: 'Evening (4:00 PM – 7:00 PM)' },
+];
+
+const genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+
+const heardAboutUsOptions = ['Social media', 'Vivistim user', 'PT of The City patient', 'Doctor referral'];
+
+// YYYY-MM-DD in New York time, for the date inputs' min/max.
+const todayNY = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+const today = ref(todayNY());
+onMounted(() => (today.value = todayNY()));
+
 const form = reactive({
   hasDevice: null as boolean | null,
   fullName: '',
   phone: '',
   email: '',
-  borough: '',
+  clinicId: null as number | null, // nearest clinic (optional)
   message: '',
   consent: false,
+  gender: '',
+  age: '',
+  appointmentDate: '', // YYYY-MM-DD
+  appointmentTime: '',
+  coverage: 'insurance' as Coverage,
+  insurance: '',
+  memberId: '',
+  accidentDate: '', // YYYY-MM-DD
+  caseNumber: '',
+  lawyerName: '',
+  lawyerPhone: '',
+  heardAboutUs: '',
 });
 
-type FieldKey = 'hasDevice' | 'fullName' | 'phone' | 'email' | 'borough' | 'message' | 'consent';
+type FieldKey =
+  | 'hasDevice'
+  | 'fullName'
+  | 'phone'
+  | 'email'
+  | 'clinic'
+  | 'message'
+  | 'consent'
+  | 'gender'
+  | 'age'
+  | 'appointmentDate'
+  | 'appointmentTime'
+  | 'coverage'
+  | 'insurance'
+  | 'memberId'
+  | 'accidentDate'
+  | 'caseNumber'
+  | 'lawyerName'
+  | 'lawyerPhone'
+  | 'heardAboutUs';
 const errors = reactive<Partial<Record<FieldKey, string>>>({});
 const submitted = ref(false);
 const submitting = ref(false);
@@ -126,8 +215,22 @@ const API_FIELD_MAP: Record<string, FieldKey> = {
   full_name: 'fullName',
   phone: 'phone',
   email: 'email',
-  preferred_borough: 'borough',
+  preferred_borough: 'clinic',
+  clinic_id: 'clinic',
+  clinic_location: 'clinic',
   message: 'message',
+  gender: 'gender',
+  age: 'age',
+  appointment_date: 'appointmentDate',
+  preferred_time: 'appointmentTime',
+  payment: 'coverage',
+  insurance_company: 'insurance',
+  member_id: 'memberId',
+  date_of_accident: 'accidentDate',
+  case_number: 'caseNumber',
+  lawyer_name: 'lawyerName',
+  lawyer_phone_number: 'lawyerPhone',
+  heard_about_us: 'heardAboutUs',
   consent: 'consent',
 };
 
@@ -144,29 +247,99 @@ function trackingFields() {
   return out;
 }
 
-// Formats input as (000) 000-0000 while typing.
-function onPhoneInput(e: Event) {
-  const digits = (e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 10);
-  let out = digits;
-  if (digits.length > 6) out = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-  else if (digits.length > 3) out = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
-  else if (digits.length > 0) out = `(${digits}`;
-  form.phone = out;
+// Formats a phone number as (000) 000-0000 while typing.
+function formatPhone(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 10);
+  if (digits.length > 6) return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  if (digits.length > 3) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+  if (digits.length > 0) return `(${digits}`;
+  return '';
 }
 
-function validate() {
+function onPhoneInput(e: Event) {
+  form.phone = formatPhone((e.target as HTMLInputElement).value);
+}
+
+function onLawyerPhoneInput(e: Event) {
+  form.lawyerPhone = formatPhone((e.target as HTMLInputElement).value);
+}
+
+const isWorkersComp = computed(() => form.coverage === 'workers_compensation');
+const isSelfPay = computed(() => form.coverage === 'self_pay');
+
+// ---------- Two-step flow ----------
+// Step 1 collects who the patient is, step 2 the appointment and coverage.
+const STEPS = [{ title: 'About you' }, { title: 'Your appointment' }];
+const step = ref(1);
+const STEP_ONE_FIELDS: FieldKey[] = ['hasDevice', 'fullName', 'phone', 'email', 'gender', 'age'];
+
+const formCard = ref<HTMLElement | null>(null);
+const stepHeading = ref<HTMLElement | null>(null);
+
+// Bring the form back into view and move focus to the step heading, so
+// keyboard and screen-reader users land at the start of the new step.
+async function showStep(n: number) {
+  step.value = n;
+  await nextTick();
+  formCard.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  stepHeading.value?.focus({ preventScroll: true });
+}
+
+function clearErrors() {
   (Object.keys(errors) as FieldKey[]).forEach((k) => delete errors[k]);
   formError.value = '';
+}
+
+function validateStepOne() {
   if (form.hasDevice === null) errors.hasDevice = 'Please choose one option.';
   if (!form.fullName.trim()) errors.fullName = 'Please enter your full name.';
   if (form.phone.replace(/\D/g, '').length !== 10) errors.phone = 'Please enter a valid 10-digit phone number.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Please enter a valid email address.';
+  if (!form.gender) errors.gender = 'Please select a gender.';
+  const age = Number(form.age);
+  if (!form.age || !Number.isInteger(age) || age < 1 || age > 120) errors.age = 'Please enter a valid age.';
+}
+
+function validateStepTwo() {
+  if (!form.appointmentDate) errors.appointmentDate = 'Appointment date is required.';
+  else if (form.appointmentDate < todayNY()) errors.appointmentDate = 'Appointment date must be a valid, upcoming date.';
+  if (!form.appointmentTime) errors.appointmentTime = 'Appointment time is required.';
+  if (form.coverage === 'insurance') {
+    if (!form.insurance) errors.insurance = 'Please select your insurance provider.';
+    if (!form.memberId.trim()) errors.memberId = 'Member ID is required.';
+  }
+  if (isWorkersComp.value) {
+    if (!form.accidentDate) errors.accidentDate = 'Date of accident is required.';
+    else if (form.accidentDate > todayNY()) errors.accidentDate = 'Date of accident cannot be in the future.';
+    if (!form.caseNumber.trim()) errors.caseNumber = 'Case number is required.';
+    if (!form.lawyerName.trim()) errors.lawyerName = 'Lawyer name is required.';
+    if (form.lawyerPhone.replace(/\D/g, '').length !== 10) errors.lawyerPhone = 'Please enter a valid 10-digit phone number.';
+  }
   if (!form.consent) errors.consent = 'Please agree to be contacted so we can follow up.';
-  return Object.keys(errors).length === 0;
+}
+
+function onContinue() {
+  clearErrors();
+  validateStepOne();
+  if (Object.keys(errors).length === 0) showStep(2);
+}
+
+function onBack() {
+  clearErrors();
+  showStep(1);
 }
 
 async function onSubmit() {
-  if (submitting.value || !validate()) return;
+  if (step.value === 1) return onContinue(); // Enter pressed on step 1
+  if (submitting.value) return;
+  clearErrors();
+  validateStepOne();
+  validateStepTwo();
+  if (Object.keys(errors).length) {
+    // Step 1 was already checked, but guard anyway: show whichever step has the problem.
+    if (STEP_ONE_FIELDS.some((f) => errors[f])) showStep(1);
+    return;
+  }
 
   const message = form.message.trim();
   const payload = {
@@ -174,9 +347,30 @@ async function onSubmit() {
     full_name: form.fullName.trim(),
     phone: form.phone,
     email: form.email.trim(),
-    preferred_borough: form.borough || null,
+    // The backend's existing field gets the clinic's borough; clinic_id and
+    // clinic_location are new and need adding on the backend.
+    preferred_borough: selectedClinic.value?.city || null,
+    clinic_id: selectedClinic.value?.id ?? null,
+    clinic_location: selectedClinic.value?.name ?? null,
     message: message ? message.slice(0, MESSAGE_MAX) : null,
     consent: form.consent,
+    // New fields: the backend has to accept these (it ignores unknown fields).
+    gender: form.gender,
+    age: Number(form.age),
+    appointment_date: form.appointmentDate,
+    preferred_time: form.appointmentTime,
+    payment: form.coverage,
+    ...(form.coverage === 'insurance' && {
+      insurance_company: form.insurance,
+      member_id: form.memberId.trim(),
+    }),
+    ...(isWorkersComp.value && {
+      date_of_accident: form.accidentDate,
+      case_number: form.caseNumber.trim(),
+      lawyer_name: form.lawyerName.trim(),
+      lawyer_phone_number: form.lawyerPhone,
+    }),
+    heard_about_us: form.heardAboutUs || null,
     ...trackingFields(),
   };
 
@@ -203,6 +397,8 @@ async function onSubmit() {
         }
       }
       if (!mapped) formError.value = body.message || 'Please check the form and try again.';
+      // The server can reject a step 1 field too: go back so its message is visible.
+      else if (STEP_ONE_FIELDS.some((f) => errors[f])) showStep(1);
     } else if (status === 429) {
       formError.value = 'Too many attempts, please try again in a minute.';
     } else {
@@ -470,7 +666,7 @@ async function onSubmit() {
           <NuxtLink to="/" class="speak-site">www.ptofthecity.com</NuxtLink>
         </div>
 
-        <div class="form-card">
+        <div ref="formCard" class="form-card">
           <div v-if="submitted" class="form-success" role="status">
             <h3 class="form-title">Thank you.</h3>
             <p class="form-intro">Your request has been received. Our team will contact you about next steps.</p>
@@ -478,78 +674,235 @@ async function onSubmit() {
           </div>
 
           <form v-else novalidate @submit.prevent="onSubmit">
+            <!-- Step progress: two segments; a segment fills once its step is reached. -->
+            <div class="step-progress" aria-hidden="true">
+              <span v-for="n in STEPS.length" :key="n" class="step-seg" :class="{ filled: step >= n }" />
+            </div>
+            <p ref="stepHeading" class="sr-only" tabindex="-1" aria-live="polite">
+              Step {{ step }} of {{ STEPS.length }}: {{ STEPS[step - 1].title }}
+            </p>
+
             <EditableText tag="h3" class="form-title" :content-key="k('booking.form_title')"
               default="Book Your Appointment" />
             <EditableText tag="p" class="form-intro" :content-key="k('booking.form_intro')"
               default="Share your contact details and preferred location." />
             <p class="form-hint">* Required fields</p>
 
-            <fieldset class="field">
-              <legend class="label">Do you already have a Vivistim device? *</legend>
-              <p class="form-hint">Choose one option.</p>
-              <label v-for="opt in deviceOptions" :key="String(opt.value)" class="radio-card"
-                :class="{ checked: form.hasDevice === opt.value }">
-                <input v-model="form.hasDevice" type="radio" name="has-device" :value="opt.value"
-                  :aria-invalid="!!errors.hasDevice" />
-                <span>{{ opt.label }}</span>
-              </label>
-              <span v-if="errors.hasDevice" class="error">{{ errors.hasDevice }}</span>
-            </fieldset>
+            <!-- Step 1: about you -->
+            <div v-show="step === 1" class="step-panel">
+              <fieldset class="field">
+                <legend class="label">Do you already have a Vivistim device? *</legend>
+                <p class="form-hint">Choose one option.</p>
+                <label v-for="opt in deviceOptions" :key="String(opt.value)" class="radio-card"
+                  :class="{ checked: form.hasDevice === opt.value }">
+                  <input v-model="form.hasDevice" type="radio" name="has-device" :value="opt.value"
+                    :aria-invalid="!!errors.hasDevice" />
+                  <span>{{ opt.label }}</span>
+                </label>
+                <span v-if="errors.hasDevice" class="error">{{ errors.hasDevice }}</span>
+              </fieldset>
 
-            <div class="field">
-              <label for="v-name" class="label">Full name *</label>
-              <input id="v-name" v-model="form.fullName" type="text" placeholder="Enter your full name"
-                autocomplete="name" :aria-invalid="!!errors.fullName" />
-              <span v-if="errors.fullName" class="error">{{ errors.fullName }}</span>
-            </div>
-
-            <div class="row">
               <div class="field">
-                <label for="v-phone" class="label">Phone number *</label>
-                <input id="v-phone" :value="form.phone" type="tel" inputmode="tel" placeholder="(000) 000-0000"
-                  autocomplete="tel-national" :aria-invalid="!!errors.phone" @input="onPhoneInput" />
-                <span v-if="errors.phone" class="error">{{ errors.phone }}</span>
+                <label for="v-name" class="label">Full name *</label>
+                <input id="v-name" v-model="form.fullName" type="text" placeholder="Enter your full name"
+                  autocomplete="name" :aria-invalid="!!errors.fullName" />
+                <span v-if="errors.fullName" class="error">{{ errors.fullName }}</span>
               </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="v-phone" class="label">Phone number *</label>
+                  <input id="v-phone" :value="form.phone" type="tel" inputmode="tel" placeholder="(000) 000-0000"
+                    autocomplete="tel-national" :aria-invalid="!!errors.phone" @input="onPhoneInput" />
+                  <span v-if="errors.phone" class="error">{{ errors.phone }}</span>
+                </div>
+                <div class="field">
+                  <label for="v-email" class="label">Email address *</label>
+                  <input id="v-email" v-model="form.email" type="email" placeholder="you@example.com"
+                    autocomplete="email" :aria-invalid="!!errors.email" />
+                  <span v-if="errors.email" class="error">{{ errors.email }}</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="v-gender" class="label">Gender *</label>
+                  <div class="select-wrap">
+                    <select id="v-gender" v-model="form.gender" :class="{ empty: !form.gender }"
+                      :aria-invalid="!!errors.gender">
+                      <option value="" disabled>Select gender</option>
+                      <option v-for="g in genders" :key="g" :value="g">{{ g }}</option>
+                    </select>
+                  </div>
+                  <span v-if="errors.gender" class="error">{{ errors.gender }}</span>
+                </div>
+                <div class="field">
+                  <label for="v-age" class="label">Age *</label>
+                  <input id="v-age" v-model="form.age" type="number" inputmode="numeric" min="1" max="120" step="1"
+                    placeholder="e.g. 54" :aria-invalid="!!errors.age" />
+                  <span v-if="errors.age" class="error">{{ errors.age }}</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block btn-step" @click="onContinue">
+                Continue to step 2
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Step 2: appointment and coverage -->
+            <div v-show="step === 2" class="step-panel">
+
+              <div class="row">
+                <div class="field">
+                  <label for="v-date" class="label">Appointment date *</label>
+                  <input id="v-date" v-model="form.appointmentDate" type="date" :min="today"
+                    :class="{ empty: !form.appointmentDate }" :aria-invalid="!!errors.appointmentDate" />
+                  <span v-if="errors.appointmentDate" class="error">{{ errors.appointmentDate }}</span>
+                </div>
+                <div class="field">
+                  <label for="v-time" class="label">Appointment time *</label>
+                  <div class="select-wrap">
+                    <select id="v-time" v-model="form.appointmentTime" :class="{ empty: !form.appointmentTime }"
+                      :aria-invalid="!!errors.appointmentTime">
+                      <option value="" disabled>Select preferred time</option>
+                      <option v-for="t in appointmentTimes" :key="t.value" :value="t.value">{{ t.label }}</option>
+                    </select>
+                  </div>
+                  <span v-if="errors.appointmentTime" class="error">{{ errors.appointmentTime }}</span>
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend class="label">Coverage *</legend>
+                <div class="coverage-options">
+                  <label v-for="opt in coverageOptions" :key="opt.value" class="radio-card"
+                    :class="{ checked: form.coverage === opt.value }">
+                    <input v-model="form.coverage" type="radio" name="coverage" :value="opt.value" />
+                    <span>{{ opt.label }}</span>
+                  </label>
+                </div>
+                <span v-if="errors.coverage" class="error">{{ errors.coverage }}</span>
+              </fieldset>
+
+              <div v-if="!isWorkersComp" class="row">
+                <div class="field">
+                  <label for="v-insurance" class="label">Insurance provider{{ isSelfPay ? '' : ' *' }}</label>
+                  <div class="select-wrap">
+                    <select id="v-insurance" v-model="form.insurance" :disabled="isSelfPay"
+                      :class="{ empty: !form.insurance }" :aria-invalid="!!errors.insurance">
+                      <option value="" disabled>
+                        {{ insuranceStatus === 'pending' ? 'Loading insurance providers…' : 'Select your insurance' }}
+                      </option>
+                      <option v-for="name in insuranceProviders" :key="name" :value="name">{{ name }}</option>
+                    </select>
+                  </div>
+                  <span v-if="errors.insurance" class="error">{{ errors.insurance }}</span>
+                </div>
+                <div class="field">
+                  <label for="v-member" class="label">Member ID{{ isSelfPay ? '' : ' *' }}</label>
+                  <input id="v-member" v-model="form.memberId" type="text" placeholder="e.g. A1B2C3D4"
+                    :disabled="isSelfPay" :aria-invalid="!!errors.memberId" />
+                  <span v-if="errors.memberId" class="error">{{ errors.memberId }}</span>
+                </div>
+              </div>
+
+              <template v-else>
+                <div class="row">
+                  <div class="field">
+                    <label for="v-accident" class="label">Date of accident *</label>
+                    <input id="v-accident" v-model="form.accidentDate" type="date" :max="today"
+                      :class="{ empty: !form.accidentDate }" :aria-invalid="!!errors.accidentDate" />
+                    <span v-if="errors.accidentDate" class="error">{{ errors.accidentDate }}</span>
+                  </div>
+                  <div class="field">
+                    <label for="v-case" class="label">Case number *</label>
+                    <input id="v-case" v-model="form.caseNumber" type="text" placeholder="e.g. WC-123456"
+                      :aria-invalid="!!errors.caseNumber" />
+                    <span v-if="errors.caseNumber" class="error">{{ errors.caseNumber }}</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="v-lawyer" class="label">Lawyer name *</label>
+                    <input id="v-lawyer" v-model="form.lawyerName" type="text" placeholder="e.g. Jane Smith"
+                      :aria-invalid="!!errors.lawyerName" />
+                    <span v-if="errors.lawyerName" class="error">{{ errors.lawyerName }}</span>
+                  </div>
+                  <div class="field">
+                    <label for="v-lawyer-phone" class="label">Lawyer phone number *</label>
+                    <input id="v-lawyer-phone" :value="form.lawyerPhone" type="tel" inputmode="tel"
+                      placeholder="(000) 000-0000" :aria-invalid="!!errors.lawyerPhone" @input="onLawyerPhoneInput" />
+                    <span v-if="errors.lawyerPhone" class="error">{{ errors.lawyerPhone }}</span>
+                  </div>
+                </div>
+              </template>
+
               <div class="field">
-                <label for="v-email" class="label">Email address *</label>
-                <input id="v-email" v-model="form.email" type="email" placeholder="you@example.com"
-                  autocomplete="email" :aria-invalid="!!errors.email" />
-                <span v-if="errors.email" class="error">{{ errors.email }}</span>
+                <label for="v-clinic" class="label">Nearest clinic location (optional)</label>
+                <div class="select-wrap">
+                  <select id="v-clinic" v-model="form.clinicId" :class="{ empty: form.clinicId === null }"
+                    :aria-invalid="!!errors.clinic">
+                    <option :value="null" disabled>
+                      {{ bookingDataStatus === 'pending' ? 'Loading clinics…' : 'Select nearest clinic' }}
+                    </option>
+                    <optgroup v-for="g in clinicGroups" :key="g.city" :label="`${g.city} Clinics`">
+                      <option v-for="c in g.clinics" :key="c.id" :value="c.id">{{ c.name }}</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <span v-if="errors.clinic" class="error">{{ errors.clinic }}</span>
+              </div>
+
+              <div class="field">
+                <label for="v-message" class="label">Message (optional)</label>
+                <textarea id="v-message" v-model="form.message" rows="4" :maxlength="MESSAGE_MAX"
+                  placeholder="How can we help with your appointment?" :aria-invalid="!!errors.message" />
+                <p class="form-hint">Please do not include medical details.</p>
+                <span v-if="errors.message" class="error">{{ errors.message }}</span>
+              </div>
+
+              <div class="field">
+                <label for="v-heard" class="label">How did you hear about us? (optional)</label>
+                <div class="select-wrap">
+                  <select id="v-heard" v-model="form.heardAboutUs" :class="{ empty: !form.heardAboutUs }"
+                    :aria-invalid="!!errors.heardAboutUs">
+                    <option value="" disabled>Select an option</option>
+                    <option v-for="o in heardAboutUsOptions" :key="o" :value="o">{{ o }}</option>
+                  </select>
+                </div>
+                <span v-if="errors.heardAboutUs" class="error">{{ errors.heardAboutUs }}</span>
+              </div>
+
+              <div class="field">
+                <label class="consent">
+                  <input v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" />
+                  <span>I agree to be contacted by PT of The City about my appointment request. *</span>
+                </label>
+                <span v-if="errors.consent" class="error">{{ errors.consent }}</span>
+              </div>
+
+              <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline btn-back" :disabled="submitting" @click="onBack">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                  Back
+                </button>
+                <button type="submit" class="btn btn-primary btn-submit" :disabled="submitting">
+                  {{ submitting ? 'Sending…' : 'Submit Request' }}
+                </button>
               </div>
             </div>
 
-            <div class="field">
-              <label for="v-borough" class="label">Preferred borough (optional)</label>
-              <div class="select-wrap">
-                <select id="v-borough" v-model="form.borough" :class="{ empty: !form.borough }">
-                  <option value="" disabled>Select a borough</option>
-                  <option v-for="b in boroughs" :key="b" :value="b">{{ b }}</option>
-                </select>
-              </div>
-              <span v-if="errors.borough" class="error">{{ errors.borough }}</span>
-            </div>
-
-            <div class="field">
-              <label for="v-message" class="label">Message (optional)</label>
-              <textarea id="v-message" v-model="form.message" rows="4" :maxlength="MESSAGE_MAX"
-                placeholder="How can we help with your appointment?" :aria-invalid="!!errors.message" />
-              <p class="form-hint">Please do not include medical details.</p>
-              <span v-if="errors.message" class="error">{{ errors.message }}</span>
-            </div>
-
-            <div class="field">
-              <label class="consent">
-                <input v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" />
-                <span>I agree to be contacted by PT of The City about my appointment request. *</span>
-              </label>
-              <span v-if="errors.consent" class="error">{{ errors.consent }}</span>
-            </div>
-
-            <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
-
-            <button type="submit" class="btn btn-primary btn-block" :disabled="submitting">
-              {{ submitting ? 'Sending…' : 'Submit Request' }}
-            </button>
             <p class="form-hint">Submitting a request does not confirm an appointment.</p>
             <NuxtLink to="/privacy-policy" class="privacy-link">Privacy Policy</NuxtLink>
           </form>
@@ -1298,6 +1651,8 @@ a {
 input[type='text'],
 input[type='tel'],
 input[type='email'],
+input[type='number'],
+input[type='date'],
 select,
 textarea {
   width: 100%;
@@ -1324,6 +1679,18 @@ textarea {
   &[aria-invalid='true'] {
     border-color: #dc2626;
   }
+
+  // Self Pay keeps the insurance fields visible but locked, as on /booking.
+  &:disabled {
+    background: #f3f5f8;
+    color: #9aa3ae;
+    cursor: not-allowed;
+  }
+}
+
+// Empty date inputs show the browser's mm/dd/yyyy hint in the placeholder grey.
+input[type='date'].empty {
+  color: #6b7583;
 }
 
 textarea {
@@ -1357,6 +1724,21 @@ textarea {
     &.empty {
       color: #6b7583;
     }
+  }
+}
+
+.coverage-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-card {
+    padding: 10px 14px;
+    line-height: 1.3;
   }
 }
 
@@ -1460,6 +1842,68 @@ textarea {
     &[aria-invalid='true'] {
       border-color: #dc2626;
     }
+  }
+}
+
+// ---------- Two-step form ----------
+.step-progress {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.step-seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: #e3e9ef;
+  transition: background 0.3s ease;
+
+  &.filled {
+    background: $blue;
+  }
+}
+
+// Visually hidden, still read by screen readers.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.btn-step,
+.step-actions .btn {
+  gap: 10px;
+}
+
+.step-actions {
+  display: flex;
+  gap: 12px;
+
+  .btn-back {
+    flex: 0 0 auto;
+    padding: 0 24px;
+  }
+
+  .btn-submit {
+    flex: 1;
+  }
+
+  .btn-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 }
 
