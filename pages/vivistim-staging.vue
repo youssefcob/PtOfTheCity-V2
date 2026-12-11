@@ -571,8 +571,6 @@ async function onSubmit() {
               default="Progress varies from one person to another. In the VNS-REHAB clinical trial, participants who received paired VNS and rehabilitation experienced approximately two to three times greater improvement in upper-limb motor function compared with those who received intensive rehabilitation alone." />
             <EditableText tag="p" class="body" :content-key="k('results.body_2')"
               default="These findings highlight the potential of combining stimulation with structured, repetitive rehabilitation. Individual results may vary." />
-            <EditableText tag="p" class="citation" :content-key="k('results.citation')"
-              default="Study reference: Dawson J, et al. Vagus nerve stimulation paired with rehabilitation for upper limb motor function after ischaemic stroke (VNS-REHAB): a randomised, blinded, pivotal, device trial. The Lancet. 2021;397(10284):1545–1553." />
           </div>
         </div>
       </div>
@@ -1419,12 +1417,6 @@ a {
   font-size: 15px;
   line-height: 1.65;
   opacity: 0.9;
-}
-
-.citation {
-  margin-top: 28px;
-  font-size: 13px;
-  line-height: 1.7;
 }
 
 // ---------- Comparison ----------
