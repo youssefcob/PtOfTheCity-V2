@@ -174,6 +174,22 @@ const { showTopStrap } = useTopStrap();
   top: 2.5rem;
 }
 
+// Breathing room between the top strap and the navbar's logo/links. The white
+// backdrop (.blur-filter) grows by the same amount so the gap stays white
+// instead of showing page content scrolling underneath. Desktop only: the
+// strap is hidden at <=1100px (see the reset further down).
+$strap-gap: 1rem;
+
+@media screen and (min-width: 1101px) {
+  .blur-filter.with-top-strap {
+    height: calc($navbarHeight + 1rem + #{$strap-gap});
+  }
+
+  .navbar.with-top-strap {
+    top: calc(2.5rem + #{$strap-gap});
+  }
+}
+
 .navbar {
   padding: 0.6rem 3.12rem;
   display: flex;
