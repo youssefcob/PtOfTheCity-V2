@@ -238,11 +238,11 @@ function cancelClose(type: DropdownKey) {
             </div>
         </teleport>
 
-        <!-- Teletherapy -->
+        <!-- Conditions -->
         <li role="none">
-            <NuxtLink class="list-item" active-class="navbar-link" to="/teletherapy" role="menuitem"
-                aria-label="Teletherapy - virtual physical therapy">
-                {{ $translate('teletherapy') }}
+            <NuxtLink class="list-item" active-class="navbar-link" to="/conditions" role="menuitem"
+                aria-label="Conditions we treat">
+                {{ $translate('conditions') }}
             </NuxtLink>
         </li>
 

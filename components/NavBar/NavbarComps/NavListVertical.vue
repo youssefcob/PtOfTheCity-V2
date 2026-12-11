@@ -167,8 +167,8 @@ const boroughColor = (borough: string) =>
         </div>
       </li>
       <li>
-        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/teletherapy">{{
-          $translate('teletherapy') }}</NuxtLink>
+        <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/conditions">{{
+          $translate('conditions') }}</NuxtLink>
       </li>
       <li>
         <NuxtLink class="list-item" active-class="navbar-link" @click="toggleDropDown" to="/insurances">{{

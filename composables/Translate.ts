@@ -44,6 +44,11 @@ const phrase: PhraseDictionary = {
     ES: 'Información para Pacientes',
     AR: 'معلومات المرضى'
   },
+  conditions: {
+    EN: 'Conditions',
+    ES: 'Condiciones',
+    AR: 'الحالات'
+  },
   teletherapy: {
     EN: 'Teletherapy',
     ES: 'Teleterapia',
