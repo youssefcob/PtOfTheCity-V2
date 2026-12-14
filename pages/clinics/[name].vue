@@ -99,6 +99,19 @@ const activeRouteSlug = computed(() =>
   isAll.value ? "" : routeSlug(decodedBoroughName.value),
 );
 
+// Hero blurb is editable per borough; /clinics/all keeps the original key. A
+// borough with no copy of its own shows whatever was saved for "all".
+const heroBodyKey = computed(() =>
+  isAll.value
+    ? "clinics.hero.body"
+    : `clinics.${activeBoroughSlug.value}.hero.body`,
+);
+const heroBodyDefault = computed(
+  () =>
+    pageContentMap.value["clinics.hero.body"]?.value ||
+    "Our expanding network of convenient locations throughout Manhattan, Brooklyn, Queens, New Jersey, Long Island, Westchester, Staten Island, and Connecticut mean you'll never be far from the nation's best physical therapists.",
+);
+
 // Clinics for the active view, before the zip-radius filter.
 const baseClinics = computed<Clinic[]>(() => {
   if (!clinicsData.value) return [];
@@ -337,8 +350,8 @@ if (borough.value === "All Clinics") {
           <EditableText
             tag="p"
             class="lede"
-            content-key="clinics.hero.body"
-            default="Our expanding network of convenient locations throughout Manhattan, Brooklyn, Queens, New Jersey, Long Island, Westchester, Staten Island, and Connecticut mean you'll never be far from the nation's best physical therapists."
+            :content-key="heroBodyKey"
+            :default="heroBodyDefault"
           />
         </div>
 
