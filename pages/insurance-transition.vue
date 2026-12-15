@@ -10,7 +10,7 @@ const logoUrl = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1778861676/L
 
 const heroImage = 'https://res.cloudinary.com/dzilc11zf/image/upload/v1796389198/ptofthecity/oymcdqutfmpuchxnkk5r.webp';
 
-// Insurance companies for the "Select a new Insurance company" dropdown. The
+// Insurance companies for the "Select a new insurance company" dropdown. The
 // page owns this list (no API call); each name is shown as-is and sent as
 // insurance_company_name, which the backend saves exactly as sent.
 const INSURANCE_COMPANIES = ['Fidelis Care', 'Affinity by Molina'];
@@ -172,18 +172,18 @@ async function onSubmit() {
   }
 }
 
-useHead({ title: 'Insurance Transition | PT of The City' });
+useHead({ title: 'Insurance Transition | PT of the City' });
 useSeoMeta({
   description:
-    'PT of The City will no longer participate with Emblem Medicaid & Blue Cross Blue Shield. Request a call to talk through your insurance options.',
+    'PT of the City will no longer participate with Emblem Medicaid & Blue Cross Blue Shield. Request a call to talk through your insurance options.',
 });
 </script>
 
 <template>
   <div class="insurance-transition">
     <header class="top-bar">
-      <NuxtLink to="/" class="logo" aria-label="PT of The City home">
-        <img :src="logoUrl" alt="PT of The City Physical Therapy" />
+      <NuxtLink to="/" class="logo" aria-label="PT of the City home">
+        <img :src="logoUrl" alt="PT of the City Physical Therapy" />
       </NuxtLink>
       <a :href="PHONE_HREF" class="phone-pill">{{ PHONE_DISPLAY }}</a>
     </header>
@@ -246,11 +246,11 @@ useSeoMeta({
             <hr class="divider" />
 
             <div class="field">
-              <label for="is-insurance">Select a new Insurance company *</label>
+              <label for="is-insurance">Select a new insurance company *</label>
               <div class="select-wrap">
                 <select id="is-insurance" v-model="form.insurance" :class="{ empty: !form.insurance }"
                   :aria-invalid="!!errors.insurance">
-                  <option value="" disabled>Select a new Insurance company</option>
+                  <option value="" disabled>Select a new insurance company</option>
                   <option v-for="name in INSURANCE_COMPANIES" :key="name" :value="name">{{ name }}</option>
                 </select>
               </div>
@@ -356,10 +356,10 @@ useSeoMeta({
         </a>
       </div>
       <div class="footer-bottom">
-        <p>PT of The City &nbsp;·&nbsp; Physical Therapy</p>
+        <p>PT of the City &nbsp;·&nbsp; Physical Therapy</p>
         <p>
           Insurance options and eligibility are determined by the insurance company. Submitting this form does not
-          guarantee the Insurance company approval.
+          guarantee insurance company approval.
         </p>
       </div>
     </footer>

@@ -116,7 +116,7 @@
                 :class="{ active: form.paymentType === 'self-pay' }"
                 @click="form.paymentType = 'self-pay'"
               >
-                Self Pay
+                Self-Pay
               </button>
               <button
                 type="button"
@@ -174,7 +174,7 @@ const props = defineProps({
   checklist: {
     type: Array,
     default: () => [
-      'HIPAA Compliant',
+      'HIPAA-Compliant',
       'No commitment required',
       'Board-certified physical therapists',
     ],

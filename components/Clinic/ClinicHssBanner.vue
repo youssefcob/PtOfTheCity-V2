@@ -27,7 +27,7 @@ const ck = (s: string) => `clinic.${props.clinic.slug}.hss.${s}`;
           tag="p"
           class="body"
           :content-key="ck('body')"
-          :default="`PT of The City ${clinic.name} is a participating member of the HSS Rehabilitation National Network. Learn more about Hospital for Special Surgery, the #1 hospital in the world in orthopedics.`"
+          :default="`PT of the City ${clinic.name} is a participating member of the HSS Rehabilitation National Network. Learn more about Hospital for Special Surgery, the #1 hospital in the world in orthopedics.`"
         />
         <a class="link" href="https://www.hss.edu" target="_blank" rel="noopener">hss.edu</a>
       </div>

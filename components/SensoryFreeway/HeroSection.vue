@@ -19,7 +19,7 @@ withDefaults(
     imageAlt?: string;
   }>(),
   {
-    sponsorBadge: '100% HIPAA COMPLIANT',
+    sponsorBadge: '100% HIPAA-COMPLIANT',
     excellenceBadge: '15+ Years of Excellence',
     headingLead: 'Where Rehab Therapy Becomes Play not Traditional Sessions.',
     // headingAccent: 'Play',

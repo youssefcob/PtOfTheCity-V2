@@ -113,7 +113,7 @@ const submit = async () => {
       <EditableText tag="span" class="eyebrow" content-key="insurances.eligibility.eyebrow"
         default="Check Your Eligibility" />
       <EditableText tag="h2" class="title" content-key="insurances.eligibility.title"
-        default="It only takes few minutes" />
+        default="It only takes a few minutes" />
       <EditableText tag="p" class="description" content-key="insurances.eligibility.description"
         default="Complete the form below and our insurance team will review your benefits. Most requests are processed within one business day." />
     </div>

@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import EditableText from '~/components/Admin/EditableText.vue';
+import { useInjectedPageContent } from '~/composables/usePageContent';
 
 const props = defineProps<{
   pageKey: string;
 }>();
+
+// The CMS falls back to the default text when a field is emptied, so editors
+// save a lone "." to blank the description. Show that only to editors.
+const { contentMap, isContentEditor } = useInjectedPageContent();
+const showDescription = computed(() =>
+  isContentEditor.value || contentMap.value[`${props.pageKey}.journey.description`]?.value?.trim() !== '.');
 
 const steps = [
   { key: 'schedule', title: 'Schedule Your Visit', default: "Call us or request an appointment online. We'll help you find the clinic and time that works best for you." },
@@ -19,7 +26,7 @@ const steps = [
       <EditableText tag="span" class="eyebrow" :content-key="`${pageKey}.journey.eyebrow`" default="Your Journey" />
       <EditableText tag="h3" class="title" :content-key="`${pageKey}.journey.title`"
         default="From Your First Call to Recovery." />
-      <EditableText tag="p" class="description" :content-key="`${pageKey}.journey.description`"
+      <EditableText v-if="showDescription" tag="p" class="description" :content-key="`${pageKey}.journey.description`"
         default="We've designed every step of the process to be simple, transparent, and focused on helping you move with confidence." />
     </div>
 

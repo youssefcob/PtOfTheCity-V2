@@ -49,7 +49,7 @@ const bookingTarget = computed(() => ({
       </ul> -->
 
       <div class="actions">
-        <NuxtLink :to="bookingTarget" class="request-btn">Request appointment</NuxtLink>
+        <NuxtLink :to="bookingTarget" class="request-btn">Request Appointment</NuxtLink>
         <a :href="directionsHref" target="_blank" rel="noopener" class="text-link">
           Get direction
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

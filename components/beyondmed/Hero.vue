@@ -23,7 +23,7 @@
 
             <p class="hero__sub">
               Your wellness journey just got more affordable. Benefit from exclusive member-only
-              pricing and top-tier physical therapy at any of our convenient PT of The City locations.
+              pricing and top-tier physical therapy at any of our convenient PT of the City locations.
             </p>
 
             <div class="hero__discounts">
@@ -47,7 +47,7 @@
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                HIPAA Compliant
+                HIPAA-Compliant
               </div>
               <div class="trust-badge">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"

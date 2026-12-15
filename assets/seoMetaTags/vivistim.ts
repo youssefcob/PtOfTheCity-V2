@@ -3,7 +3,7 @@
 // /vivistim-staging for now, so usePageSeo falls back to the current path.
 const title = "Vivistim® Therapy in NYC | PT of the City";
 const description =
-  "PT of The City offers specialized Vivistim® therapy in NYC: physical and occupational therapy for people who already have a Vivistim® system, focused on arm and hand rehabilitation after a stroke.";
+  "PT of the City offers specialized Vivistim® therapy in NYC: physical and occupational therapy for people who already have a Vivistim® system, focused on arm and hand rehabilitation after a stroke.";
 
 export default {
   title,

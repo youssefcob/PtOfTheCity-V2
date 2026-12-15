@@ -5,7 +5,7 @@
     <div class="coverage__body">
       <p class="coverage__lead">
         Whether you're pushing through a heavy lift, dealing with joint stiffness, or trying to prevent a future injury,
-        PT of The City is here to keep you moving at your absolute best.
+        PT of the City is here to keep you moving at your absolute best.
       </p>
       <p>As an exclusive Crunch Inwood member, we are offering you a comprehensive, 1-on-1 physical therapy assessment.</p>
       <p>

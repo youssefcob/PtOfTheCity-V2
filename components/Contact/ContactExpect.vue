@@ -5,7 +5,7 @@ import { vReveal } from '~/composables/useScrollReveal';
 // `tall` alternates the card heights (32rem / 28rem) as in the Figma's masonry row.
 const steps = [
   { id: 'fast_response', title: 'Fast Response', body: 'Our intake specialists monitor inquiries live, ensuring you hear back within 2 hours.', tall: true },
-  { id: 'friendly_staff', title: 'Friendly Staff', body: "No automated phone trees. You'll talk to real New Yorkers who care about your care.", tall: false },
+  { id: 'friendly_staff', title: 'Friendly Staff', body: "No automated phone trees. You'll talk to real New Yorkers who care about your recovery.", tall: false },
   { id: 'insurance_help', title: 'Insurance Help', body: 'We verify your coverage immediately so there are no surprises at checkout.', tall: true, dark: true },
   { id: 'flexible_times', title: 'Flexible Times', body: 'Same-day and next-day appointments available at most locations.', tall: false },
   { id: 'personalized_support', title: 'Personalized Support', body: 'From referral to discharge, your coordinator manages every step.', tall: true },
@@ -23,7 +23,7 @@ const ck = (s: string) => `contact.expect.${s}`;
           default="What to expect when you reach out" />
       </div>
       <EditableText v-reveal="'rise'" tag="p" class="intro" :content-key="ck('intro')"
-        default="We've optimized our intake process to be as painless as the physical therapy is productive." />
+        default="We've made our intake process as painless as possible, so you can focus on your recovery." />
     </div>
 
     <div class="cards">

@@ -78,7 +78,7 @@ const img = (width: number) => useImg('careers', width);
           content-key="existing-patients-guide.prep.reschedule_description"
           default="Contact your clinic or call our team if you need to change your appointment." />
         <a href="tel:+17186480888" class="reschedule-link" aria-label="Call PT of the City to reschedule">
-          <EditableText tag="span" content-key="existing-patients-guide.prep.reschedule_cta" default="Contact us" />
+          <EditableText tag="span" content-key="existing-patients-guide.prep.reschedule_cta" default="Contact Us" />
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="7" y1="17" x2="17" y2="7" />

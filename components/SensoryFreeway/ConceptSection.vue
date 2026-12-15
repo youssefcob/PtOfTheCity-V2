@@ -31,7 +31,7 @@ Back then, many of today’s millennial parents were still growing up themselves
     // checklist: () => [
     //   'Multi-borough network expanding across Brooklyn',
     //   'Boutique individual sensory structures for tailored focus',
-    //   'Directly sponsored and supported by PT of The City',
+    //   'Directly sponsored and supported by PT of the City',
     // ],
     imageSrc: '',
     imageAlt: 'Therapist and child in a colorful Sensory Freeway gym',

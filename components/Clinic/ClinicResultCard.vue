@@ -83,7 +83,7 @@ const bookingTarget = computed(() => ({
       </ul>
 
       <div class="actions">
-        <NuxtLink :to="bookingTarget" class="request-btn">Request appointment</NuxtLink>
+        <NuxtLink :to="bookingTarget" class="request-btn">Request Appointment</NuxtLink>
 
         <div class="links">
           <NuxtLink :to="`/clinic/${clinic.slug}`" class="text-link">

@@ -13,7 +13,7 @@ import { placeholderImage } from '~/composables/useContentPlaceholders';
       <EditableText tag="p" class="description" content-key="about.hero.description"
         default="Every recovery journey is personal. That's why we combine clinical expertise with compassionate care, helping New Yorkers move better, recover stronger, and live healthier—one patient, one neighborhood, and one community at a time." />
       <NuxtLink to="/booking" class="cta-link">
-        <EditableText tag="span" content-key="about.hero.cta_label" default="Request appointment" />
+        <EditableText tag="span" content-key="about.hero.cta_label" default="Request Appointment" />
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="7" y1="17" x2="17" y2="7" />

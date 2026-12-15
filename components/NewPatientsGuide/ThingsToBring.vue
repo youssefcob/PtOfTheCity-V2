@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EditableText from '~/components/Admin/EditableText.vue';
 import EditableImage from '~/components/Admin/EditableImage.vue';
+import { useInjectedPageContent } from '~/composables/usePageContent';
 
 const items = [
   { key: 'photo_id', title: 'Photo ID', default: 'A valid government-issued photo ID.' },
@@ -11,6 +12,12 @@ const items = [
 ];
 
 const img = (width: number) => useImg('careers', width);
+
+// The CMS falls back to the default text when a field is emptied, so editors
+// save a lone "." to blank a description. Show that only to editors.
+const { contentMap, isContentEditor } = useInjectedPageContent();
+const showDescription = (key: string) =>
+  isContentEditor.value || contentMap.value[`new-patients-guide.bring.${key}_description`]?.value?.trim() !== '.';
 </script>
 
 <template>
@@ -21,7 +28,7 @@ const img = (width: number) => useImg('careers', width);
           :default="String(index + 1).padStart(2, '0')" />
         <EditableText tag="p" class="item-title" :content-key="`new-patients-guide.bring.${item.key}_title`"
           :default="item.title" />
-        <EditableText tag="p" class="item-description" :content-key="`new-patients-guide.bring.${item.key}_description`"
+        <EditableText v-if="showDescription(item.key)" tag="p" class="item-description" :content-key="`new-patients-guide.bring.${item.key}_description`"
           :default="item.default" />
       </div>
     </div>

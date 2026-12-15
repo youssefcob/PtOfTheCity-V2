@@ -27,7 +27,7 @@ const reviews = [
       <h2>Patient Reviews</h2>
 
       <p class="subtitle">
-        Real feedback from patients who've experienced PT of The City's care.
+        Real feedback from patients who've experienced PT of the City's care.
       </p>
 
       <div class="reviews-grid">

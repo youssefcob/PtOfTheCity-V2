@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: 'Where can I receive Vivistim rehabilitation in NYC?',
-    a: 'PT of The City offers physical and occupational therapy for Vivistim users in New York City. Contact our team to confirm availability at a location near you.',
+    a: 'PT of the City offers physical and occupational therapy for Vivistim users in New York City. Contact our team to confirm availability at a location near you.',
   },
 ];
 
@@ -109,7 +109,7 @@ const MESSAGE_MAX = 1000;
 // Workers Compensation swaps them for the accident/case/lawyer fields.
 const coverageOptions = [
   { value: 'insurance', label: 'Insurance' },
-  { value: 'self_pay', label: 'Self Pay' },
+  { value: 'self_pay', label: 'Self-Pay' },
   { value: 'workers_compensation', label: 'Workers Compensation' },
 ] as const;
 type Coverage = (typeof coverageOptions)[number]['value'];
@@ -155,7 +155,7 @@ const appointmentTimes = [
 
 const genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
 
-const heardAboutUsOptions = ['Social media', 'Vivistim user', 'PT of The City patient', 'Doctor referral'];
+const heardAboutUsOptions = ['Social media', 'Vivistim user', 'PT of the City patient', 'Doctor referral'];
 
 // YYYY-MM-DD in New York time, for the date inputs' min/max.
 const todayNY = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -417,9 +417,9 @@ async function onSubmit() {
     <section class="section hero">
       <div class="container">
         <header class="brand-row">
-          <NuxtLink to="/" aria-label="PT of The City home" class="logo-link">
+          <NuxtLink to="/" aria-label="PT of the City home" class="logo-link">
             <EditableImage class="logo-pt" :content-key="k('logo.pt')" :default-src="ptLogoUrl"
-              default-alt="PT of The City Physical Therapy" default-object-fit="contain" :width="226" :height="113"
+              default-alt="PT of the City Physical Therapy" default-object-fit="contain" :width="226" :height="113"
               loading="eager" />
           </NuxtLink>
           <EditableImage class="logo-viv" :content-key="k('logo.vivistim')" :default-src="vivistimLogoUrl"
@@ -433,9 +433,9 @@ async function onSubmit() {
               default="Physical &amp; Occupational Therapy" />
             <EditableText tag="h1" class="hero-title" :content-key="k('hero.title')" default="Vivistim® Therapy in NYC" />
             <EditableText tag="h2" class="hero-sub" :content-key="k('hero.subtitle')"
-              default="Specialized Stroke Rehabilitation at PT of The City" />
+              default="Specialized Stroke Rehabilitation at PT of the City" />
             <EditableText tag="p" class="body-lg" :content-key="k('hero.body_1')"
-              default="PT of The City offers specialized Vivistim therapy in NYC, providing physical and occupational therapy for people who already have a Vivistim® system." />
+              default="PT of the City offers specialized Vivistim therapy in NYC, providing physical and occupational therapy for people who already have a Vivistim® system." />
             <EditableText tag="p" class="body-lg" :content-key="k('hero.body_2')"
               default="Our therapists work with Vivistim users through targeted rehabilitation exercises and functional activities designed to improve arm and hand movement after a stroke." />
             <div class="hero-actions">
@@ -510,14 +510,14 @@ async function onSubmit() {
       </div>
     </section>
 
-    <!-- Rehab at PT of The City -->
+    <!-- Rehab at PT of the City -->
     <section class="section white">
       <div class="container">
         <EditableText tag="p" class="eyebrow" :content-key="k('approach.eyebrow')" default="Personalized Rehabilitation" />
         <EditableText tag="h2" class="section-title" :content-key="k('approach.title')"
-          default="Vivistim Rehabilitation at PT of The City" />
+          default="Vivistim Rehabilitation at PT of the City" />
         <EditableText tag="p" class="body" :content-key="k('approach.body')"
-          default="At PT of The City, physical and occupational therapy sessions focus on the movement and functional goals that matter to each patient." />
+          default="At PT of the City, physical and occupational therapy sessions focus on the movement and functional goals that matter to each patient." />
         <EditableText tag="h3" class="list-title" :content-key="k('approach.list_title')"
           default="Our rehabilitation approach may include:" />
         <ol class="approach-grid">
@@ -544,7 +544,7 @@ async function onSubmit() {
           <EditableText tag="p" class="body-lg" :content-key="k('benefit.body_1')"
             default="Vivistim is FDA-approved for adults with chronic ischemic stroke who have moderate-to-severe arm impairment. People who already have the Vivistim system may continue their rehabilitation with specialized physical and occupational therapy." />
           <EditableText tag="p" class="body-lg" :content-key="k('benefit.body_2')"
-            default="At PT of The City, therapy focuses on improving upper-limb movement and practicing functional activities as part of the patient's ongoing stroke rehabilitation." />
+            default="At PT of the City, therapy focuses on improving upper-limb movement and practicing functional activities as part of the patient's ongoing stroke rehabilitation." />
         </div>
       </div>
     </section>
@@ -608,7 +608,7 @@ async function onSubmit() {
           default="Specialized care across New York City" />
         <EditableText tag="h2" class="section-title" :content-key="k('find.title')" default="Find Vivistim Therapy in NYC" />
         <EditableText tag="p" class="body" :content-key="k('find.body_1')"
-          default="If you already have a Vivistim system and are looking for specialized rehabilitation, PT of The City offers physical and occupational therapy across New York City." />
+          default="If you already have a Vivistim system and are looking for specialized rehabilitation, PT of the City offers physical and occupational therapy across New York City." />
         <EditableText tag="p" class="body" :content-key="k('find.body_2')"
           default="Our team provides stroke rehabilitation in NYC, with a focus on arm and hand movement, coordination, and everyday functional activities." />
         <ul class="borough-grid">
@@ -617,7 +617,7 @@ async function onSubmit() {
           </li>
         </ul>
         <EditableText tag="p" class="body" :content-key="k('find.footnote')"
-          default="Contact PT of The City to ask about Vivistim therapy in Brooklyn, Manhattan, the Bronx, and Queens, and confirm service availability." />
+          default="Contact PT of the City to ask about Vivistim therapy in Brooklyn, Manhattan, the Bronx, and Queens, and confirm service availability." />
         <a href="#book" class="btn btn-primary btn-wide">
           <EditableText tag="span" :content-key="k('find.cta')" default="Book Your Appointment" />
         </a>
@@ -655,9 +655,9 @@ async function onSubmit() {
           <EditableText tag="p" class="eyebrow eyebrow-light" :content-key="k('booking.eyebrow')"
             default="Specialized Vivistim therapy in NYC" />
           <EditableText tag="h2" class="section-title" :content-key="k('booking.title')"
-            default="Continue Your Stroke Rehabilitation with PT of The City" />
+            default="Continue Your Stroke Rehabilitation with PT of the City" />
           <EditableText tag="p" class="body-lg" :content-key="k('booking.body')"
-            default="Whether you already have a Vivistim device or don’t have one yet, contact PT of The City to discuss your rehabilitation needs and ask about next steps." />
+            default="Whether you already have a Vivistim device or don’t have one yet, contact PT of the City to discuss your rehabilitation needs and ask about next steps." />
           <EditableText tag="p" class="speak-label" :content-key="k('booking.speak_label')"
             default="Prefer to speak with us?" />
           <a :href="PHONE_HREF" class="speak-phone">{{ PHONE_DISPLAY }}</a>
@@ -879,7 +879,7 @@ async function onSubmit() {
               <div class="field">
                 <label class="consent">
                   <input v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" />
-                  <span>I agree to be contacted by PT of The City about my appointment request. *</span>
+                  <span>I agree to be contacted by PT of the City about my appointment request. *</span>
                 </label>
                 <span v-if="errors.consent" class="error">{{ errors.consent }}</span>
               </div>
@@ -928,15 +928,15 @@ async function onSubmit() {
           <div class="footer-brand">
             <div class="footer-logos">
               <EditableImage class="logo-pt" :content-key="k('logo.pt')" :default-src="ptLogoUrl"
-                default-alt="PT of The City Physical Therapy" default-object-fit="contain" :width="226" :height="113" />
+                default-alt="PT of the City Physical Therapy" default-object-fit="contain" :width="226" :height="113" />
               <EditableImage class="logo-viv" :content-key="k('logo.vivistim')" :default-src="vivistimLogoUrl"
                 default-alt="Vivistim by MicroTransponder Inc." default-object-fit="contain" :width="212" :height="60" />
             </div>
             <EditableText tag="p" :content-key="k('footer.tagline')"
-              default="Specialized Stroke Rehabilitation at PT of The City" />
+              default="Specialized Stroke Rehabilitation at PT of the City" />
           </div>
           <div class="footer-contact">
-            <EditableText tag="h3" :content-key="k('footer.contact_title')" default="Contact PT of The City" />
+            <EditableText tag="h3" :content-key="k('footer.contact_title')" default="Contact PT of the City" />
             <p>Phone: <a :href="PHONE_HREF">{{ PHONE_DISPLAY }}</a></p>
             <p>Website: <NuxtLink to="/">www.ptofthecity.com</NuxtLink></p>
           </div>

@@ -40,7 +40,7 @@ const phrase: PhraseDictionary = {
     AR: 'من نحن'
   },
   patientsInfo: {
-    EN: 'Patients Info',
+    EN: 'Patient Info',
     ES: 'Información para Pacientes',
     AR: 'معلومات المرضى'
   },

@@ -34,7 +34,7 @@ const closeMenu = () => (menuOpen.value = false);
     <!-- TOP STRAP -->
     <div class="top-strap">
       <div class="strap-inner">
-        <span class="strap-item strap-sponsor">Sponsored by PT of The City</span>
+        <span class="strap-item strap-sponsor">Sponsored by PT of the City</span>
         <span class="strap-dot" aria-hidden="true"></span>
         <span class="strap-item strap-light">Accepting New Patients</span>
         <span class="strap-dot" aria-hidden="true"></span>

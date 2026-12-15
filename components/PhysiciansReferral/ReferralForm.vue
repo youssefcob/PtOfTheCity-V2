@@ -183,7 +183,7 @@ const submit = async () => {
         <span v-if="isLoading">Submitting…</span>
         <span v-else>Submit referral</span>
       </button>
-      <p class="security-note">256-bit encryption · HIPAA compliant · Information is never shared with third parties</p>
+      <p class="security-note">256-bit encryption · HIPAA-compliant · Information is never shared with third parties</p>
     </div>
   </div>
 </template>

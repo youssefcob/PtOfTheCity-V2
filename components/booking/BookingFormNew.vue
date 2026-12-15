@@ -634,7 +634,7 @@ const isSelfPay = () => {
 
             <div class="field coverage" data-track-field="payment">
               <RadioInputField pill @change="assignPayment($event)" style="width: 100%" title="Coverage"
-                :options="['Insurance', 'Self Pay', 'Workers Compensation']" :checked="'Insurance'" id="payment"
+                :options="['Insurance', { label: 'Self-Pay', value: 'Self Pay' }, { label: 'Workers\u2019 Compensation', value: 'Workers Compensation' }]" :checked="'Insurance'" id="payment"
                 :error="formErrors.payment" />
             </div>
             <div class="track-field" data-track-field="insurance">
@@ -686,7 +686,7 @@ const isSelfPay = () => {
 
             <div class="track-field" data-track-field="heardAboutUs">
               <DropDownResponsive cta @input="form.heardAboutUs = $event" id="heardAboutUs"
-                :list="heardAboutUsOptions" label="How did you hear about PTOC" placeHolder="Select option" />
+                :list="heardAboutUsOptions" label="How did you hear about PTOC?" placeHolder="Select option" />
             </div>
 
             <div class="form-footer">

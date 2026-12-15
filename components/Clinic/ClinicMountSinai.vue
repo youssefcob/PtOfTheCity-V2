@@ -25,7 +25,7 @@ const ck = (s: string) => `clinic.${props.clinic.slug}.mount_sinai.${s}`;
       tag="p"
       class="body"
       :content-key="ck('body')"
-      :default="`PT of The City - ${clinic.name}, our physical therapy clinic is a proud member of the Mount Sinai Trusted Rehabilitation Provider Network. This partnership reflects our ongoing commitment to exceptional patient care and clinical excellence. For our patients, it means receiving highly personalized, hands-on treatment from our dedicated team, fully supported by the seamless coordination and elite medical standards of a world-class healthcare network.`"
+      :default="`PT of the City - ${clinic.name}, our physical therapy clinic is a proud member of the Mount Sinai Trusted Rehabilitation Provider Network. This partnership reflects our ongoing commitment to exceptional patient care and clinical excellence. For our patients, it means receiving highly personalized, hands-on treatment from our dedicated team, fully supported by the seamless coordination and elite medical standards of a world-class healthcare network.`"
     />
   </section>
 </template>

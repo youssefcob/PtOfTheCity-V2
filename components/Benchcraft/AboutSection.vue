@@ -18,7 +18,7 @@ const screeningItems = [
       <div class="about-image-wrapper">
         <div class="about-image-bg"></div>
         <div class="about-image-frame">
-          <img src="/images/benchcraft/about.png" alt="PT of The City × BenchCraft Partnership" />
+          <img src="/images/benchcraft/about.png" alt="PT of the City × BenchCraft Partnership" />
         </div>
       </div>
 

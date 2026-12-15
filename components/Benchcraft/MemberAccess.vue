@@ -17,7 +17,7 @@
         </h2>
 
         <p class="access-subtitle">
-          You are invited to experience PT of The City through a performance-focused introduction
+          You are invited to experience PT of the City through a performance-focused introduction
           to our approach in movement, recovery, sports injuries, and golf performance care.
         </p>
 

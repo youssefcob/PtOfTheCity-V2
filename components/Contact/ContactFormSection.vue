@@ -146,7 +146,7 @@ const ck = (s: string) => `contact.form.${s}`;
           <TermsCheckbox v-model="termsAccepted" :error="termsError" @update:modelValue="termsError = false" />
           <button type="submit" class="submit" :disabled="isLoading">Send Message</button>
           <EditableText tag="p" class="note" :content-key="ck('note')"
-            default="Your information is protected by 256-bit encryption and is HIPAA compliant." />
+            default="Your information is protected by 256-bit encryption and is HIPAA-compliant." />
         </div>
       </form>
     </div>

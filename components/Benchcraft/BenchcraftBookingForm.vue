@@ -130,7 +130,7 @@
               :class="{ active: form.paymentType === 'self-pay' }"
               @click="form.paymentType = 'self-pay'"
             >
-              Self Pay
+              Self-Pay
             </button>
             <button
               type="button"

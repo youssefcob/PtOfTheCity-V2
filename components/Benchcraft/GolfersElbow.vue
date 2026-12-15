@@ -16,12 +16,12 @@
 
     <!-- Body: 3-column grid -->
     <div class="elbow-body">
-      <!-- Col 1: Why PT of The City -->
+      <!-- Col 1: Why PT of the City -->
       <div class="elbow-col col-left">
         <div class="elbow-block">
           <h3 class="elbow-block-title">BUILT FOR<br />GOLF PERFORMANCE</h3>
           <p class="elbow-block-text">
-            That's why PT of The City has created a golf performance experience designed
+            That's why PT of the City has created a golf performance experience designed
             specifically for golfers and active individuals — focused on movement optimization,
             injury prevention, recovery, and performance enhancement, not generic rehabilitation.
           </p>

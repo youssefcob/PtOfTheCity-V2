@@ -218,7 +218,7 @@ function cancelClose(type: DropdownKey) {
         <!-- Patient Info Dropdown -->
         <li class="dropdown" role="none">
             <NuxtLink class="list-item dropbtn" to="/new-patients-guide" role="menuitem" aria-haspopup="true"
-                :aria-expanded="dropdownOpen.patientInfo" aria-label="Patients Info - new patients, existing patients, referrals, articles, FAQs"
+                :aria-expanded="dropdownOpen.patientInfo" aria-label="Patient Info - new patients, existing patients, referrals, articles, FAQs"
                 @mouseenter="(e: any) => openDropdown('patientInfo', e)" @mouseleave="() => closeDropdown('patientInfo')">
                 {{ $translate('patientsInfo') }}
                 <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">

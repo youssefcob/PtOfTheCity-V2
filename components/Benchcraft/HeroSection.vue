@@ -31,7 +31,7 @@ const infoCards = [
       <!-- Left content -->
       <div class="hero-left">
         <div class="branding">
-          <img src="/images/logo-white.webp" alt="PT of The City" class="brand-logo brand-logo--pt" />
+          <img src="/images/logo-white.webp" alt="PT of the City" class="brand-logo brand-logo--pt" />
           <!-- <span class="brand-separator"></span> -->
           <!-- <img src="/images/benchCraftLogo.png" alt="BenchCraft" class="brand-logo brand-logo--bc" /> -->
         </div>
@@ -48,7 +48,7 @@ const infoCards = [
         </div>
 
         <p class="description">
-          You’ve just unlocked exclusive access to PT of The City — built for golfers who want to move better, stay injury-free, and continue performing at a high level.
+          You’ve just unlocked exclusive access to PT of the City — built for golfers who want to move better, stay injury-free, and continue performing at a high level.
           <br /><br />
         </p>
 

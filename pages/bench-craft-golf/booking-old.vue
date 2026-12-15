@@ -220,7 +220,7 @@ function handleSubmit() {
         </button>
 
         <div class="form-trust">
-          <span>🛡 HIPAA compliant</span>
+          <span>🛡 HIPAA-compliant</span>
           <span>⏱ Confirmation within 24h</span>
           <span>✓ Free cancellation</span>
         </div>

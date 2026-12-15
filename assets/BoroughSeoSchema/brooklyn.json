@@ -22,7 +22,7 @@
       "numberOfItems": 13,
       "itemListElement": [
   {"@type":"ListItem","position":1,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/bay-ridge#clinic","name":"PT of the City – Bay Ridge","url":"https://www.ptofthecity.com/clinic/bay-ridge","medicalSpecialty":"PhysicalTherapy"}},
-  {"@type":"ListItem","position":2,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/bed-stuy#clinic","name":"PT of the City – Bed Stuy","url":"https://www.ptofthecity.com/clinic/bed-stuy","medicalSpecialty":"PhysicalTherapy"}},
+  {"@type":"ListItem","position":2,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/bed-stuy#clinic","name":"PT of the City – Bed-Stuy","url":"https://www.ptofthecity.com/clinic/bed-stuy","medicalSpecialty":"PhysicalTherapy"}},
   {"@type":"ListItem","position":3,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/bensonhurst#clinic","name":"PT of the City – Bensonhurst","url":"https://www.ptofthecity.com/clinic/bensonhurst","medicalSpecialty":"PhysicalTherapy"}},
   {"@type":"ListItem","position":4,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/brownsville#clinic","name":"PT of the City – Brownsville","url":"https://www.ptofthecity.com/clinic/brownsville","medicalSpecialty":"PhysicalTherapy"}},
   {"@type":"ListItem","position":5,"item":{"@type":"MedicalClinic","@id":"https://www.ptofthecity.com/clinic/bushwick#clinic","name":"PT of the City – Bushwick","url":"https://www.ptofthecity.com/clinic/bushwick","medicalSpecialty":"PhysicalTherapy"}},

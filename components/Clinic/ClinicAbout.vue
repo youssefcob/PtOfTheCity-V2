@@ -76,7 +76,7 @@ const bulletDefaults: Record<string, string> = {
           :content-key="ck('closing')"
           default="Whether you're visiting for a routine appointment or specialized care, our clinic is dedicated to serving the community with accessibility and excellence in physical therapy services."
         />
-        <NuxtLink :to="bookingTarget" class="request-btn">Request appointment</NuxtLink>
+        <NuxtLink :to="bookingTarget" class="request-btn">Request Appointment</NuxtLink>
       </div>
     </div>
   </section>

@@ -15,7 +15,7 @@ const benefits = computed(() => [
   {
     icon: 'map-pin' as const,
     title: 'City-Wide Convenience',
-    text: `Redeemable at any of our ${props.clinicCount} PT of The City clinics across NYC.`,
+    text: `Redeemable at any of our ${props.clinicCount} PT of the City clinics across NYC.`,
   },
 ]);
 </script>

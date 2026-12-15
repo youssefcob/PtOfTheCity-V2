@@ -136,7 +136,7 @@ const showNextPlans = () => {
 <path d="M36 54V18" stroke="#103535" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
           </span>
-          <h3>Self Pay Rates</h3>
+          <h3>Self-Pay Rates</h3>
         </div>
 
         <div class="self-pay-content">
@@ -145,7 +145,7 @@ const showNextPlans = () => {
         </div>
 
         <NuxtLink to="/teletherapy/booking" class="btn cta coverage-btn">
-          Self pay request
+          Self-pay request
         </NuxtLink>
       </article>
     </div>

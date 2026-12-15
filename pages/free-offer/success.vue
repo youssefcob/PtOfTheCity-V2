@@ -21,7 +21,7 @@ const logoSrc = useImg(
   264,
 );
 
-const offer = computed(() => queryValue('offer') || 'Free Check-up Session');
+const offer = computed(() => queryValue('offer') || 'Free Initial Consultation');
 const preferredDate = computed(() => queryValue('date') || '[Date will be confirmed]');
 const location = computed(() => queryValue('location') || '[Your nearest PTOC location]');
 </script>
@@ -97,7 +97,7 @@ const location = computed(() => queryValue('location') || '[Your nearest PTOC lo
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          HIPAA Compliant &amp; Secured. Your healthcare privacy is strictly protected under high industry standard protocols.
+          HIPAA-Compliant &amp; Secured. Your healthcare privacy is strictly protected under high industry standard protocols.
         </p>
       </div>
 

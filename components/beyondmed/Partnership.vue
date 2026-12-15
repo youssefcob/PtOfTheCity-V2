@@ -18,7 +18,7 @@
 
       <p class="bm-sub">
         As a Beyond Med member, you now have seamless access to premier physical therapy services
-        at PT of The City. We've partnered to bridge the gap between wellness and affordability,
+        at PT of the City. We've partnered to bridge the gap between wellness and affordability,
         ensuring you get the hands-on, expert care you deserve without the financial stress.
       </p>
       <p class="bm-sub">

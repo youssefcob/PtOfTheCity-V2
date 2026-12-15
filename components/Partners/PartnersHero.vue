@@ -12,7 +12,7 @@ const ck = (s: string) => `partnerships.hero.${s}`;
       <EditableText tag="p" class="eyebrow" :content-key="ck('eyebrow')" default="Our Partnerships & Affiliations" />
       <EditableText tag="h1" class="title" :content-key="ck('title')" default="Our Partnerships & Affiliations" />
       <EditableText tag="p" class="description" :content-key="ck('description')"
-        default="At PT of The City Physical Therapy, we believe that exceptional patient care extends beyond our clinic walls. We are proud to collaborate with leading hospitals, wellness facilities, and professional service organizations to provide a comprehensive, high-quality rehabilitation experience for our community." />
+        default="At PT of the City Physical Therapy, we believe that exceptional patient care extends beyond our clinic walls. We are proud to collaborate with leading hospitals, wellness facilities, and professional service organizations to provide a comprehensive, high-quality rehabilitation experience for our community." />
     </div>
     <div class="photo">
       <EditableImage :content-key="ck('image')" default-src="/images/partners/hero.webp" loading="eager"

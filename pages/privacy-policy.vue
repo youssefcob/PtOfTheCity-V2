@@ -8,7 +8,7 @@
 
       <section class="section">
         <h2>1. Introduction</h2>
-        <p>PT of The City is a premier physical therapy and rehabilitation network founded in 2020, operating over 30 neighborhood clinics across New York City. We utilize sophisticated diagnostic methods and evidence-based care to treat patients of all ages, providing a patient-centric, concierge approach to rehabilitation.</p>
+        <p>PT of the City is a premier physical therapy and rehabilitation network founded in 2020, operating over 30 neighborhood clinics across New York City. We utilize sophisticated diagnostic methods and evidence-based care to treat patients of all ages, providing a patient-centric, concierge approach to rehabilitation.</p>
         <p>This Privacy Policy governs our data collection, processing, and retention practices across our digital properties, including our website at <a href="https://www.ptofthecity.com/" target="_blank">https://www.ptofthecity.com/</a>, and our marketing and administrative operations. We safeguard your privacy in strict accordance with the Health Insurance Portability and Accountability Act (HIPAA) and the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA/CPRA).</p>
       </section>
 
@@ -56,7 +56,7 @@
         <p>While we do not show third-party display ads on our website, we utilize tracking technologies for functionality and our own marketing initiatives:</p>
         <ul>
           <li><strong>Google Analytics:</strong> We use Google Analytics with advanced features enabled (ga advertising=true and ga signals=true). This permits cross-device tracking and enhanced demographic data collection for users who enable personalized advertising in their Google accounts.</li>
-          <li><strong>Google Ads Remarketing:</strong> We use remarketing to advertise PT of The City across the internet. Google uses cookies to serve ads based on your past visits to our site.</li>
+          <li><strong>Google Ads Remarketing:</strong> We use remarketing to advertise PT of the City across the internet. Google uses cookies to serve ads based on your past visits to our site.</li>
           <li><strong>Invisible reCAPTCHA:</strong> We deploy Google's Invisible reCAPTCHA to protect our site from spam.</li>
           <li><strong>Managing Preferences:</strong> We honor Global Privacy Control (GPC) signals as valid opt-out requests for targeted advertising and tracking.</li>
         </ul>
@@ -103,7 +103,7 @@
 
       <section class="section">
         <h2>11. International Transfers</h2>
-        <p>PT of The City is domiciled in the United States. However, through global infrastructure providers like Cloudflare, certain technical routing data may temporarily process outside the US. We ensure these vendors are bound by robust agreements and Standard Contractual Clauses (SCCs) to protect your privacy globally.</p>
+        <p>PT of the City is domiciled in the United States. However, through global infrastructure providers like Cloudflare, certain technical routing data may temporarily process outside the US. We ensure these vendors are bound by robust agreements and Standard Contractual Clauses (SCCs) to protect your privacy globally.</p>
       </section>
 
       <section class="section">
@@ -123,7 +123,7 @@
       </section> -->
 
       <div class="gdoc" id="privacy">
-        <p class="gdoc-title"><span class="text-red bold">PT Of The City.PT.PC</span> Privacy Policy for SMS Messaging</p>
+        <p class="gdoc-title"><span class="text-red bold">PT Of The City PT PC</span> Privacy Policy for SMS Messaging</p>
         <p class="gdoc-effective"><strong>Effective Date:</strong> <span class="highlight-yellow">July 16, 2026</span></p>
 
         <p class="gdoc-label bold">Links:</p>
@@ -134,7 +134,7 @@
         </ul>
 
         <p class="gdoc-label bold">Introduction</p>
-        <p>At <span class="text-red">PT Of The City.PT.PC</span>, protecting your privacy is our priority. This Privacy Policy explains how we collect, use, and safeguard your information when you opt into our SMS program. By enrolling, you agree to these terms, which comply with the <strong>2026 Telephone Consumer Protection Act (TCPA), Campaign Registry requirements, and CTIA Best Practices.</strong></p>
+        <p>At <span class="text-red">PT Of The City PT PC</span>, protecting your privacy is our priority. This Privacy Policy explains how we collect, use, and safeguard your information when you opt into our SMS program. By enrolling, you agree to these terms, which comply with the <strong>2026 Telephone Consumer Protection Act (TCPA), Campaign Registry requirements, and CTIA Best Practices.</strong></p>
 
         <ol class="gdoc-numbered">
           <li><strong>Information We Collect</strong>
@@ -151,7 +151,7 @@
               <li>Improve messaging and measure engagement.</li>
             </ul>
           </li>
-          <li><strong>One-to-One Consent Requirement</strong><br>Under the January 2024 FCC ruling, opt-in consent applies solely to PT Of The City.PT.PC. We do not share your consent with third parties or affiliates unless you expressly agree.</li>
+          <li><strong>One-to-One Consent Requirement</strong><br>Under the January 2024 FCC ruling, opt-in consent applies solely to PT Of The City PT PC. We do not share your consent with third parties or affiliates unless you expressly agree.</li>
           <li><strong>Message Frequency &amp; Data Rates</strong><br>The SMS message frequency will vary but will not be more than <span class="highlight-yellow bold">3-5</span> messages per day unless there is a notification event. Message and data rates may apply; check your carrier&rsquo;s terms.</li>
           <li><strong>Opt-Out &amp; HELP Instructions</strong>
             <ul class="gdoc-list">
@@ -190,29 +190,29 @@
       </div>
 
       <div class="gdoc" id="terms">
-        <p class="gdoc-title"><strong>PT Of The City.PT.PC SMS Terms and Conditions</strong></p>
+        <p class="gdoc-title"><strong>PT Of The City PT PC SMS Terms and Conditions</strong></p>
         <p class="gdoc-effective"><strong>Effective Date:</strong> <span class="highlight-yellow">July 16, 2026</span></p>
 
         <p class="gdoc-label bold">Introduction</p>
-        <p>By joining our SMS program provided by <span class="text-red">PT Of The City.PT.PC</span> you agree to receive recurring text messages (notifications, updates, and reminders) on the number you provide, under these Terms that adhere to TCPA (2026) and CTIA Best Practices.</p>
+        <p>By joining our SMS program provided by <span class="text-red">PT Of The City PT PC</span> you agree to receive recurring text messages (notifications, updates, and reminders) on the number you provide, under these Terms that adhere to TCPA (2026) and CTIA Best Practices.</p>
 
         <ol class="gdoc-numbered">
           <li><strong>Opt-In Consent</strong>
-            <p class="gdoc-indent">In accordance with the <strong>2026 TCPA guidelines</strong>, your participation in our SMS service requires explicit <strong>one-to-one consent</strong>. This means that by opting in, you consent to receive messages from PT Of The City.PT.PC only. Consent cannot be shared with other companies or third-party entities without your direct approval.</p>
+            <p class="gdoc-indent">In accordance with the <strong>2026 TCPA guidelines</strong>, your participation in our SMS service requires explicit <strong>one-to-one consent</strong>. This means that by opting in, you consent to receive messages from PT Of The City PT PC only. Consent cannot be shared with other companies or third-party entities without your direct approval.</p>
             <p class="gdoc-indent">To join our SMS program, you may opt in through the following methods, in compliance with the 2026 CTIA Guidelines:</p>
             <ul class="gdoc-list">
               <li><strong>Web Form</strong>: Provide consent by checking a clearly labeled checkbox explicitly stating SMS program enrollment during the opt-in process.</li>
               <li><strong>Verbal Consent</strong>: Offer verbal consent by clearly agreeing to SMS participation after being read a compliant SMS consent disclosure.</li>
               <li><strong>In-Person Paper Form</strong>: Sign or complete a paper intake form that includes a dedicated section with clear language outlining SMS consent.</li>
               <li><strong>E-mail Opt-In:</strong> Provide consent by replying to an email or completing an electronically signed document that includes clear SMS consent language.</li>
-              <li><strong>Keyword Opt-In:</strong> Provide consent by texting a published keyword such as SCHEDULE, RESCHEDULE, or CONFIRM to (718) 658-0888 after being clearly informed that doing so enrolls you in receiving SMS messages from PT Of The City PT PC related to appointment scheduling, appointment confirmations, appointment reminders, clinic updates, and other practice-related communications. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out at any time or HELP for assistance.</li>
+              <li><strong>Keyword Opt-In:</strong> Provide consent by texting a published keyword such as SCHEDULE, RESCHEDULE, or CONFIRM to (718) 648-0888 after being clearly informed that doing so enrolls you in receiving SMS messages from PT Of The City PT PC related to appointment scheduling, appointment confirmations, appointment reminders, clinic updates, and other practice-related communications. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out at any time or HELP for assistance.</li>
             </ul>
           </li>
           <li><strong>Message Frequency</strong><br>You will receive no more than 3-5 messages per day, unless for urgent notifications. Standard carrier rates apply.</li>
           <li><strong>Opt-Out Process</strong><br>Reply &ldquo;<strong>STOP</strong>&rdquo; any time to end messages; &ldquo;<strong>HELP</strong>&rdquo; to receive support instructions; or contact <strong>info@ptofthecity.com</strong> / <strong>(718) 648-0888</strong>.</li>
           <li><strong>Terms of Consent</strong><br>Your consent is voluntary and not a condition of purchase. You may receive informational messages as described at opt-in.</li>
           <li><strong>Privacy Policy</strong><br>Your mobile number and interaction data are governed by our Privacy Policy: <a href="https://www.ptofthecity.com/privacy-policy">https://www.ptofthecity.com/privacy-policy</a>. Data is used solely for SMS delivery purposes.</li>
-          <li><strong>Message &amp; Data Rates</strong><br>Standard rates may apply per your carrier plan. PT Of The City.PT.PC is not liable for carrier charges.</li>
+          <li><strong>Message &amp; Data Rates</strong><br>Standard rates may apply per your carrier plan. PT Of The City PT PC is not liable for carrier charges.</li>
           <li><strong>Record-Keeping &amp; Compliance</strong><br>We maintain detailed logs of opt-ins/opt-outs (dates, times, methods) to satisfy TCPA 2026 proof-of-consent requirements.</li>
           <li><strong>Changes to Terms</strong><br>We reserve the right to update these Terms. Significant changes will be sent via SMS or posted online. Continued participation implies acceptance.</li>
           <li><strong>Disclaimers &amp; Liability</strong><br>Message delivery depends on carrier networks; we cannot guarantee uninterrupted service or delivery times.</li>
@@ -234,9 +234,9 @@
 
 <script setup>
 useHead({
-  title: 'Privacy Policy & Notice of Privacy Practices | PT of The City',
+  title: 'Privacy Policy & Notice of Privacy Practices | PT of the City',
   meta: [
-    { name: 'description', content: 'Read PT of The City\'s Privacy Policy and Notice of Privacy Practices, including HIPAA compliance, data collection, SMS terms, and your privacy rights.' }
+    { name: 'description', content: 'Read PT of the City\'s Privacy Policy and Notice of Privacy Practices, including HIPAA compliance, data collection, SMS terms, and your privacy rights.' }
   ]
 })
 </script>

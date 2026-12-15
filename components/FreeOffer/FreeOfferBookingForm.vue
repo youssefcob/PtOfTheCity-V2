@@ -5,7 +5,7 @@ import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue';
 
 const { data: clinics } = await useFetch<Clinic[]>(`${useUrl()}/clinic`);
 
-const offers = ['Free Check-up Session', 'Free Pelvic Floor Screening'];
+const offers = ['Free Initial Consultation', 'Free Pelvic Floor Screening'];
 
 const form = reactive({
   name: '',
@@ -14,7 +14,7 @@ const form = reactive({
   dob: '',
   zipCode: '',
   clinicId: '' as number | '',
-  offer: 'Free Check-up Session',
+  offer: 'Free Initial Consultation',
   date: '',
 });
 
@@ -277,7 +277,7 @@ async function submitForm() {
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          HIPAA Compliant &amp; Secured. Your healthcare privacy is strictly protected under high industry standard protocols.
+          HIPAA-Compliant &amp; Secured. Your healthcare privacy is strictly protected under high industry standard protocols.
         </p>
       </form>
     </div>

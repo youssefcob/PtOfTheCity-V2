@@ -254,7 +254,7 @@ function resetForm() {
                   <rect x="4" y="11" width="16" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                 </svg>
-                <p>Your information is fully encrypted and HIPAA compliant.</p>
+                <p>Your information is fully encrypted and HIPAA-compliant.</p>
               </div>
             </div>
           </div>

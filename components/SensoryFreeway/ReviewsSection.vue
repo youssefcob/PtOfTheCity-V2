@@ -33,7 +33,7 @@ withDefaults(
         role: 'Parent of Sofia (Age 6, Speech client)',
       },
       {
-        text: 'Incredibly warm and professional team. Being backed by PT of The City gives us extra confidence in their deep expertise, and they accept our insurance seamlessly.',
+        text: 'Incredibly warm and professional team. Being backed by PT of the City gives us extra confidence in their deep expertise, and they accept our insurance seamlessly.',
         name: 'Aisha N.',
         role: 'Parent of Liam (Age 8, PT & OT client)',
       },

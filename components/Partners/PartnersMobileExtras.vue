@@ -10,7 +10,6 @@ const benefits = [
 ];
 
 const contacts = [
-  { id: 'phone_1', icon: 'phone', value: '(212) 555-0100', href: 'tel:+12125550100' },
   { id: 'phone_2', icon: 'phone', value: '(718) 648-0888', href: 'tel:+17186480888' },
   { id: 'email', icon: 'mail', value: 'Referral@ptoc.com', href: 'mailto:Referral@ptoc.com' },
 ];

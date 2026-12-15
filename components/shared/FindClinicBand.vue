@@ -32,13 +32,13 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
         tag="p"
         class="body"
         :content-key="ck('body')"
-        default="Explore PT of The City's network of 33 locations across Manhattan, Brooklyn, Queens, and the Bronx, bringing quality rehabilitation care closer to the communities we serve."
+        default="Explore PT of the City's network of 33 locations across Manhattan, Brooklyn, Queens, and the Bronx, bringing quality rehabilitation care closer to the communities we serve."
       />
       <NuxtLink :to="to" class="link">
         <EditableText
           tag="span"
           :content-key="ck('link_label')"
-          default="View All clinics" 
+          default="View All Clinics" 
         />
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

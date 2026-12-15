@@ -32,7 +32,7 @@ const ck = (s: string) => `${props.contentKey}.${s}`;
       tag="p"
       class="body"
       :content-key="ck('body')"
-      default="PT of The City is an official member of the Mount Sinai Trusted Rehabilitation Provider Network at select locations. This affiliation recognizes our advanced clinical excellence and aligns our care pathways with Mount Sinai's trusted network standards to ensure optimal patient outcomes."
+      default="PT of the City is an official member of the Mount Sinai Trusted Rehabilitation Provider Network at select locations. This affiliation recognizes our advanced clinical excellence and aligns our care pathways with Mount Sinai's trusted network standards to ensure optimal patient outcomes."
     />
   </section>
 </template>

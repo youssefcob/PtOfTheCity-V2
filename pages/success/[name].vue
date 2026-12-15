@@ -19,14 +19,14 @@ const route = useRoute();
 const successCopy = {
   booking: {
     title: 'Reservation Request Successfully Submitted!',
-    subtitle: 'Thank you for submitting your request. You are in safe hands with PT of The City Physical Therapy.',
+    subtitle: 'Thank you for submitting your request. You are in safe hands with PT of the City Physical Therapy.',
     nextSteps: 'One of our patient care coordinators will contact you within 30 minutes during our working hours (7 AM - 7 PM). Your prompt response will help us provide you with the best possible service and ensure we secure the appointment time that works best for you.',
     seoTitle: 'Request Received | PT of the City',
     seoDescription: 'Your appointment request has been received. A member of our team will be in touch shortly.',
   },
   crunch: {
     title: 'Your Member Perk Is Secured!',
-    subtitle: 'Thank you for claiming your complimentary PT assessment. You are in safe hands with PT of The City Physical Therapy.',
+    subtitle: 'Thank you for claiming your complimentary PT assessment. You are in safe hands with PT of the City Physical Therapy.',
     nextSteps: 'One of our patient care coordinators will reach out to verify your Crunch membership and answer any questions. Your assessment stays on standby, so you can book it whenever you need it.',
     seoTitle: 'Member Perk Claimed | PT of the City',
     seoDescription: 'Your Crunch member perk has been claimed. A member of our team will be in touch shortly.',

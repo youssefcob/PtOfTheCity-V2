@@ -55,7 +55,7 @@ const expanded = reactive<Record<string, boolean>>({});
     <div class="locations__header">
       <h2 class="locations__title">Redeem your perk at any of our {{ clinicCount }} NYC clinics</h2>
       <p class="locations__text">
-        We bring top-tier physical therapy right to your neighborhood. Find your closest PT of The City location below:
+        We bring top-tier physical therapy right to your neighborhood. Find your closest PT of the City location below:
       </p>
     </div>
 

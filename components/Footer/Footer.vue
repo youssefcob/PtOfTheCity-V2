@@ -107,7 +107,7 @@ async function subscribe() {
 
       <div class="cta-col">
         <NuxtLink to="/booking" class="book-btn" aria-label="Request an appointment">
-          <EditableText tag="span" content-key="global.footer.request_appointment" default="Request appointment" />
+          <EditableText tag="span" content-key="global.footer.request_appointment" default="Request Appointment" />
         </NuxtLink>
       </div>
     </div>

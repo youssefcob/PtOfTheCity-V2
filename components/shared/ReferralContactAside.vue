@@ -13,7 +13,7 @@ const asideImg = (width: number) => useImg('careers', width);
   <div class="contact-aside">
     <div class="aside-photo">
       <EditableImage :content-key="`${pageKey}.form.aside_image`" :default-src="asideImg(600)" loading="lazy"
-        default-alt="A PT of the City physical therapist caring for a patient" />
+        default-alt="Physical therapy session at a PT of the City clinic" />
     </div>
 
     <div class="contact-info">

@@ -23,11 +23,11 @@ const year = new Date().getFullYear();
       Exclusive offer valid only for active members of Crunch Fitness Inwood. Must provide a valid Crunch Membership ID
       upon registration. The complimentary physical therapy assessment is a one-time offer per member, holds no cash
       value, and cannot be combined with other promotions. Spots are limited and subject to clinic availability. By
-      submitting this form, you consent to be contacted by PT of The City via email or phone regarding your assessment
+      submitting this form, you consent to be contacted by PT of the City via email or phone regarding your assessment
       and future treatments. Your membership status will be verified prior to your appointment.
     </p>
 
-    <p class="crunch-footer__copyright">Copyright {{ year }} PT of The City. All Rights Reserved.</p>
+    <p class="crunch-footer__copyright">Copyright {{ year }} PT of the City. All Rights Reserved.</p>
   </footer>
 </template>
 

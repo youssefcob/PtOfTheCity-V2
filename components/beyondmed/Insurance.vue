@@ -9,7 +9,7 @@
       <div class="insurance__left">
         <p class="bm-sub">
           Your Beyond Med discount is applied on top of your eligible insurance coverage.
-          PT of The City works with leading providers to help reduce your out-of-pocket
+          PT of the City works with leading providers to help reduce your out-of-pocket
           costs as much as possible.
         </p>
 

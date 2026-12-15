@@ -55,6 +55,7 @@ const NETWORK_LOGO =
           content-key="free_offer.hero.heading_1"
           default="Hospital-grade physical therapy."
         />
+        {{ ' ' }}
         <EditableText
           tag="span"
           class="line"
