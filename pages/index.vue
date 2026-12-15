@@ -135,9 +135,11 @@ useHead({
               },
             ],
             sameAs: [
-              "https://www.facebook.com/PTofTheCity",
-              "https://www.instagram.com/pt_city/",
-              "https://www.linkedin.com/company/pt-of-the-city/",
+              "https://facebook.com/ptofthecity",
+              "https://instagram.com/ptofthecity/",
+              "https://linkedin.com/company/ptofthecity/",
+              "https://tiktok.com/@ptofthecity",
+              "https://youtube.com/@pt_ofTheCity",
             ],
           },
 

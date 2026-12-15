@@ -37,11 +37,11 @@ const companyLinks: FooterLink[] = [
 
 // Same profiles the previous site's footer linked to.
 const socialLinks = [
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/PTofTheCity' },
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/pt_city/' },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/pt-of-the-city/' },
-  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@PTOfTheCity-r2q' },
-  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@ptofthecity' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://facebook.com/ptofthecity' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/ptofthecity/' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/company/ptofthecity/' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/@pt_ofTheCity' },
+  { label: 'TikTok', icon: 'tiktok', href: 'https://tiktok.com/@ptofthecity' },
 ];
 
 // Stable content key derived from the link's own destination rather than its
