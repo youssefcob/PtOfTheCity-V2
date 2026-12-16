@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  
+import EditableText from '~/components/Admin/EditableText.vue';
 
   const insurancePlans = [
   "Medicare",
@@ -38,11 +38,14 @@ const totalPages = computed(() =>
   Math.ceil(insurancePlans.length / pageSize.value),
 );
 
+// Each plan keeps its list position so its CMS key stays the same on every page.
+const indexedPlans = insurancePlans.map((name, index) => ({ name, index }));
+
 const visiblePlans = computed(() => {
-  if (!isMobile.value) return insurancePlans;
+  if (!isMobile.value) return indexedPlans;
 
   const start = currentPage.value * pageSize.value;
-  return insurancePlans.slice(start, start + pageSize.value);
+  return indexedPlans.slice(start, start + pageSize.value);
 });
 
 const showPreviousPlans = () => {
@@ -61,8 +64,7 @@ const showNextPlans = () => {
 <template>
   <section class="telehealth-section coverage-section">
     <div class="section-header">
-      <h2>Coverage</h2>
-      
+      <EditableText tag="h2" content-key="teletherapy.coverage.title" default="Coverage" />
     </div>
 
     <div class="coverage-grid">
@@ -75,7 +77,7 @@ const showNextPlans = () => {
 <path d="M27 36L33 42L45 30" stroke="#103535" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
             </span>
-            <h3>Insurance Plans</h3>
+            <EditableText tag="h3" content-key="teletherapy.coverage.insurance_title" default="Insurance Plans" />
           </div>
 
           <div class="nav-buttons">
@@ -117,8 +119,8 @@ const showNextPlans = () => {
         </div>
 
         <div class="plans-grid">
-          <div v-for="plan in visiblePlans" :key="plan" class="plan-pill">
-            {{ plan }}
+          <div v-for="plan in visiblePlans" :key="plan.index" class="plan-pill">
+            <EditableText tag="span" :content-key="`teletherapy.coverage.plan_${plan.index + 1}`" :default="plan.name" />
           </div>
         </div>
 
@@ -136,16 +138,16 @@ const showNextPlans = () => {
 <path d="M36 54V18" stroke="#103535" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
           </span>
-          <h3>Self-Pay Rates</h3>
+          <EditableText tag="h3" content-key="teletherapy.coverage.self_pay_title" default="Self-Pay Rates" />
         </div>
 
         <div class="self-pay-content">
-          <p>Starts from</p>
-          <strong>50$</strong>
+          <EditableText tag="p" content-key="teletherapy.coverage.self_pay_prefix" default="Starts from" />
+          <EditableText tag="span" class="price" content-key="teletherapy.coverage.self_pay_price" default="$50" />
         </div>
 
         <NuxtLink to="/teletherapy/booking" class="btn cta coverage-btn">
-          Self-pay request
+          <EditableText tag="span" content-key="teletherapy.coverage.self_pay_cta" default="Self-Pay Request" />
         </NuxtLink>
       </article>
     </div>
@@ -320,7 +322,9 @@ const showNextPlans = () => {
     line-height: 1.2;
   }
 
-  strong {
+  // two classes so it outranks the global bare-span rule
+  .price.cms-editable-text {
+    display: block;
     color: #12363f;
     font-size: clamp(4.2rem, 6vw, 5.6rem);
     line-height: 1;

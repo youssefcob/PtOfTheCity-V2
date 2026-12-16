@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import EditableText from '~/components/Admin/EditableText.vue';
 
 const trustPoints = [
-  "Licensed therapist",
-  "HIPPA Secured",
-  "IN-Network options",
+  { id: 'licensed', label: 'Licensed Therapists' },
+  { id: 'hipaa', label: 'HIPAA Secured' },
+  { id: 'in_network', label: 'In-Network Options' },
 ];
 
 const isMobile = ref(false);
@@ -25,17 +26,13 @@ onBeforeUnmount(() => {
 <template>
   <section class="telehealth-hero">
     <div :class="['hero-card', { 'mobile-end': isMobile }]">
-      <h1>Teletherapy Services</h1>
-      <p>
-        PT&nbsp;of&nbsp;The&nbsp;City offers virtual physical and occupational
-        therapy in NYC, providing personalized treatment, guided exercises, and
-        progress monitoring through live video sessions from the comfort of
-        your home.
-      </p>
+      <EditableText tag="h1" content-key="teletherapy.hero.title" default="Teletherapy Services" />
+      <EditableText tag="p" content-key="teletherapy.hero.description"
+        default="PT of the City offers virtual physical and occupational therapy in NYC, providing personalized treatment, guided exercises, and progress monitoring through live video sessions from the comfort of your home." />
 
       <div class="hero-actions">
         <NuxtLink to="/teletherapy/booking" class="btn cta action-btn">
-          Request Appointment
+          <EditableText tag="span" content-key="teletherapy.hero.cta_label" default="Request Appointment" />
         </NuxtLink>
         <!-- <NuxtLink to="/#Insurance" class="btn secondary-btn action-btn">
           Verify Insurance
@@ -44,10 +41,10 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="!isMobile" class="trust-bar">
-      <div v-for="item in trustPoints" :key="item" class="trust-pill">
+      <div v-for="item in trustPoints" :key="item.id" class="trust-pill">
         <span class="trust-icon">
           <svg
-            v-if="item === 'Licensed therapist'"
+            v-if="item.id === 'licensed'"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -69,7 +66,7 @@ onBeforeUnmount(() => {
           </svg>
 
           <svg
-            v-else-if="item === 'HIPPA Secured'"
+            v-else-if="item.id === 'hipaa'"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -119,16 +116,16 @@ onBeforeUnmount(() => {
             <circle cx="12" cy="15.5" r="0.8" fill="currentColor" />
           </svg>
         </span>
-        <span>{{ item }}</span>
+        <EditableText tag="span" :content-key="`teletherapy.hero.trust_${item.id}`" :default="item.label" />
       </div>
     </div>
   </section>
 
   <div v-if="isMobile" class="trust-bar mobile-trust-bar">
-    <div v-for="item in trustPoints" :key="item" class="trust-pill">
+    <div v-for="item in trustPoints" :key="item.id" class="trust-pill">
       <span class="trust-icon">
         <svg
-          v-if="item === 'Licensed therapist'"
+          v-if="item.id === 'licensed'"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
@@ -150,7 +147,7 @@ onBeforeUnmount(() => {
         </svg>
 
         <svg
-          v-else-if="item === 'HIPPA Secured'"
+          v-else-if="item.id === 'hipaa'"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
@@ -200,7 +197,7 @@ onBeforeUnmount(() => {
           <circle cx="12" cy="15.5" r="0.8" fill="currentColor" />
         </svg>
       </span>
-      <span>{{ item }}</span>
+      <EditableText tag="span" :content-key="`teletherapy.hero.trust_${item.id}`" :default="item.label" />
     </div>
   </div>
 </template>

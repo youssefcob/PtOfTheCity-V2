@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import EditableText from '~/components/Admin/EditableText.vue';
+import EditableImage from '~/components/Admin/EditableImage.vue';
 
 const serviceGroups = [
   {
+    id: "movement",
     title: "Movement & Sports",
     image: "/images/telehealth/service-01.png",
     alt: "Physical therapy for sports and movement recovery",
@@ -12,6 +15,7 @@ const serviceGroups = [
     ],
   },
   {
+    id: "orthopedic",
     title: "Orthopedic & Physical Conditions",
     image: "/images/telehealth/service-02.png",
     alt: "Orthopedic rehabilitation treatment",
@@ -22,6 +26,7 @@ const serviceGroups = [
     ],
   },
   {
+    id: "neurological",
     title: "Neurological Care",
     image: "/images/telehealth/service-03.png",
     alt: "Neurological rehabilitation care",
@@ -31,6 +36,7 @@ const serviceGroups = [
     ],
   },
   // {
+  //   id: "specialized",
   //   title: "Specialized Care",
   //   image: "/images/telehealth/service-04.png",
   //   alt: "Specialized pediatric rehabilitation care",
@@ -41,25 +47,25 @@ const serviceGroups = [
 
 <template>
   <section class="telehealth-section telehealth-services">
-    <h2>Our Services</h2>
+    <EditableText tag="h2" content-key="teletherapy.services.title" default="Our Services" />
 
     <div class="services-grid">
       <article
         v-for="group in serviceGroups"
-        :key="group.title"
+        :key="group.id"
         class="service-card"
       >
         <div class="service-image-wrap">
-          <img :src="group.image" :alt="group.alt" />
+          <EditableImage :content-key="`teletherapy.services.${group.id}.image`" :default-src="group.image"
+            :default-alt="group.alt" :width="800" :height="500" />
         </div>
 
         <div class="service-content">
-          <h3>{{ group.title }}</h3>
+          <EditableText tag="h3" :content-key="`teletherapy.services.${group.id}.title`" :default="group.title" />
 
           <div class="service-tags">
-            <span v-for="tag in group.tags" :key="tag" class="service-tag">
-              {{ tag }}
-            </span>
+            <EditableText v-for="(tag, i) in group.tags" :key="i" tag="span" class="service-tag"
+              :content-key="`teletherapy.services.${group.id}.tag_${i + 1}`" :default="tag" />
           </div>
         </div>
       </article>
@@ -115,7 +121,7 @@ const serviceGroups = [
   border-radius: 1.5rem;
   min-height: 20rem;
 
-  img {
+  :deep(img) {
     width: 100%;
     max-height: 20rem;
     object-fit: cover;

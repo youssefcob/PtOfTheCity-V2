@@ -1,68 +1,72 @@
 <script setup lang="ts">
+import EditableText from '~/components/Admin/EditableText.vue';
 
-// s
+// Answers may use a little HTML (<p>, <ul>, <li>, <strong>); EditableText
+// renders it. Each FAQ keeps a fixed id so its CMS keys never move.
 const faqs = [
   {
+    id: "what_is",
     question: "What is Virtual Physical Therapy in NYC?",
     answer:
       "Virtual Physical Therapy NYC allows you to receive treatment from a licensed physical therapist through secure video sessions. You can get expert care, guided exercises, and recovery plans all from the comfort of your home.",
   },
   {
+    id: "same_day",
     question: "How do I book a same-day virtual PT appointment in NYC?",
     answer:
       "You can easily book online through our website. Choose your preferred time, and in many cases, same-day appointments are available for immediate care.",
   },
   {
+    id: "insurance",
     question: "Does Teletherapy PT NYC accept insurance?",
     answer:
       "Yes, we accept most major insurance plans as well as self-pay options. You can use the Check Eligibility button to verify your coverage instantly.",
   },
   {
+    id: "effective",
     question: "Is Virtual Physical Therapy as effective as in-person sessions?",
     answer:
       "Yes. Studies show that teletherapy physical therapy can be just as effective for many conditions, especially for pain relief, post-surgery rehab, and mobility improvement.",
   },
   {
+    id: "length",
     question: "How long is a virtual physical therapy session?",
     answer:
       "Sessions typically last 30 to 60 minutes, depending on your condition and treatment plan.",
   },
   {
+    id: "after_first",
     question: "What happens after my first session?",
     answer:
       "Your therapist will assess your condition, create a personalized treatment plan, guide you through exercises, and schedule follow-up sessions if needed.",
   },
   {
+    id: "secure",
     question: "Is my information secure during teletherapy sessions?",
     answer:
       "Yes. All sessions are conducted through HIPAA-compliant secure platforms to protect your privacy.",
   },
   {
-    question:"What should I expect after booking my Teletherapy session?",
-    answer:`
-    - Digital Intake Form: You will receive an email from @ptofthecity.com shortly. Please complete this digital form before your session so your therapist can review your medical history.
-
-- Digital Invoice: A separate email from @ptofthecity.com will be sent containing your digital invoice. You can securely pay your service fee online through this link prior to your visit.
-
-- Session Preparations: You will receive a guide to help you set up your home "clinic". This includes a checklist of household items you can use as gym alternatives and steps to optimize your tech setup.
-    `
+    id: "after_booking",
+    question: "What should I expect after booking my Teletherapy session?",
+    answer: `<ul>
+<li>Digital Intake Form: You will receive an email from @ptofthecity.com shortly. Please complete this digital form before your session so your therapist can review your medical history.</li>
+<li>Digital Invoice: A separate email from @ptofthecity.com will be sent containing your digital invoice. You can securely pay your service fee online through this link prior to your visit.</li>
+<li>Session Preparations: You will receive a guide to help you set up your home "clinic". This includes a checklist of household items you can use as gym alternatives and steps to optimize your tech setup.</li>
+</ul>`,
   },
   {
-    question:" How do I prepare my home for a Teletherapy session?",
-    answer:`
-    To get the most out of your visit, please follow these preparation steps:
-
-- Clear Your Space: Ensure you have a clear 6x8 ft area free of rugs or trip hazards.
-
-- Optimize Your Tech: Use a laptop or tablet if possible, and wear headphones/earbuds to prevent echoes and maintain privacy.
-
-- Check Your Lighting: Ensure your light source is in front of you so the therapist can clearly see your movements.
-
-- Gather "Equipment": You don't need a professional gym; common items like canned goods (for weights), a broomstick (for mobility), or a sturdy water bottle (for rolling) work perfectly.
-
-- Safety First: If you have known balance issues, please ensure your "Safety Person" is present in the room with you.`
-  }
-
+    id: "prepare_home",
+    question: "How do I prepare my home for a Teletherapy session?",
+    answer: `<p>To get the most out of your visit, please follow these preparation steps:</p>
+<ul>
+<li>Clear Your Space: Ensure you have a clear 6x8 ft area free of rugs or trip hazards.</li>
+<li>Optimize Your Tech: Use a laptop or tablet if possible, and wear headphones/earbuds to prevent echoes and maintain privacy.</li>
+<li>Check Your Lighting: Ensure your light source is in front of you so the therapist can clearly see your movements.</li>
+<li>Gather "Equipment": You don't need a professional gym; common items like canned goods (for weights), a broomstick (for mobility), or a sturdy water bottle (for rolling) work perfectly.</li>
+<li>Safety First: If you have known balance issues, please ensure your "Safety Person" is present in the room with you.</li>
+</ul>`,
+  },
 ];
 
 const openIndex = ref(0);
@@ -71,39 +75,17 @@ const toggleFaq = (index: number) => {
   openIndex.value = openIndex.value === index ? -1 : index;
 };
 
-const formatAnswer = (answer: string) => {
-  const lines = answer
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  const paragraphs: string[] = [];
-  const bullets: string[] = [];
-
-  lines.forEach((line) => {
-    if (line.startsWith("-")) {
-      bullets.push(line.replace(/^-+\s*/, ""));
-    } else {
-      paragraphs.push(line);
-    }
-  });
-
-  return {
-    paragraphs,
-    bullets,
-  };
-};
 </script>
 
 <template>
   <section class="telehealth-section faq-section">
     <div class="faq-shell">
-      <h2>FAQs</h2>
+      <EditableText tag="h2" content-key="teletherapy.faq.title" default="FAQs" />
 
       <div class="faq-list">
         <article
           v-for="(faq, index) in faqs"
-          :key="faq.question"
+          :key="faq.id"
           :class="['faq-item', { open: openIndex === index }]"
         >
           <button
@@ -136,19 +118,11 @@ const formatAnswer = (answer: string) => {
                 />
               </svg>
             </span>
-            <span class="faq-question">{{ faq.question }}</span>
+            <EditableText tag="span" class="faq-question" :content-key="`teletherapy.faq.${faq.id}.question`" :default="faq.question" />
           </button>
 
           <div v-if="openIndex === index" class="faq-answer">
-            <template v-for="paragraph in formatAnswer(faq.answer).paragraphs" :key="paragraph">
-              <p>{{ paragraph }}</p>
-            </template>
-
-            <ul v-if="formatAnswer(faq.answer).bullets.length" class="faq-bullets">
-              <li v-for="bullet in formatAnswer(faq.answer).bullets" :key="bullet">
-                {{ bullet }}
-              </li>
-            </ul>
+            <EditableText tag="p" :content-key="`teletherapy.faq.${faq.id}.answer`" :default="faq.answer" />
           </div>
         </article>
       </div>
@@ -237,7 +211,10 @@ const formatAnswer = (answer: string) => {
 .faq-answer {
   padding: 0 0.85rem 0.85rem 2.05rem;
 
-  p {
+  // Answers with HTML render as a <div> whose children come from innerHTML,
+  // so they need :deep() to pick up these rules.
+  p,
+  :deep(p) {
     color: #18383f;
     font-size: 1rem;
     line-height: 1.45;
@@ -246,12 +223,13 @@ const formatAnswer = (answer: string) => {
     margin-bottom: 0.75rem;
   }
 
-  p:last-child {
+  p:last-child,
+  :deep(p:last-child) {
     margin-bottom: 0;
   }
 }
 
-.faq-bullets {
+.faq-answer :deep(ul) {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
@@ -259,7 +237,7 @@ const formatAnswer = (answer: string) => {
   padding-left: 1.1rem;
   max-width: 48rem;
 
-  li {
+  :deep(li) {
     color: #18383f;
     font-size: 1rem;
     line-height: 1.6;

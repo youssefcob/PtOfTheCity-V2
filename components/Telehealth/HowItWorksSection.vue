@@ -1,24 +1,30 @@
 <script setup lang="ts">
+import EditableText from '~/components/Admin/EditableText.vue';
+import EditableImage from '~/components/Admin/EditableImage.vue';
 
 const steps = [
   {
     number: "1",
+    id: "book",
     title: "Book Online",
     accent: true,
     icon: "calendar",
   },
   {
     number: "2",
+    id: "join",
     title: "Join your session",
     icon: "video",
   },
   {
     number: "3",
+    id: "plan",
     title: "Get your plan",
     icon: "clipboard",
   },
   {
     number: "4",
+    id: "recover",
     title: "Recover At Home",
     icon: "recovery",
   },
@@ -28,11 +34,9 @@ const steps = [
 <template>
   <section class="telehealth-section telehealth-flow">
     <div class="section-header">
-      <h2>How it works</h2>
-      <p>
-        PT of the city connects you with the best physical and occupational
-        therapists online,
-      </p>
+      <EditableText tag="h2" content-key="teletherapy.how.title" default="How It Works" />
+      <EditableText tag="p" content-key="teletherapy.how.description"
+        default="PT of the City connects you with the best physical and occupational therapists online." />
     </div>
 
     <div class="steps-grid">
@@ -137,24 +141,21 @@ const steps = [
           </svg>
         </span>
 
-        <h3>{{ step.title }}</h3>
+        <EditableText tag="h3" :content-key="`teletherapy.how.${step.id}_title`" :default="step.title" />
       </article>
     </div>
 
     <div class="why-grid">
       <div class="why-copy">
-        <h2>Why Teletherapy</h2>
-        <span class="subhead">Life in NYC is busy</span>
-        <p>
-          Teletherapy offers a convenient and efficient way to access healthcare
-          from the comfort of your home. It saves you time by eliminating travel
-          and waiting room delays, making it easier to fit medical appointments
-          into your busy schedule.
-        </p>
+        <EditableText tag="h2" content-key="teletherapy.why.title" default="Why Teletherapy" />
+        <EditableText tag="span" class="subhead" content-key="teletherapy.why.subhead" default="Life in NYC is busy" />
+        <EditableText tag="p" content-key="teletherapy.why.body"
+          default="Teletherapy offers a convenient and efficient way to access healthcare from the comfort of your home. It saves you time by eliminating travel and waiting room delays, making it easier to fit medical appointments into your busy schedule." />
       </div>
 
       <div class="why-image-wrap">
-        <img src="/images/telehealth/how-it-works.png" alt="Woman attending a Teletherapy therapy session from home" />
+        <EditableImage content-key="teletherapy.why.image" default-src="/images/telehealth/how-it-works.png"
+          default-alt="Woman attending a teletherapy session from home" :width="900" :height="700" />
       </div>
     </div>
   </section>
@@ -302,7 +303,11 @@ const steps = [
   min-height: 20rem;
   box-shadow: 0 18px 40px rgba(35, 102, 129, 0.12);
 
-  img {
+  :deep(.cms-editable-image) {
+    height: 100%;
+  }
+
+  :deep(img) {
     width: 100%;
     height: 100%;
     min-height: 20rem;
