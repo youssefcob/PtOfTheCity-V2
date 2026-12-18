@@ -13,7 +13,9 @@ export default defineNuxtConfig({
     head: {
       title: "PT of the City - NYC's top rated physical therapy clinics",
       meta: [
-        { name: "google-site-verification", content: "S4jFKloqaY1mQkmIp7P9wCNj54n6w9s5ew2OjK6mlMg" }
+        { name: "google-site-verification", content: "S4jFKloqaY1mQkmIp7P9wCNj54n6w9s5ew2OjK6mlMg" },
+        // ChatGPT (OpenAI) business profile verification
+        { name: "business-profile-verification", content: "WH_aaaGvzFA4j8NcZ97iGT3XsLiTk65ISqeqhBAqtXg" }
       ],
       link: [
         { rel: 'preconnect', href: 'https://api.fontshare.com' },
