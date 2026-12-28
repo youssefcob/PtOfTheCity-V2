@@ -5,16 +5,23 @@ import Http from '~/mixins/Http';
 import validation from '~/mixins/Validation';
 import InputField from '~/sharedComponents/InputField.vue';
 import DropDownResponsive from '~/sharedComponents/DropDownResponsive.vue';
+import ClinicsDropdown from '~/sharedComponents/ClinicsDropdown.vue';
 import Loading from '~/sharedComponents/Loading.vue';
 import TermsCheckbox from '~/sharedComponents/TermsCheckbox.vue';
 import EditableText from '~/components/Admin/EditableText.vue';
-import type { Insurance } from '~/types/types';
+import type { Clinic, Insurance } from '~/types/types';
 
 const isLoading: Ref<boolean> = ref(false);
 const toast = useToast();
 
 const homepageData = inject('homepageData') as Ref<{ insurances: Insurance[] }>;
 const insurancesList = computed(() => homepageData.value?.insurances.map((insurance) => insurance.title) || []);
+
+// /web/home only has clinic counts per borough, so the picker needs its own list.
+const { data: clinicsByBorough } = useFetch<Record<string, Clinic[]>>(`${useUrl()}/web/clinics`);
+const clinics = computed(() => Object.values(clinicsByBorough.value || {}).flat());
+
+const CONTACT_TIMES = ['Morning (8am–12pm)', 'Afternoon (12pm–5pm)', 'Evening (5pm–8pm)'];
 
 const form = reactive({
   firstName: '',
@@ -25,6 +32,8 @@ const form = reactive({
   memberId: '',
   gender: '',
   dob: '',
+  clinicId: '',
+  preferredTime: '',
   medicareId: '',
   medicaidId: '',
 });
@@ -38,13 +47,15 @@ const formValidation = computed(() => ({
   memberId: { rules: ['required'] },
   gender: { rules: ['required', { dropdown: ['Male', 'Female', 'Other', 'Prefer not to say'] }], message: { required: 'Gender Is Required', dropdown: 'Please Pick A Valid Gender' } },
   dob: { rules: ['required', 'date:past', 'min:10'], message: { required: 'Date Of Birth Is Required', date: 'Date Of Birth Must Be Valid And In The Past', min: 'Date Of Birth Must Be In The Format MM-DD-YYYY' } },
+  clinicId: { rules: ['required'], message: { required: 'Clinic Is Required' } },
+  preferredTime: { rules: ['required', { dropdown: CONTACT_TIMES }], message: { required: 'Preferred Time Of Contact Is Required', dropdown: 'Please Pick A Valid Time Of Contact' } },
   medicareId: { rules: [] },
   medicaidId: { rules: [] },
 }));
 
 const formErrors = reactive({
   firstName: false, lastName: false, phone: false, email: false, insurance: false,
-  memberId: false, gender: false, dob: false, medicareId: false, medicaidId: false,
+  memberId: false, gender: false, dob: false, clinicId: false, preferredTime: false, medicareId: false, medicaidId: false,
 });
 
 const validate = () => {
@@ -73,6 +84,8 @@ const modifyForm = () => {
   formData.append('gender', form.gender);
   // the form collects MM-DD-YYYY, the API expects YYYY-MM-DD
   formData.append('dob', form.dob.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$1-$2'));
+  formData.append('clinic_id', form.clinicId);
+  formData.append('preferred_time', form.preferredTime);
   if (form.medicareId) formData.append('medicare_id', form.medicareId);
   if (form.medicaidId) formData.append('medicaid_id', form.medicaidId);
   return formData;
@@ -137,6 +150,10 @@ const submit = async () => {
           :error="formErrors.gender" />
         <InputField cta label="Date of Birth" placeHolder="12-12-1998" mask="##-##-####" id="dob" required date
           minYear="-100" maxYear="+10" @input="form.dob = $event" :error="formErrors.dob" />
+        <ClinicsDropdown label="Preferred Clinic" placeHolder="Select a clinic" id="clinic" required :list="clinics"
+          @input="form.clinicId = String($event)" :error="formErrors.clinicId" />
+        <DropDownResponsive cta label="Preferred Time of Contact" placeHolder="Select a time" id="preferredTime" required
+          :list="CONTACT_TIMES" @input="form.preferredTime = $event" :error="formErrors.preferredTime" />
         <InputField cta label="Medicare ID" placeHolder="000000" id="medicareId" @input="form.medicareId = $event" />
         <InputField cta label="Medicaid ID" placeHolder="000000" id="medicaidId" @input="form.medicaidId = $event" />
       </div>
