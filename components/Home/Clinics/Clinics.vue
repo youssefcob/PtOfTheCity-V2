@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted } from 'vue';
 import EditableText from '~/components/Admin/EditableText.vue';
+import FlowBackground from '~/components/shared/FlowBackground.vue';
 
 const ClinicsMap = defineAsyncComponent(() => import('~/sharedComponents/Map.vue'));
 
@@ -42,7 +43,7 @@ onMounted(() => {
 
 <template>
     <section class="locations">
-        <img class="texture" src="/images/home/texture-pattern.webp" alt="" aria-hidden="true" />
+        <FlowBackground />
 
         <div class="intro">
             <EditableText tag="p" class="overline" content-key="home.clinics.overline" default="Locations" />
@@ -103,16 +104,6 @@ onMounted(() => {
     @media screen and (max-width: 900px) {
         padding: 2.5rem 1.5rem;
     }
-}
-
-.texture {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.12;
-    pointer-events: none;
 }
 
 .intro {

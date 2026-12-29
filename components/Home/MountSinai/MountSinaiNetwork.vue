@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import EditableText from '~/components/Admin/EditableText.vue';
 import EditableImage from '~/components/Admin/EditableImage.vue';
+import FlowBackground from '~/components/shared/FlowBackground.vue';
 </script>
 
 <template>
-  <section class="partner-banner">
-    <img
-      class="texture"
-      src="https://res.cloudinary.com/dzilc11zf/image/upload/v1787339591/fluid-flowing_khsmhq.webp"
-      alt=""
-      aria-hidden="true"
-    />
-    <div class="scrim" aria-hidden="true"></div>
+  <section class="mount-sinai-network">
+    <FlowBackground />
     <EditableImage
       class="logo"
       content-key="home.partner_banner.logo"
@@ -31,7 +26,7 @@ import EditableImage from '~/components/Admin/EditableImage.vue';
 </template>
 
 <style scoped lang="scss">
-.partner-banner {
+.mount-sinai-network {
   position: relative;
   display: flex;
   align-items: center;
@@ -47,25 +42,6 @@ import EditableImage from '~/components/Admin/EditableImage.vue';
     gap: 1.5rem;
     padding: 3rem 2rem;
   }
-}
-
-.texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .2;
-  pointer-events: none;
-
-}
-
-.scrim {
-  position: absolute;
-  inset: 0;
-  background-color: $primary-600;
-  opacity: 0.55;
-  pointer-events: none;
 }
 
 .logo {

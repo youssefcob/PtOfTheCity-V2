@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EditableText from '~/components/Admin/EditableText.vue';
 import EditableImage from '~/components/Admin/EditableImage.vue';
+import FlowBackground from '~/components/shared/FlowBackground.vue';
 
 // Reusable dark "Find a Clinic Near You" CTA band. `pageKey` scopes the
 // editable copy so each page can tune it (defaults match the Figma).
@@ -20,7 +21,7 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
 
 <template>
   <section class="find-clinic">
-    <img class="texture" src="/images/home/texture-pattern.webp" alt="" aria-hidden="true" />
+    <FlowBackground />
     <div class="content">
       <EditableText
         tag="h2"
@@ -65,16 +66,6 @@ const ck = (s: string) => `${props.pageKey}.find_clinic.${s}`;
   align-items: center;
   background-color: $primary-600;
   overflow: hidden;
-}
-
-.texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.2;
-  pointer-events: none;
 }
 
 .content {

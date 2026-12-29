@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { defineAsyncComponent } from "vue";
 import Hero from "~/components/Home/Hero/Hero.vue";
-import PartnerBanner from "~/components/Home/PartnerBanner/PartnerBanner.vue";
+import MountSinaiNetwork from "~/components/Home/MountSinai/MountSinaiNetwork.vue";
 import RecoveryTeam from "~/components/Home/RecoveryTeam/RecoveryTeam.vue";
 import PtSquare from "~/components/Home/PtSquare/PtSquare.vue";
 import Testimonials from "~/components/Home/Testimonials/Testimonials.vue";
@@ -189,8 +189,8 @@ usePageSeo(homePageSeo, pageMetaData)
   <section class="landing-page-container">
     <Hero />
   </section>
-  <section class="partnerBannerSection">
-    <PartnerBanner />
+  <section class="mountSinaiSection">
+    <MountSinaiNetwork />
   </section>
   <section class="recoveryTeamSection">
     <RecoveryTeam />

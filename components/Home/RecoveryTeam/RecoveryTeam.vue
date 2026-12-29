@@ -93,7 +93,7 @@ import { bodyParts, bodyPartPath } from '~/mixins/Conditions';
   padding: 3.5rem 8rem;
   overflow: hidden;
   background-color: $primary-base;
-  // pulls the panel up into PartnerBanner's oversized bottom padding
+  // pulls the panel up into MountSinaiNetwork's oversized bottom padding
   // (10rem, vs 3.75rem elsewhere) so it overlaps the section above.
   margin-top: -6rem;
 
